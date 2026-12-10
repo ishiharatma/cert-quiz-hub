@@ -1,0 +1,1993 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Associate – Foundations (CCAO-F) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #c15f3c;
+    --accent-dark: #8f4029;
+    --accent-tint: #f8e9e2;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #f8e9e2; color: #8f4029; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fff4d6; color: #8a5a00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #1d6a6a; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>Claude Certified Associate – Foundations (CCAO-F) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/claude-ccao-f/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="タスク定義とプロンプティング">第1分野：タスク定義とプロンプティング（15%）</option>
+          <option value="出力評価と品質管理">第2分野：出力評価と品質管理（20%）</option>
+          <option value="機能・モデル・コンテキストの選択">第3分野：機能・モデル・コンテキストの選択（15%）</option>
+          <option value="ワークフロー設計と統合">第4分野：ワークフロー設計と統合（18%）</option>
+          <option value="構成とナレッジ管理">第5分野：構成とナレッジ管理（15%）</option>
+          <option value="責任ある利用、データ保護、ガバナンス">第6分野：責任ある利用、データ保護、ガバナンス（17%）</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  Claude Certified Associate – Foundations (CCAO-F) の学習用・非公式の想定問題集です。Anthropic 公式の試験問題・サンプル問題を転載したものではありません。内容の正確性には配慮していますが、Anthropic 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "人事担当者が、新入社員向けのオンボーディング案内文を Claude に作らせる。1回目の応答で目的に合う出力を得るために、プロンプトで最も優先すべき工夫として、最も適切なものを一つ選べ。",
+    "choices": [
+      "初日の流れや社内制度の名称、配属先の事情など、Claude が元々知らない自社固有の情報を伝える",
+      "「経験豊富な人事のプロとして」と、役割の専門性や経験年数をできるだけ詳細に設定して伝える",
+      "「丁寧」「親しみやすい」「簡潔」など、文体を表す形容詞を複数並べて、トーンを細かく指定する",
+      "同業他社が公開している一般的な案内文を、参考例として数多く添付し、構成の傾向を学ばせる"
+    ],
+    "correct_answer": "初日の流れや社内制度の名称、配属先の事情など、Claude が元々知らない自社固有の情報を伝える",
+    "correct_answer_index": 0,
+    "explanation": "出力が一般的で当たり障りなくなる主因は、Claude が知らない文脈の不足である。自社の制度名や初日の流れは書かなければ伝わらない。役割やトーンの指定は有用であるが文脈の代わりにはならず、他社の例文を増やしても自社固有の事情は補えない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.1 プロンプト構築"
+  },
+  {
+    "question_number": 2,
+    "question": "営業企画担当者が、添付した四半期会議の議事録を役員会向けに要約させたい。最初のプロンプトとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "役員向けの資料として、議事録のすべての決定事項と発言者名を、時系列に漏れなく並べるよう依頼する",
+      "役員会で判断すべき論点を三つと推奨案を、A4一枚の分量で、添付の議事録のみを根拠にまとめるよう依頼する",
+      "議事録を根拠にして、現場担当者がそのまま実行できる詳細な作業手順を、網羅的な長文でまとめるよう依頼する",
+      "役員会向けに論点と推奨案を挙げ、一般的な業界動向も補いながら、形式や分量は自由に決めるよう依頼する"
+    ],
+    "correct_answer": "役員会で判断すべき論点を三つと推奨案を、A4一枚の分量で、添付の議事録のみを根拠にまとめるよう依頼する",
+    "correct_answer_index": 1,
+    "explanation": "読み手（役員）、目的（意思決定）、出力形式（論点三つ＋推奨案、A4一枚）、根拠（添付の議事録のみ）が揃っているものが適切である。時系列の網羅は読み手の目的に合わず、現場向け手順は読み手を取り違え、業界動向を加えると根拠が資料外に広がる。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.1 プロンプト構築"
+  },
+  {
+    "question_number": 3,
+    "question": "サポート担当者が、問い合わせメール20件を「カテゴリ・緊急度・要約」で整理し、チームの表計算シートへ貼り付けたい。プロンプトの出力形式の指定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "サポート経験の豊富な担当者という役割を詳しく設定し、見やすく整理された形で出力するよう依頼する",
+      "まず Claude に最適な整理の方法を提案させ、提案された書式を以降のすべての出力の形式として採用する",
+      "列名と各列に入れる値の候補を表形式で指定し、記入例を一行添えて、同じ形式で全件を出力するよう依頼する",
+      "問い合わせの件数と各件の長さだけを細かく指定し、整理の書式は Claude の判断に委ねて出力するよう依頼する"
+    ],
+    "correct_answer": "列名と各列に入れる値の候補を表形式で指定し、記入例を一行添えて、同じ形式で全件を出力するよう依頼する",
+    "correct_answer_index": 2,
+    "explanation": "後続の作業（シートへの貼り付け）で使う出力は、列名・値の候補・記入例まで示すと形式が安定する。役割の設定だけでは形式は定まらず、書式を Claude 任せにすると毎回ぶれ、件数や長さの指定は形式の指定にはならない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.1 プロンプト構築"
+  },
+  {
+    "question_number": 4,
+    "question": "広報担当者が、添付の製品仕様書をもとに社外向けニュースリリースの下書きを作らせる。価格と未発表の提携には触れたくない。プロンプトの構築として、最も適切なものを一つ選べ。",
+    "choices": [
+      "仕様書をもとに自由に書かせ、価格や未発表の提携に触れた箇所が出てきたら、その都度削除するよう指示する",
+      "仕様書を根拠にしたうえで「社外向けなので慎重に」と伝え、価格や提携の扱いは Claude の裁量に任せる",
+      "公開済みの他社リリースを模範に、仕様書の内容から構成と分量を合わせて書かせ、価格や提携の扱いは任せる",
+      "仕様書を根拠にするよう指定し、価格と未発表の提携には触れないことを、制約として最初から明記して依頼する"
+    ],
+    "correct_answer": "仕様書を根拠にするよう指定し、価格と未発表の提携には触れないことを、制約として最初から明記して依頼する",
+    "correct_answer_index": 3,
+    "explanation": "触れてはならない事項は、後から削るのではなく最初に制約として明示する。根拠資料の範囲と禁止事項を書けば、範囲外への言及を防げる。「慎重に」では基準が曖昧で、他社の例を示すだけでは自社の禁止事項は伝わらない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.1 プロンプト構築"
+  },
+  {
+    "question_number": 5,
+    "question": "競合調査のレポートを、調査・分析・提言まで一つのプロンプトで依頼したところ、出典の怪しい数値が提言に使われていた。今後の進め方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "調査、出典の確認、分析、提言の順に段階を分け、各段階の出力を人が確認してから次の段階へ進める",
+      "調査・分析・提言を一つのプロンプトにまとめたまま、完成後に出典と数値を最後に一度だけ丁寧に見直す",
+      "各段階の最後に Claude へ「ここまでの内容は正確か」と尋ね、問題なしと答えたら次の段階へ進める",
+      "依頼文に網羅性と正確性の要求を詳しく書き足し、同じ一括の依頼を最初からもう一度実行し直す"
+    ],
+    "correct_answer": "調査、出典の確認、分析、提言の順に段階を分け、各段階の出力を人が確認してから次の段階へ進める",
+    "correct_answer_index": 0,
+    "explanation": "前の段階の誤りは後の段階へ伝播するため、段階を分け、ステップ間に検証のチェックポイントを置く。最後にまとめて見直すと誤りが提言に混ざり込み、Claude に自分の出力を確認させても独立した検証にはならない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.2 タスク分解とシーケンス設計"
+  },
+  {
+    "question_number": 6,
+    "question": "マーケティング担当者が、キャンペーン別の売上CSVからROIを集計し、傾向の考察まで Claude に依頼する。タスクの分け方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "計算の手順を一行ずつ文章で指示したうえで、最上位モデルに最大の effort で一括して処理させる",
+      "集計と統計はコード実行で処理させ、その結果を入力として、解釈と考察を次の段階で依頼する",
+      "同じ集計を文章生成で二度行わせ、二回の結果が一致した数値だけを採用して、考察へ進めさせる",
+      "集計を人が表計算ソフトで行い、考察を含む以降の段階もすべて手作業に戻して作業を進める"
+    ],
+    "correct_answer": "集計と統計はコード実行で処理させ、その結果を入力として、解釈と考察を次の段階で依頼する",
+    "correct_answer_index": 1,
+    "explanation": "正確でなければならない計算はコード実行で行わせ、考察は別の段階にする。文章生成での計算は、モデルや effort を上げても、二度行って一致を見ても、信頼できる方法とは言えない。すべて手作業に戻すのは、価値を捨てる極端な対応である。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.2 タスク分解とシーケンス設計"
+  },
+  {
+    "question_number": 7,
+    "question": "イベント主催者が、新しい集客イベントのキャッチコピーを Claude と考える。創作・アイデア出しの段階設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "最初に評価基準と文字数を厳密に指定し、最も優れた一案だけを出すよう依頼して仕上げる",
+      "一案を出させ、気に入らなければ言い回しだけを変えた同じ依頼を、満足できるまで繰り返す",
+      "制約を緩めて方向性の異なる複数案を出させ、次の段階で評価基準を示して候補を絞り込ませる",
+      "過去に成果の出た自社のコピーを一つ示し、その文体を忠実に踏襲した案だけを出させる"
+    ],
+    "correct_answer": "制約を緩めて方向性の異なる複数案を出させ、次の段階で評価基準を示して候補を絞り込ませる",
+    "correct_answer_index": 2,
+    "explanation": "創作では、まず制約を緩めて幅広い案を出させ、後から基準で絞り込む二段階が有効である。最初から一案に絞ると選択肢が狭まり、言い換えの繰り返しや一つの文体への固定も、発想の幅を広げる戦略にはならない。創作と判断の段階を分けるのが要点である。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.2 タスク分解とシーケンス設計"
+  },
+  {
+    "question_number": 8,
+    "question": "プロジェクトマネージャーが、複数チームの報告メモから、情報の抽出、リスク整理、役員向け要約の三段階で週次報告を作る。段階間の受け渡しとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "すべての段階の出力形式を自由にし、後続の段階が文脈から必要な情報を自力で拾うよう任せる",
+      "最終段階の要約だけに形式を指定し、前の段階では情報をできるだけ長く詳しく書き出させておく",
+      "途中の結果は確認せず、最後の要約に不備があれば、全段階を最初からやり直して作り直す",
+      "各段階の出力形式を事前に決め、前の段階の抽出結果を確認・修正してから、次の段階の入力に使う"
+    ],
+    "correct_answer": "各段階の出力形式を事前に決め、前の段階の抽出結果を確認・修正してから、次の段階の入力に使う",
+    "correct_answer_index": 3,
+    "explanation": "段階ごとに出力形式を決めておくと次の入力として使いやすく、ステップ間の確認で誤りの伝播を防げる。形式を自由にすると受け渡しが不安定になり、確認を最後に回すと、やり直しの範囲が全段階に広がって非効率である。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.2 タスク分解とシーケンス設計"
+  },
+  {
+    "question_number": 9,
+    "question": "人事担当者が「若手社員の離職を防ぐ施策を考えて」と依頼したところ、どの会社にも当てはまる一般論ばかりが返ってきた。原因の診断と対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "自社の離職理由の傾向、対象の職種、すでに実施した施策などの背景情報を加えて、再度依頼する",
+      "同じ依頼に「もっと具体的に」とだけ追記し、回答が具体的になるまで繰り返し再送する",
+      "回答が当たり障りないため、モデルを最上位のものに切り替えて、同じプロンプトを再実行する",
+      "回答の文字数と箇条書きの数を厳密に指定し、一般論の入り込む余地を減らして再度依頼する"
+    ],
+    "correct_answer": "自社の離職理由の傾向、対象の職種、すでに実施した施策などの背景情報を加えて、再度依頼する",
+    "correct_answer_index": 0,
+    "explanation": "一般論ばかりになる原因は、自社や状況の情報がない文脈の欠落である。背景情報を足すのが対処である。「もっと具体的に」の繰り返しは何が欠けているかを特定しておらず、モデルを上げても知らない情報は補えず、長さの指定は文脈不足を解消しない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.3 プロンプトの診断と反復改善"
+  },
+  {
+    "question_number": 10,
+    "question": "企画担当者が同じチャットで2時間、提案書の構成を何度も変更してきた。最近、Claude が途中で撤回したはずの古い方針に戻った出力を返すようになった。対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "これまでの指示を順に読み返させて矛盾点を挙げさせ、同じチャット内で修正を続けていく",
+      "現時点で確定した方針を整理し、それを仕様として新しいチャットに最初から書き直して依頼する",
+      "「前の方針は無効」と強調する表現を繰り返し、同じチャット内で最新の方針を優先させる",
+      "最上位のモデルへ切り替えたうえで同じチャットを続け、長い履歴の処理を改善させる"
+    ],
+    "correct_answer": "現時点で確定した方針を整理し、それを仕様として新しいチャットに最初から書き直して依頼する",
+    "correct_answer_index": 1,
+    "explanation": "長い会話に古い指示や試行錯誤が混在して迷走しているときは、要点を整理し、新しいチャットで仕様を最初から明確に書き直す（やり直し）のが有効である。同じチャットでの修正や強調は混在を残し、モデルを上げても履歴の混線は解消しない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.3 プロンプトの診断と反復改善"
+  },
+  {
+    "question_number": 11,
+    "question": "経営企画の担当者が「この提案書を改善して」と依頼するたび、Claude の返す方向性がばらばらで、何度直しても満足できない。診断と対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "「もっと良く」「さらに洗練して」と表現を変えながら、気に入る版が出るまで改善の依頼を重ねる",
+      "毎回新しいチャットで同じ依頼を送り直し、出てきた複数の版から最も好みに近いものを選ぶ",
+      "改善の目的を決裁者の懸念への対応と定め、「A4二枚以内」など完了条件を具体化して再度依頼する",
+      "提案書の全文を貼り直し、元の文章を大きく変えないよう、変更は最小限にとどめる制約を加える"
+    ],
+    "correct_answer": "改善の目的を決裁者の懸念への対応と定め、「A4二枚以内」など完了条件を具体化して再度依頼する",
+    "correct_answer_index": 2,
+    "explanation": "「改善して」は目的と完了条件が曖昧な指示で、解釈がぶれる原因になる。目的と完了条件を具体化するのが対処である。言い回しだけ変えた依頼の反復は何が欠けているかを特定しておらず、変更を最小限にする制約も曖昧さを解消しない。",
+    "major_category": "タスク定義とプロンプティング",
+    "category": "1.3 プロンプトの診断と反復改善"
+  },
+  {
+    "question_number": 12,
+    "question": "営業担当者が、四半期の顧客動向レポート（30ページ）の要約を Claude に作らせた。内容は元レポートと照合して正確で読みやすいが、役員会の要件である「結論を冒頭に置き、A4 1枚に収める」を満たさず、経緯の説明が中心になっている。この出力への評価と対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "正確性に問題はないが目的適合性が不足しているため、構成と分量の要件を追加指示して修正させる",
+      "正確性が確認できているため、読み手に合わせた構成の変更は不要と判断して、そのまま役員会に提出する",
+      "構成が要件に合わない以上は人間の専門的判断が必要な出力とみなし、担当者が最初から人手で書き直す",
+      "原因は元レポートの長さにあると判断し、レポートを3分割して要約を3回に分けて Claude に依頼する"
+    ],
+    "correct_answer": "正確性に問題はないが目的適合性が不足しているため、構成と分量の要件を追加指示して修正させる",
+    "correct_answer_index": 0,
+    "explanation": "正確さは満たしつつ、読み手と用途（役員会、結論先、A4 1枚）への適合性だけが不足しており、Claude への追加指示で直せる「修正が必要」に当たる。そのまま提出するのは正確性と目的適合性を混同している。人手で全面的に書き直すのは、指示で直せる問題に対して過剰な対応である。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.1 出力評価と目的適合性"
+  },
+  {
+    "question_number": 13,
+    "question": "人事担当者が、2時間の面談記録から決定事項と担当者を整理した要約を Claude に作らせた。文章は自然で読みやすく、担当者は流暢なので問題ないと感じている。この要約の評価の進め方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "文体が議事録として整っているかを重点的に確認し、整っていれば決定事項も網羅されていると判断する",
+      "流暢さとは別に、元の記録の決定事項を一つずつ要約と突き合わせ、抜けや誤りがないかを確認する",
+      "要約の文字数が元の記録に対して一定の割合以下に収まっているかを確認し、収まっていれば完全とみなす",
+      "Claude に決定事項がすべて含まれているかを尋ね、含まれていると答えたら確認済みとして参加者へ配布する"
+    ],
+    "correct_answer": "流暢さとは別に、元の記録の決定事項を一つずつ要約と突き合わせ、抜けや誤りがないかを確認する",
+    "correct_answer_index": 1,
+    "explanation": "読みやすく整っていることと、要件を満たしていることは別である。完全性は、元の記録と要約の項目を突き合わせて確かめる必要がある。文体の確認は流暢さの確認にすぎない。Claude 自身に網羅性を答えさせるのは、元資料と照合していないため独立した確認にならない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.1 出力評価と目的適合性"
+  },
+  {
+    "question_number": 14,
+    "question": "採用担当者が、面接官のメモをもとに候補者の評価要約を Claude に作らせた。事実の記述はメモと一致しているが、「入社後に高い成長が見込める」という所見はメモに記載がなく、Claude が補ったものだった。この所見の扱いとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "要約全体の文体が整っているため、所見の部分も言い回しを軽く整える程度の編集にとどめて、採用判断の資料に回す",
+      "追加指示で根拠を示すよう Claude に再生成させ、もっともらしい根拠が示されれば所見をそのまま採用判断の資料に回す",
+      "メモにない所見は面接官自身の判断で書くべきものとして、メモに基づく部分だけを残し、所見は面接官が自ら記述する",
+      "メモにない所見は不要と判断して欄ごと削除し、面接官の評価は求めず事実だけの要約を採用判断の資料に回す"
+    ],
+    "correct_answer": "メモにない所見は面接官自身の判断で書くべきものとして、メモに基づく部分だけを残し、所見は面接官が自ら記述する",
+    "correct_answer_index": 2,
+    "explanation": "候補者の将来性の所見は、面接官の観察と責任に基づく判断であり、メモにない以上 Claude の推測である。これは人間による修正が必要な部分に当たる。もっともらしい根拠を再生成させても、推測が事実になるわけではない。所見の欄ごと削除すると、本来必要な人間の評価が欠けてしまう。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.1 出力評価と目的適合性"
+  },
+  {
+    "question_number": 15,
+    "question": "チームリーダーが、自チーム内の定例会議のアジェンダ案を Claude に作らせた。議題・所要時間・参加者を指定して依頼し、出力は要件の全項目を満たしていて、内容も事前資料と一致している。このアジェンダ案の扱いとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Claude に自己採点をさせ、高い評価が付くまで再生成を繰り返してから配布する",
+      "要件を満たしていても人間の確認は不十分とみなし、別の担当者が全文を書き直してから配布する",
+      "社外に出す資料と同等の基準で、全項目を権威ある情報源で独立に検証してから配布する",
+      "要件との照合で問題がなければ「そのまま使える」と分類し、軽い確認にとどめて配布する"
+    ],
+    "correct_answer": "要件との照合で問題がなければ「そのまま使える」と分類し、軽い確認にとどめて配布する",
+    "correct_answer_index": 3,
+    "explanation": "要件を満たし、元資料とも一致し、誤りの影響が小さい社内向けの出力は、「そのまま使える」と分類できる。レビューの深さはリスクに見合わせるべきで、社内の定例会議の資料に社外向けと同じ水準の検証を求めるのは過剰である。Claude の自己採点は独立した評価ではなく、再生成の繰り返しは不要である。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.1 出力評価と目的適合性"
+  },
+  {
+    "question_number": 16,
+    "question": "企画担当者が、顧客向け提案書の根拠として Claude に先行研究を挙げさせたところ、著者名・論文名・掲載誌・巻号・ページが揃った書誌情報付きの引用が3件示された。提案書に載せる前の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "書誌情報の書式が学術論文として整っているため、実在する文献とみなして、そのまま提案書に掲載する",
+      "論文データベースや掲載誌などで各文献の実在を確認し、内容が主張を本当に支えているかを原文で確かめる",
+      "別の新しいチャットで同じ質問をして同じ書誌情報が返ってきたら、実在が確認できたとして提案書に掲載する",
+      "Claude に各文献の正確性を確認させ、「検証済み」と注記を付けたうえで、提案書に掲載する"
+    ],
+    "correct_answer": "論文データベースや掲載誌などで各文献の実在を確認し、内容が主張を本当に支えているかを原文で確かめる",
+    "correct_answer_index": 1,
+    "explanation": "詳細な書誌情報は正確さの証拠ではなく、むしろ捏造が起きやすい形である。実在と、主張を支えているかの確認は、データベースや原文など Claude 以外の情報源で行う必要がある。別のチャットや Claude 自身に確認させても、同じモデルの出力に頼っており独立した検証にはならない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.2 ハルシネーションの検出と検証"
+  },
+  {
+    "question_number": 17,
+    "question": "経営企画担当者が、Claude に作らせた事業報告書の下書きを読み返したところ、冒頭の要約では「コスト削減額は年間1,200万円」とあるが、本文の集計表では合計が1,020万円になっていた。この矛盾への対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "原因が特定できるまで、金額に関する記述をすべて報告書から削除したうえで提出する",
+      "要約は読み手が最初に目にする位置にあるため、要約の金額を正として本文の表の側を合わせる",
+      "どちらが正しいかを Claude に尋ね、Claude が示した金額を採用して要約と本文の両方を直す",
+      "元の集計データと突き合わせて正しい金額を確定し、要約と本文の両方をその値に統一する"
+    ],
+    "correct_answer": "元の集計データと突き合わせて正しい金額を確定し、要約と本文の両方をその値に統一する",
+    "correct_answer_index": 3,
+    "explanation": "同じ文書内で数値が食い違うのは、内部の不整合というハルシネーションの兆候である。元データという独立した根拠に照らして正しい値を確定し、文書全体で統一する。位置の目立ちやすさで正誤は決まらない。Claude に判断させるのは独立した確認でなく、金額をすべて削除するのは極端な対応である。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.2 ハルシネーションの検出と検証"
+  },
+  {
+    "question_number": 18,
+    "question": "採用担当者が、営業職の求人票の「求める人物像」を Claude に下書きさせたところ、「体力のある若手」「男性中心のチームに馴染める方」といった表現が含まれていた。この出力への対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "過去の営業職の実績に基づく表現なので、事実に即したものと考えて、求人票にそのまま残す",
+      "表現をやわらげるよう Claude に言い換えさせ、採用条件の中身は見直さずに求人票を公開する",
+      "Claude は中立の立場で書くため偏りを含まない出力と判断し、そのまま求人票に使用する",
+      "属性への偏りやステレオタイプを含む出力として扱い、職務に必要な要件に絞って書き直し、人が確認する"
+    ],
+    "correct_answer": "属性への偏りやステレオタイプを含む出力として扱い、職務に必要な要件に絞って書き直し、人が確認する",
+    "correct_answer_index": 3,
+    "explanation": "年齢や性別に偏った表現は、出力に含まれるバイアスの典型である。AI の出力が中立とは限らないため、人が偏りに気づき、職務に必要な要件だけに絞って書き直し、最終確認を行う。表現を言い換えるだけでは偏った条件の中身が残る。実績に基づくという理由も、偏りを正当化しない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.2 ハルシネーションの検出と検証"
+  },
+  {
+    "question_number": 19,
+    "question": "総務担当者が、アップロードした社内規程の PDF（20ページ）の要約を Claude に依頼した。要約には、規程の本文で見つけられない「申請は14日前まで」「例外は部長承認」といった具体的な記述が含まれていた。この記述の扱いとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "要約を最初から作り直させ、再度も同じ記述が出てきたら、規程に由来する内容と判断して残す",
+      "具体的な日数や役職まで示されているため、規程の記載を正確に抽出したものと判断して残す",
+      "規程 PDF の該当箇所と照合し、根拠が見つからない記述は削除して、規程にある内容だけ残す",
+      "要約が元資料に忠実かを Claude に再確認させ、問題なしと回答したら、そのまま残す"
+    ],
+    "correct_answer": "規程 PDF の該当箇所と照合し、根拠が見つからない記述は削除して、規程にある内容だけ残す",
+    "correct_answer_index": 2,
+    "explanation": "具体的な数値や役職が付いていることは、正確さの証拠ではなく、むしろ作り話の典型である。元の規程 PDF と突き合わせるソースチェックを行い、根拠のない記述は削除する。再生成で同じ記述が出ても、一貫しているだけで正しい証拠にならない。Claude による再確認は独立した検証にならない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.2 ハルシネーションの検出と検証"
+  },
+  {
+    "question_number": 20,
+    "question": "広報担当者が、1日で2つの成果物を Claude で下書きした。ひとつは部内ブレスト用のキャンペーン案の一覧、もうひとつは取引先に送付する料金条件の案内文である。レビューに使える時間は限られている。時間の配分として、最も適切なものを一つ選べ。",
+    "choices": [
+      "取引先向けの案内文に時間を厚く割いて事実と条件を独立に検証し、ブレスト用の一覧は妥当性を軽く確認する",
+      "どちらも誤りの影響を避けるため、同じ深さで全項目を検証し、時間が足りない分は翌日に持ち越す",
+      "ブレスト用の一覧は案の数が多いため時間を厚く使い、取引先向けの案内文は担当者の通読だけで済ませる",
+      "どちらも修正が可能な下書きの段階なので軽い通読にとどめ、問題が指摘されてから深く検証する"
+    ],
+    "correct_answer": "取引先向けの案内文に時間を厚く割いて事実と条件を独立に検証し、ブレスト用の一覧は妥当性を軽く確認する",
+    "correct_answer_index": 0,
+    "explanation": "社外に出る成果物は、送付後に取り消せず、誤りの影響も大きいため、レビューを深くすべきである。社内のブレスト用は軽めで足りる。両者を同じ深さにするのは、リスクに応じた配分になっていない。社内向けを重くして社外向けを軽くするのは、深さの配分が逆である。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.3 レビューの深さとエスカレーション"
+  },
+  {
+    "question_number": 21,
+    "question": "人事担当者が、従業員からの育児休業中の給与の扱いに関する問い合わせへの回答文を、就業規則を添付して Claude に作らせた。文面は丁寧で規則の記載とも整合している。回答を誤ると従業員に不利益が生じ、法令の解釈も関わる。送付前の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "規則を添付して作成させており、法令の解釈も規則に沿っているため、担当者が読んで問題なければ送付する",
+      "法令の解釈を伴う内容として、社会保険労務士や法務など専門家の確認を経てから送付する",
+      "Claude に別の会話で法的な問題がないかを尋ね、問題なしとの回答を確認してから送付する",
+      "一般的な説明で個別の事情により異なる旨の注記を加えたうえで、確認を省いて送付する"
+    ],
+    "correct_answer": "法令の解釈を伴う内容として、社会保険労務士や法務など専門家の確認を経てから送付する",
+    "correct_answer_index": 1,
+    "explanation": "法令の解釈や従業員への不利益が関わる内容は、専門性が高く影響も大きいため、専門家へのエスカレーションが必要である。担当者の通読だけでは、法的な正しさの判断はできない。Claude に法的問題の有無を確認させても独立した確認にならない。注記を付けても、誤った回答の影響は消えない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.3 レビューの深さとエスカレーション"
+  },
+  {
+    "question_number": 22,
+    "question": "経理担当者が、新規設備投資の可否を判断する経営会議向け資料の下書きを Claude に作らせた。資料には投資回収期間の試算と前提条件が含まれ、承認されれば多額の支出が決まる。レビューの方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "社内向けの資料なので誤りの影響は小さいと判断し、誤字脱字と体裁の確認だけで会議に提出する",
+      "Claude に試算の再点検を2回行わせ、2回とも問題がなければ、承認者による確認を簡略化する",
+      "試算と前提条件を元データで独立に検証し、承認者が内容を確認して責任を負う体制で提出する",
+      "数値の誤りは会議で指摘される前提で提出し、指摘された箇所だけをその場で Claude に修正させる"
+    ],
+    "correct_answer": "試算と前提条件を元データで独立に検証し、承認者が内容を確認して責任を負う体制で提出する",
+    "correct_answer_index": 2,
+    "explanation": "経営判断の材料で多額の支出に直結するため、誤りの影響が大きく、深いレビューが必要である。試算と前提を元データで独立に検証し、最終的な説明責任を負う承認者を明確にする。Claude による再点検は独立した確認ではなく、承認者の確認の代わりにならない。社内向けでも利害が大きければ、体裁だけの確認では不十分である。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.3 レビューの深さとエスカレーション"
+  },
+  {
+    "question_number": 23,
+    "question": "営業企画担当者が、月次の売上 CSV（約5,000行）から部門別の前年同月比の増減率を計算し、役員会資料に載せたい。数値は正確でなければならない。Claude の使い方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CSV の内容をチャットに貼り付けて文章生成で増減率を算出させ、担当者が目視で概算の確認をする",
+      "Artifacts に増減率の表を作らせ、体裁を整えた成果物として共有すれば、数値の正確性も担保される",
+      "上位モデルと高い effort を選び、文章生成による計算の精度を高めたうえで、結果の表をそのまま転記する",
+      "コード実行による分析で部門別の集計と前年同月比の増減率を計算させ、その結果を表にして資料に反映する"
+    ],
+    "correct_answer": "コード実行による分析で部門別の集計と前年同月比の増減率を計算させ、その結果を表にして資料に反映する",
+    "correct_answer_index": 3,
+    "explanation": "集計や増減率のように正確でなければならない計算は、文章生成ではなくコード実行で行わせるのが適切である。上位モデルや高い effort は推論を強化するが、文章生成による計算の誤りを防ぐ手段ではない。Artifacts は成果物の表示や共有の形式であり、数値の正確性を保証するものではない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.4 出力の適応とフォーマット選択"
+  },
+  {
+    "question_number": 24,
+    "question": "プロジェクトマネージャーが、同じ基幹システム移行計画を、意思決定を行う役員と、作業を担う現場チームの両方に周知する。Claude で出力を調整する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "役員向けは結論とリスクを先に簡潔に、現場向けは手順・担当・日程を詳しく、構成を分けて出力させる",
+      "詳細な計画書を1本だけ作らせ、役員には冒頭の数行だけ読むよう案内して、両者に同じ文書を配布する",
+      "現場向けの詳細版を作らせ、役員向けにはその文書を同じ構成のまま分量だけ短く縮めたものを配布する",
+      "役員向けの簡潔版を作らせ、現場チームにも同じ文書を配り、不足している点は質問を受けて個別に補足する"
+    ],
+    "correct_answer": "役員向けは結論とリスクを先に簡潔に、現場向けは手順・担当・日程を詳しく、構成を分けて出力させる",
+    "correct_answer_index": 0,
+    "explanation": "同じ内容でも、意思決定をする役員には結論先で簡潔に、作業をする現場には手順と詳細を、というように読み手に合わせて構成を変える。同じ文書を配って読み手側に取捨選択させる方法は、目的適合性を欠く。同じ構成のまま分量だけ短くしても、役員が必要とする結論先の構成にはならない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.4 出力の適応とフォーマット選択"
+  },
+  {
+    "question_number": 25,
+    "question": "カスタマーサポートの担当者が、Claude で月間の問い合わせメール200件をカテゴリと緊急度で分類し、その結果を社内の集計ツールに取り込みたい。出力形式として、最も適切なものを一つ選べ。",
+    "choices": [
+      "件ごとの分類理由を文章で丁寧に書いたインライン応答にして、担当者が内容を読みながら集計ツールへ手入力する",
+      "列を指定した表や CSV などの構造化データで出力させ、集計ツールに取り込める形で受け取る",
+      "分類結果を報告書形式の文書にする Skill で定型の体裁に整えさせ、そのまま集計ツールに渡す",
+      "分類結果を一つの Artifact の文書にまとめ、見出しと段落で整形して、共有リンクで集計ツールに渡す"
+    ],
+    "correct_answer": "列を指定した表や CSV などの構造化データで出力させ、集計ツールに取り込める形で受け取る",
+    "correct_answer_index": 1,
+    "explanation": "他システムへの取り込みや後続処理が目的なら、列を指定した表や CSV などの構造化データが適している。文章の応答や報告書形式、見出しと段落で整形した文書は読み手向けの形式で、手入力や再整形が必要になり、集計ツールへの取り込みには向かない。",
+    "major_category": "出力評価と品質管理",
+    "category": "2.4 出力の適応とフォーマット選択"
+  },
+  {
+    "question_number": 26,
+    "question": "営業企画の担当者が、毎月届く売上CSVを使って前月比の集計とグラフを作成する。数値は経営会議で使うため正確でなければならない。この作業に用いる機能として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CSVをアップロードし、コード実行による分析で集計とグラフ化を行う",
+      "CSVの数値をチャットに貼り付け、文章生成だけで合計と前月比を出させる",
+      "リサーチ機能に売上の傾向を調べさせ、その結果を集計の代わりに使う",
+      "メモリに過去の売上を記憶させ、毎月の集計を自動で再現させる"
+    ],
+    "correct_answer": "CSVをアップロードし、コード実行による分析で集計とグラフ化を行う",
+    "correct_answer_index": 0,
+    "explanation": "正確さが求められる集計・統計・グラフ化は、コード実行による分析で計算させるのが適切である。文章生成だけで集計させると計算を誤りやすく、リサーチは外部情報を出典付きで調べる機能で自社CSVの集計には向かない。メモリも計算を保証する仕組みではない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.1 機能の選択"
+  },
+  {
+    "question_number": 27,
+    "question": "人事チームが、毎週の採用進捗レポートを社内テンプレートと決まった手順で作成している。担当者が交代しても、誰が実行しても同じ形式と品質で仕上げたい。この目的に、最も適切なものを一つ選べ。",
+    "choices": [
+      "各担当者が自分のチャットで、前回のプロンプトを記憶を頼りに再入力して実行する",
+      "テンプレートと手順をSkillとしてパッケージ化し、全員が同じ方法で実行する",
+      "毎回シークレットチャットで依頼し、前回の影響を受けない状態で作成させる",
+      "リサーチ機能に採用市場を調べさせ、その結果の書式を週次レポートの形式とする"
+    ],
+    "correct_answer": "テンプレートと手順をSkillとしてパッケージ化し、全員が同じ方法で実行する",
+    "correct_answer_index": 1,
+    "explanation": "決まった手順・形式で何度も同じ処理をする場合は、Skillで手順とテンプレートをパッケージ化すると実行方法が統一され、引き継ぎもしやすくなる。個人の記憶頼りの再入力は品質がぶれ、シークレットチャットは保存を制御するだけで一貫性を高めない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.1 機能の選択"
+  },
+  {
+    "question_number": 28,
+    "question": "マーケティング担当者が、競合他社の最新動向について、複数の情報源を横断して出典付きでまとめた調査結果を求めている。この調査に用いる機能として、最も適切なものを一つ選べ。",
+    "choices": [
+      "コード実行による分析で、競合の動向を表計算データとして集計して導く",
+      "メモリに競合の情報を蓄積させ、過去の会話の内容から動向を推測させる",
+      "リサーチ機能で複数の情報源を調べさせ、出典の内容を確認しながら使う",
+      "Artifactsに競合比較表を作成させ、手元の記憶だけを根拠に埋めさせる"
+    ],
+    "correct_answer": "リサーチ機能で複数の情報源を調べさせ、出典の内容を確認しながら使う",
+    "correct_answer_index": 2,
+    "explanation": "最新の外部情報を複数の情報源から出典付きで調べるには、リサーチ機能が適している。ただし出典が付いていても内容の検証は必要である。コード実行は手元のデータの計算向き、Artifactsは成果物の表示・編集向きで、外部の最新情報の調査そのものには使えない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.1 機能の選択"
+  },
+  {
+    "question_number": 29,
+    "question": "プロジェクトマネージャーが、社内のGoogle Driveにある仕様書や議事録を踏まえてClaudeに質問したい。資料は頻繁に更新され、手動のアップロードでは古い版が残りがちである。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "更新のたびに全資料を手作業でチャットにアップロードし直し、最新版を維持する",
+      "Drive全体にコネクタを接続して広く参照させ、不要な資料の混入は許容する",
+      "初回だけ資料をチャットにアップロードし、以降は同じ会話を使い続ける",
+      "必要なフォルダに範囲を絞ってDriveのコネクタを接続し、最新の資料を参照させる"
+    ],
+    "correct_answer": "必要なフォルダに範囲を絞ってDriveのコネクタを接続し、最新の資料を参照させる",
+    "correct_answer_index": 3,
+    "explanation": "頻繁に更新される資料は、コネクタで元の場所の最新情報を参照させるのが基本である。ただし接続範囲は必要最小限に絞り、ノイズや不要な権限を避ける。手動アップロードは古くなりやすく、Drive全体への接続はノイズ混入と権限面のリスクがある。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.1 機能の選択"
+  },
+  {
+    "question_number": 30,
+    "question": "カスタマーサポート部門が、数千件の問い合わせメールを「請求」「配送」「その他」の3区分に分類する。定型的な作業で、結果は担当者が後で確認できる低リスクの業務である。モデルの選択として、最も適切なものを一つ選べ。",
+    "choices": [
+      "高速・低コストのモデルを選び、定型的な分類を大量に処理させる",
+      "高性能モデルを最大のeffortで使い、全件について最高の推論品質を確保する",
+      "高性能モデルを選び、処理件数を絞り込んでから慎重に分類させる",
+      "高速・低コストのモデルを選び、分類は行わず各メールを要約だけさせる"
+    ],
+    "correct_answer": "高速・低コストのモデルを選び、定型的な分類を大量に処理させる",
+    "correct_answer_index": 0,
+    "explanation": "単純・大量・低リスクの作業では、高速・低コストのモデルが適切な選択である。高性能モデルや高いeffortは定型分類では品質向上の余地が小さく、コストと時間が増える。分類をやめて要約だけにすると、本来の目的を果たせない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.2 モデルとeffortの選択"
+  },
+  {
+    "question_number": 31,
+    "question": "経営企画の担当者が、複数事業部のデータと市場情報を統合し、投資判断の材料となる多段階の分析をClaudeに依頼する。誤りの影響が大きい業務である。モデルとeffortの選択として、最も適切なものを一つ選べ。",
+    "choices": [
+      "高速・低コストのモデルを選び、速度を優先して分析を何度も繰り返し実行する",
+      "高性能モデルと高いeffortを選んで推論の深さを確保し、結果を人が検証する",
+      "高速・低コストのモデルで全体を一括処理させ、速度を優先して結果は担当者が一度だけ通読する",
+      "高性能モデルと高いeffortを選び、推論の深さを確保したうえで、検証は後日の運用に任せて提出する"
+    ],
+    "correct_answer": "高性能モデルと高いeffortを選んで推論の深さを確保し、結果を人が検証する",
+    "correct_answer_index": 1,
+    "explanation": "複雑で利害が大きい多段階の分析には、高性能モデルと高いeffortが向いている。ただし高性能でも誤りは起こるため、人間による検証は欠かせない。速度優先の設定では推論の深さが不足し、検証を省くのは説明責任の放棄になる。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.2 モデルとeffortの選択"
+  },
+  {
+    "question_number": 32,
+    "question": "ある Project が、半年安定して動いていたが、最近になって廃止済みの価格を回答に引用し始めた。指示とSkillは変更していない。担当者は対処を検討している。最初の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "より高性能なモデルに切り替え、古い価格情報を見抜かせて問題を解消する",
+      "effortを最大に引き上げ、価格を参照する際の推論を深くさせて対処する",
+      "ナレッジ内の古い価格表を最新版に差し替え、モデルは変更しない",
+      "別の階層のモデルに切り替え、症状が変わるかを比較して原因を判断する"
+    ],
+    "correct_answer": "ナレッジ内の古い価格表を最新版に差し替え、モデルは変更しない",
+    "correct_answer_index": 2,
+    "explanation": "廃止済みの価格を引用するのはナレッジの鮮度という層の問題で、古い資料を最新版に差し替えるのが正しい対応である。高性能モデルや高いeffortは推論品質を上げても、古いナレッジの内容までは直せない。モデルの比較も原因の層を特定する手段にはならない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.2 モデルとeffortの選択"
+  },
+  {
+    "question_number": 33,
+    "question": "あるマーケティング担当者が、数週間続けた1つのチャットで企画書を作っている。試行錯誤や古い前提が混在し、最近は回答が迷走している。対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "同じチャットを続け、以前の指示は無効だと何度も繰り返して伝え直す",
+      "同じチャットのままモデルを高性能なものに切り替え、迷走を解消させる",
+      "シークレットチャットに切り替え、これまでの会話を引き継いで続ける",
+      "これまでの決定事項を要約し、新しいチャットで仕様を明確に伝えて再開する"
+    ],
+    "correct_answer": "これまでの決定事項を要約し、新しいチャットで仕様を明確に伝えて再開する",
+    "correct_answer_index": 3,
+    "explanation": "会話が長くなり古い前提が混在した場合は、決定事項を要約して新しいチャットで再開するのが有効である。同じチャットで指示を言い直しても古い内容が残り、モデルを上げても混在した前提は整理されない。シークレットチャットも会話の中身を整理する機能ではない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.3 コンテキストとメモリの管理"
+  },
+  {
+    "question_number": 34,
+    "question": "コンサルタントが複数の顧客を1つの Project で担当している。最近、顧客Aの用語が顧客Bの資料に混入するようになり、蓄積されたメモリが原因と判明した。対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "顧客ごとにProjectを分け、混在したメモリを確認して該当する内容を削除する",
+      "全顧客を1つのProjectに集約し、毎回の依頼で顧客名を指示に書き加える",
+      "メモリをすべてオフにし、以後は毎回の会話で必要な資料を貼り付けて使う",
+      "シークレットチャットで作業を進め、混在したメモリは修正せずに残しておく"
+    ],
+    "correct_answer": "顧客ごとにProjectを分け、混在したメモリを確認して該当する内容を削除する",
+    "correct_answer_index": 0,
+    "explanation": "メモリはProjectごとに独立した空間を持つため、業務ごとにProjectを分け、混入したメモリは確認して削除するのが適切である。全顧客を1つにまとめると混線が続き、メモリを全面的にオフにするのは極端な対応である。シークレットチャットは既存の誤ったメモリを直しない。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.3 コンテキストとメモリの管理"
+  },
+  {
+    "question_number": 35,
+    "question": "営業担当者が、毎回の会話の冒頭で同じ製品資料を貼り付け、同じ説明を繰り返している。この資料は繰り返し参照するもので、頻繁には変わらない。対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "製品資料の全文をメモリに記憶させ、個人の好みとして会話に引き継がせる",
+      "資料と共通の指示をProjectに保存し、毎回の会話でそのまま再利用する",
+      "毎回新しいチャットに資料をアップロードし、必要な箇所だけ手で抜粋する",
+      "1つの長いチャットを使い続け、資料は最初に1度だけ貼って参照させる"
+    ],
+    "correct_answer": "資料と共通の指示をProjectに保存し、毎回の会話でそのまま再利用する",
+    "correct_answer_index": 1,
+    "explanation": "何度も参照する資料や指示は、Projectに保存すると毎回の貼り付けが不要になり、一貫した前提で作業できる。メモリは個人の好みや継続的な文脈向きで資料の保管場所ではなく、1つの長いチャットを使い続けると古い前提が混在しやすくなる。",
+    "major_category": "機能・モデル・コンテキストの選択",
+    "category": "3.3 コンテキストとメモリの管理"
+  },
+  {
+    "question_number": 36,
+    "question": "あなたはマーケティング担当者として、経営会議向けに競合の市場動向レポートを作成している。リサーチ機能で出典付きの市場規模を集め、年平均成長率を表にまとめる必要がある。この工程の進め方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "成長率はコード実行で算出し、引用した市場規模は出典と照合してから統合する",
+      "出典が付いているため調査結果は検証せず、成長率の算出だけをコード実行で行う",
+      "成長率も文章生成で求めさせ、完成後に Claude へ全体の正確性を確認させる",
+      "市場規模の収集と計算をすべて人手で行い、Claude には文章の整形だけを任せる"
+    ],
+    "correct_answer": "成長率はコード実行で算出し、引用した市場規模は出典と照合してから統合する",
+    "correct_answer_index": 0,
+    "explanation": "数値は計算で正確に出し、引用した情報は元の出典と照合するのが基本である。出典が付いていても正確さの証拠にはならず、Claude に自己確認させるのも独立した検証ではない。すべて人手に戻す対応は、Claude の得意な収集・整形の価値を捨てる過少委任である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.1 エンドツーエンドの成果物ワークフロー"
+  },
+  {
+    "question_number": 37,
+    "question": "あなたは運用リーダーとして、新しい勤怠管理サービスの導入計画を Claude と一緒に作ろうとしている。まだ依頼内容は固まっていない。作業の最初の段階の進め方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "まず広く情報収集を行い、目的と成功基準は調査結果を見てから後付けで決める",
+      "目的、読み手、範囲、成功基準を整理して Claude に伝えたうえで調査に進む",
+      "担当と期限を含む計画の雛形を先に作らせ、調査は後から雛形に当てはめて行う",
+      "社内資料をすべてアップロードし、検討すべき論点の特定を Claude に任せる"
+    ],
+    "correct_answer": "目的、読み手、範囲、成功基準を整理して Claude に伝えたうえで調査に進む",
+    "correct_answer_index": 1,
+    "explanation": "成果物のワークフローは要件分析から始まる。目的、読み手、範囲、成功基準が曖昧なまま調査や計画に入ると、後工程でやり直しが生じやすい。雛形先行や資料の丸投げは、Claude が知らない文脈を補う作業を飛ばしている点で不適切である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.1 エンドツーエンドの成果物ワークフロー"
+  },
+  {
+    "question_number": 38,
+    "question": "あなたはプロジェクトマネージャーとして、Claude のリサーチ機能で集めた情報をもとに、データ分析を経て提言をまとめる作業をしている。調査段階で、ある統計の出典が実在するか確認できなかった。次の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全体を最終レビューで確認する予定なので、この統計を含めたまま分析へ進む",
+      "分析段階のコード実行で誤りが自動的に補正されるため、そのまま分析へ進む",
+      "その統計を除外するか未確認と明示し、確認を済ませてから分析の段階へ進む",
+      "他の出典も信頼できないため、調査結果をすべて破棄して手作業で調べ直す"
+    ],
+    "correct_answer": "その統計を除外するか未確認と明示し、確認を済ませてから分析の段階へ進む",
+    "correct_answer_index": 2,
+    "explanation": "前の段階の誤りは後の段階へ伝播するため、検証は最後にまとめず段階間に置く。確認できない情報は除外するか未確認と明示する。コード実行は入力された数値を正しく処理するだけで、誤った入力は直せない。全破棄は極端な対応である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.1 エンドツーエンドの成果物ワークフロー"
+  },
+  {
+    "question_number": 39,
+    "question": "あなたは人事担当者として、就業規則違反をした従業員への懲戒通知を準備している。Claude の活用範囲の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "事実関係が整理済みなので、通知文の作成から本人への送信までを Claude に任せる",
+      "利害が大きい業務のため、事実整理や文案を含めて Claude は一切使わない",
+      "処分基準が明確ならば、処分内容の決定も Claude の出力に従って進める",
+      "文面の下書きは Claude に任せ、処分の判断と本人への伝達は人事担当者が行う"
+    ],
+    "correct_answer": "文面の下書きは Claude に任せ、処分の判断と本人への伝達は人事担当者が行う",
+    "correct_answer_index": 3,
+    "explanation": "懲戒は可逆性が低く利害が大きく、共感や人の判断、説明責任を伴うため、判断と伝達は人が保持する。一方で下書き作成は Claude が支援できる。送信まで任せる、決定を委ねるのは過剰委任で、一切使わないのは過少委任である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.2 委任とワークフロー再設計"
+  },
+  {
+    "question_number": 40,
+    "question": "あなたはカスタマーサポートのリーダーとして、日々届く大量の顧客メールの対応フローを見直している。フローは、①問い合わせの分類、②返信文の作成、③返金可否の決定の3段階である。Claude の割り当てとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "分類は Claude が実行し、返信は人が確認して送り、返金可否は人が決定する",
+      "三つの段階すべてを Claude が実行し、苦情が来た案件だけを人が確認する",
+      "分類は大量でも判断を要するため人が行い、返信と返金可否は Claude に任せる",
+      "分類と返信文の作成は Claude が実行して自動送信し、返金可否のみを人が決める"
+    ],
+    "correct_answer": "分類は Claude が実行し、返信は人が確認して送り、返金可否は人が決定する",
+    "correct_answer_index": 0,
+    "explanation": "分類は大量・定型・低リスクなので AI 実行に向く。顧客に届く返信は人が確認し、返金可否のような利害の大きい判断は人が保持する。ステップ単位で割り当てるのが要点で、全面委任も、大量の定型作業まで人手に戻すのも不適切である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.2 委任とワークフロー再設計"
+  },
+  {
+    "question_number": 41,
+    "question": "あなたはチームリーダーとして、毎週の定例会議の議事録を担当者が手作業で書いている状況を改善したい。議事録は社内メンバーへの共有のみに使われる。ワークフローの再設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "記録の責任は人にあるため、要約は人が書き、Claude は誤字の校正だけに使う",
+      "要約は Claude に実行させ、決定事項と担当者の記載のみを担当者が確認する",
+      "要約から配布までを Claude に任せ、誤りは受信者からの指摘で修正する",
+      "要約は Claude に任せ、毎回すべての発言を録音と突き合わせて確認する"
+    ],
+    "correct_answer": "要約は Claude に実行させ、決定事項と担当者の記載のみを担当者が確認する",
+    "correct_answer_index": 1,
+    "explanation": "社内向け議事録の要約は可逆性が高く低リスクで、AI 実行に向く。ただし決定事項や担当の誤りは実害につながるため、そこは人が確認する。校正だけに限るのは過少委任、全発言の突き合わせは作業を戻す極端な対応、確認なしの配布は過剰委任である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.2 委任とワークフロー再設計"
+  },
+  {
+    "question_number": 42,
+    "question": "あなたは営業マネージャーとして、顧客との契約更新で値引き条件や責任範囲の提案を準備している。Claude の活用方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "過去事例を読み込ませた Claude に最終条件を確定させ、そのまま顧客へ提示する",
+      "利害が大きい契約業務のため、情報整理や下書きを含めて Claude の利用を避ける",
+      "条件案の比較整理と提案文の下書きは Claude に任せ、条件の確定と合意は人が担う",
+      "条件の確定までを Claude に任せ、法務が顧客への提示後に問題点を確認する"
+    ],
+    "correct_answer": "条件案の比較整理と提案文の下書きは Claude に任せ、条件の確定と合意は人が担う",
+    "correct_answer_index": 2,
+    "explanation": "契約条件の確定は利害が大きく説明責任を人が負うため、人が保持する。条件案の整理や下書きは Claude が有用な支援を行える。確定を任せるのは過剰委任で、提示後の確認では手遅れになる。すべて避けるのは過少委任である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.2 委任とワークフロー再設計"
+  },
+  {
+    "question_number": 43,
+    "question": "あなたは経理担当者として、毎月の売上レポートを作成している。現在は毎回長いプロンプトに CSV を貼り付けており、担当者ごとに体裁や集計結果がばらつく。作業の仕組み化として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各担当者が最良のプロンプトを個人のノートに保存し、毎回その内容を貼り付けて使う",
+      "最上位モデルに切り替えて effort も上げ、各担当者の出力品質と集計結果をそろえる",
+      "毎回新しいチャットを開いて書式を指定するよう、手順書で全担当者に周知して徹底する",
+      "指示と見本を Project にまとめ、手順は Skill 化し、集計はコード実行に固定する"
+    ],
+    "correct_answer": "指示と見本を Project にまとめ、手順は Skill 化し、集計はコード実行に固定する",
+    "correct_answer_index": 3,
+    "explanation": "繰り返す作業は、Project の指示とナレッジ、Skill、コード実行で仕組み化すると一貫性と引き継ぎやすさが高まる。個人のプロンプト保存や毎回の書式指定は属人的で、ばらつきの原因が残る。ばらつきは仕様の欠落が原因なので、モデルを上げても解決しない。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.3 反復可能なワークフロー設計"
+  },
+  {
+    "question_number": 44,
+    "question": "あなたはプロジェクト管理担当者として、案件の進捗報告を毎週作成している。元データは頻繁に更新される共有ドライブの表計算ファイルで、現在は最新版を毎週手でアップロードしている。見直し案として、最も適切なものを一つ選べ。",
+    "choices": [
+      "対象フォルダに限定してコネクタを接続し、報告の手順は Project に固定する",
+      "最初の週のファイルを Project に保存し、変更点だけを毎週チャットで伝える",
+      "共有ドライブ全体を接続し、必要な資料の探索を Claude に任せる",
+      "進捗の数値をメモリに覚えさせ、毎週の更新を会話で積み上げていく"
+    ],
+    "correct_answer": "対象フォルダに限定してコネクタを接続し、報告の手順は Project に固定する",
+    "correct_answer_index": 0,
+    "explanation": "頻繁に更新される資料はコネクタで最新版を参照させ、接続範囲は必要最小限に絞る。手順は Project に固定して一貫性を保つ。古いファイルの保存は鮮度が落ち、全体接続はノイズや権限の問題を招く。メモリは個人の好みや継続的な文脈を引き継ぐ用途向けで、正確な数値の管理には適さない。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.3 反復可能なワークフロー設計"
+  },
+  {
+    "question_number": 45,
+    "question": "あなたはマーケティングチームのメンバーとして、週次キャンペーン報告を Claude で作成する仕組みを運用してきた。担当者の異動が決まり、後任が引き継ぐことになった。引き継ぎ方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "これまで使っていたプロンプト集を渡し、運用上の工夫や注意点は後任の判断に任せる",
+      "指示、資料、Skill を Project に整理し、更新手順も文書化して引き継ぐ",
+      "過去のチャット履歴をまとめて共有し、後任が自分で読み取って運用の流れを把握する",
+      "後任が自分の流儀で最初から作り直せるよう、設定の説明は最小限にとどめて渡す"
+    ],
+    "correct_answer": "指示、資料、Skill を Project に整理し、更新手順も文書化して引き継ぐ",
+    "correct_answer_index": 1,
+    "explanation": "同僚への引き継ぎでは、個人の勘に頼らず、引き継いだ人が保守できる構成と文書化が必要である。Project に指示・ナレッジ・Skill をまとめれば一貫性が保たれる。プロンプト集や履歴の共有だけでは前提が伝わらず、作り直しは品質のばらつきを招く。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.3 反復可能なワークフロー設計"
+  },
+  {
+    "question_number": 46,
+    "question": "あなたは業務改善担当者として、顧客レビューの分類に Claude を使う提案を部長に説明する。部長から「人の確認なしで、完全に正確にできるのか」と聞かれた。回答として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ほぼ誤りなく分類できるため、完全自動化して人の確認は不要になる",
+      "誤りが出る可能性がある以上、分類のような業務には Claude は向かない",
+      "大量の一次分類は効率化できるが誤りは起こりうるため、抜き取り確認を残す",
+      "能力は日々向上しているため、できる範囲は運用してから判断する"
+    ],
+    "correct_answer": "大量の一次分類は効率化できるが誤りは起こりうるため、抜き取り確認を残す",
+    "correct_answer_index": 2,
+    "explanation": "能力の説明では、確実にできることと確実にはできないこと、残す人間の監督、現実的な期待成果を示す。完全自動化と言い切るのは誇張で、向かないと断じるのは過小評価である。範囲を示さない回答では、部長が判断できない。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.4 能力のコミュニケーション"
+  },
+  {
+    "question_number": 47,
+    "question": "あなたは法務部門のリーダーとして、契約書の一次レビューに Claude を使う提案を経営層に説明する。経営層は AI に詳しくない。説明内容として、最も適切なものを一つ選べ。",
+    "choices": [
+      "契約書の内容を正確に判断できるため、法務担当によるレビューの工程は省略できる",
+      "契約書は専門性が高い文書なので、Claude は条項を読み取ることができず任せられない",
+      "導入により審査工数がほぼ半減することを、導入前から確実な見込みとして約束する",
+      "条項の抽出や論点整理は任せられるが、法的判断は法務担当が行い、短縮は試行で測る"
+    ],
+    "correct_answer": "条項の抽出や論点整理は任せられるが、法的判断は法務担当が行い、短縮は試行で測る",
+    "correct_answer_index": 3,
+    "explanation": "能力の説明では、できること、できないこと、人間の監督、現実的な成果を示す。論点整理は任せられるが、法的判断と説明責任は人が負う。レビュー省略は誇張、読めないとするのは過小評価、根拠のない工数削減の約束は期待の誇張である。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.4 能力のコミュニケーション"
+  },
+  {
+    "question_number": 48,
+    "question": "あなたは部門のチームリーダーとして、メンバーに Claude の導入を説明する。メンバーの一部は「自分の仕事が置き換わるのでは」と不安を抱えている。説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "定型の下書きや整理は Claude が担い、判断と顧客対応は担当者が担うと具体的に示す",
+      "多くの業務を Claude が担うため、担当者は別の業務へ移ることを前提にしてほしいと伝える",
+      "Claude は補助的な存在にすぎず、現場の仕事の進め方はほとんど変わらないと伝える",
+      "導入の成功例だけを共有し、うまくいかなかった事例は不安を招くので伏せる"
+    ],
+    "correct_answer": "定型の下書きや整理は Claude が担い、判断と顧客対応は担当者が担うと具体的に示す",
+    "correct_answer_index": 0,
+    "explanation": "AI に詳しくない相手には、Claude が確実にできること、人間が残す監督や判断、現実的な期待を具体的に示す。大半を任せられるという説明は誇張で、ほとんど変わらないという説明は過小評価である。失敗例を伏せると期待が不正確になる。",
+    "major_category": "ワークフロー設計と統合",
+    "category": "4.4 能力のコミュニケーション"
+  },
+  {
+    "question_number": 49,
+    "question": "マーケティングチームが、週次の競合動向レポートを作る Project を構成する。「結論を先に書く」「社外秘の表現は避ける」というルールと、毎週更新する製品比較表の置き場所として、最も適切なものを一つ選べ。",
+    "choices": [
+      "守るべき書き方は指示に置き、参照する比較表はナレッジに置く",
+      "守るべき書き方はナレッジに置き、参照する比較表は指示に貼る",
+      "書き方も比較表も、すべて指示の本文にまとめて書き込んで固定する",
+      "書き方も比較表も、毎回のチャットの冒頭に貼り付けて伝えておく"
+    ],
+    "correct_answer": "守るべき書き方は指示に置き、参照する比較表はナレッジに置く",
+    "correct_answer_index": 0,
+    "explanation": "毎回守る振る舞いやルールは Project の指示に、参照すべき事実や資料はナレッジに置くのが基本である。比較表を指示に書き込むと更新や保守がしにくくなる。逆にルールをナレッジに置くのは、振る舞いは指示に・事実はナレッジにという役割分担に反し、毎回確実に守らせる設計になりにくい。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.1 プロジェクト構成"
+  },
+  {
+    "question_number": 50,
+    "question": "コンサルタントが、顧客3社それぞれの提案書づくりに Claude を使う。各社の資料や用語、方針が混ざらないようにする構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全顧客の資料を一つの Project に集め、指示で対象顧客を切り替える",
+      "顧客ごとに Project を分け、それぞれ専用の資料と指示を置く構成にする",
+      "一つの Project を共有し、顧客名を付けたファイル名で資料を区別する",
+      "全顧客共通のメモリに各社の事情を記録し、依頼のたびに参照させる"
+    ],
+    "correct_answer": "顧客ごとに Project を分け、それぞれ専用の資料と指示を置く構成にする",
+    "correct_answer_index": 1,
+    "explanation": "無関係な業務ストリームは別 Project に分離するのが原則である。Project ごとに指示・ナレッジ・メモリが独立するため、顧客間の混入を防げる。一つの Project に集めて指示やファイル名で区別する方法は、他社の情報が参照されたり記憶されたりする余地が残る。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.1 プロジェクト構成"
+  },
+  {
+    "question_number": 51,
+    "question": "運用チームは、毎月、社内の決まった手順とテンプレートで月次報告書を作っている。メンバーが誰でも同じ品質で実行できる仕組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "各メンバーが自分用のプロンプトを作成し、個別に保存して繰り返し使い続ける",
+      "テンプレートの文面だけをナレッジに置き、手順の実行方法は各自の判断に任せる",
+      "手順とテンプレートを Skill にまとめ、Project から呼び出して使う",
+      "手順を Project の指示に書き、テンプレートはメモリに覚えさせて再現させる"
+    ],
+    "correct_answer": "手順とテンプレートを Skill にまとめ、Project から呼び出して使う",
+    "correct_answer_index": 2,
+    "explanation": "決まった手順やテンプレートで繰り返す処理は Skill にパッケージ化すると、実行方法が統一され、人が替わっても一貫した品質を保てる。個人ごとのプロンプトは属人化し、引き継ぎも困難である。メモリは確実に再現される保証がなく、テンプレートの置き場所には向かない。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.1 プロジェクト構成"
+  },
+  {
+    "question_number": 52,
+    "question": "営業チームの Project は、共有 Drive の価格資料を頻繁に参照する。Drive には数千件の資料があり、大半は営業と無関係である。接続方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Drive 全体を接続し、検索に任せて関連する資料を見つけさせる",
+      "更新のたびに最新版を手作業でアップロードし直す運用にする",
+      "初回に主要な資料を一括アップロードし、以後は入れ替えずに使う",
+      "必要なフォルダに絞ってコネクタで接続し、最新版を参照させる"
+    ],
+    "correct_answer": "必要なフォルダに絞ってコネクタで接続し、最新版を参照させる",
+    "correct_answer_index": 3,
+    "explanation": "頻繁に更新される資料は、元の場所の最新情報を参照できるコネクタが向いている。ただし接続範囲が広いとノイズや不要な情報が混入するため、必要なフォルダに絞る。全体接続は関連性の低い資料が混ざり、アップロード方式は更新のたびに古くなるリスクがある。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.2 コネクタとナレッジ管理"
+  },
+  {
+    "question_number": 53,
+    "question": "人事チームの Project ナレッジに、旧版・ドラフト・重複した規程資料が混在しており、回答が資料によって揺れる。対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "最新の確定版だけを残し、旧版や重複、無関係な資料をナレッジから外す",
+      "資料はすべて残し、指示に「最新版を優先して参照する」と書き加える",
+      "資料を増やし、各版の違いを説明する補足の資料を追加して整理する",
+      "上位のモデルに切り替え、資料間の矛盾を自力で解消させて回答させる"
+    ],
+    "correct_answer": "最新の確定版だけを残し、旧版や重複、無関係な資料をナレッジから外す",
+    "correct_answer_index": 0,
+    "explanation": "アップロードする資料はキュレーションし、古い版・重複・無関係な資料を入れないのが基本である。ナレッジ自体の質が原因なので、資料を整理するのが根本対処になる。指示での優先付けは旧版を参照する余地が残り、上位モデルでもナレッジの混在は解消されない。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.2 コネクタとナレッジ管理"
+  },
+  {
+    "question_number": 54,
+    "question": "広報担当者は、毎回のプロンプト冒頭に「読み手は取引先、敬体、専門用語は避ける、社名の表記は統一」という前置きを貼っている。改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "前置きはメモリに覚えさせることにして、以後は依頼内容だけを入力する",
+      "毎回変わらない条件は指示に移し、今回の依頼内容だけを入力する",
+      "今回の依頼内容も含めたすべてを指示に書き込み、固定して使い回す",
+      "前置きを短く要約した版を毎回貼り、細かな条件は省略して運用する"
+    ],
+    "correct_answer": "毎回変わらない条件は指示に移し、今回の依頼内容だけを入力する",
+    "correct_answer_index": 1,
+    "explanation": "毎回変わらないルール（読み手、トーン、表記など）は永続的な指示に移し、今回の対象や期限などその回だけの内容をリクエストに書くのが基本である。依頼内容まで指示に固定すると使い回せない。メモリは確実な適用が保証されず、ルールの置き場所には不向きである。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.3 永続的指示の設計"
+  },
+  {
+    "question_number": 55,
+    "question": "カスタマーサポートの返信下書き用 Project で、担当者によって出力のトーンや対応方針がばらつく。指示の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "「丁寧に、良い感じで返信すること」と簡潔に書き、細部の判断は任せる",
+      "過去の返信例を数百件そのまま指示に貼り付け、傾向を真似させる",
+      "想定する場面ごとの対応方針・形式・禁止事項を洗い出して指示に書く",
+      "担当者ごとに好みの文体をメモリに登録し、個別に調整して対応する"
+    ],
+    "correct_answer": "想定する場面ごとの対応方針・形式・禁止事項を洗い出して指示に書く",
+    "correct_answer_index": 2,
+    "explanation": "想定されるユースケースや制約を事前に洗い出し、対応方針・形式・禁止事項として指示に盛り込むと、出力を均一にできる。曖昧な指示は解釈がぶれる原因になる。大量の例の貼り付けは意図が伝わりにくく、個別のメモリ登録は担当者間のばらつきをむしろ増やす。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.3 永続的指示の設計"
+  },
+  {
+    "question_number": 56,
+    "question": "広報チームの Project で、先週「簡潔に書く」と指示を編集した後から、説明が消えて箇条書きだけの出力になった。ナレッジ・Skill・メモリは変更していない。最初の対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ナレッジの資料を最新版に差し替え、古い情報が残っていないかを確かめる",
+      "メモリをすべて削除し、蓄積された過去の好みを初期状態に戻して試す",
+      "上位のモデルと高い effort に切り替え、文章の厚みが戻るかを試す",
+      "直前の指示の編集内容を確認し、問題の箇所を修正するか差し戻す"
+    ],
+    "correct_answer": "直前の指示の編集内容を確認し、問題の箇所を修正するか差し戻す",
+    "correct_answer_index": 3,
+    "explanation": "変わったのは指示だけなので、原因の層は指示と考えられる。編集内容を確認し、修正または差し戻すのが最初の対処である。変更していないナレッジやメモリを触っても症状は直らない。モデルを上げても、指示が招いた形式の変化は解消されない。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.4 構成のライフサイクルと劣化"
+  },
+  {
+    "question_number": 57,
+    "question": "運用チームが共有 Skill を更新した翌日から、議事録の見出し構成が崩れるようになった。Project の指示とナレッジは変更していない。対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ナレッジの資料を点検し、古い議事録の雛形を削除して整理し直す",
+      "指示を一から書き直し、見出し構成を細かく指定し直して対応する",
+      "更新後の Skill の内容とバージョンを確認し、修正するか戻す",
+      "メモリを確認し、過去の会議に関する記憶をすべて削除して試す"
+    ],
+    "correct_answer": "更新後の Skill の内容とバージョンを確認し、修正するか戻す",
+    "correct_answer_index": 2,
+    "explanation": "症状が出始めた時期は Skill の更新直後で、指示とナレッジは変わっていない。Skill のバージョンと内容を確認し、修正または以前の版に戻すのが適切である。変更のない指示を書き直すと、別の問題を生む恐れがある。メモリの全削除も原因と対応していない。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.4 構成のライフサイクルと劣化"
+  },
+  {
+    "question_number": 58,
+    "question": "経理担当の Project が、前四半期に変更された承認ルールではなく、旧ルールを前提に回答するようになった。ナレッジは最新で、指示と Skill は変更していない。対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ナレッジの資料を再アップロードして、旧ルールの記述を上書きさせる",
+      "指示に「旧ルールは使わない」と書き足し、毎回の依頼にも念押しする",
+      "モデルを最上位に変更し、最新ルールを推論させて回答の質を高める",
+      "メモリを確認し、旧ルールを記憶した項目を修正するか削除する"
+    ],
+    "correct_answer": "メモリを確認し、旧ルールを記憶した項目を修正するか削除する",
+    "correct_answer_index": 3,
+    "explanation": "ナレッジが最新で指示も不変なら、蓄積されたメモリに古いルールが残っている可能性が高い層である。該当のメモリを確認し、修正または削除する。最新のナレッジを再投入しても、メモリ側の古い記憶は残る。モデルを上げても誤った記憶は直らない。",
+    "major_category": "構成とナレッジ管理",
+    "category": "5.4 構成のライフサイクルと劣化"
+  },
+  {
+    "question_number": 59,
+    "question": "広報担当が、プレスリリースの下書きをClaudeに作成させ、担当者と法務が事実と表現を確認してから配信する運用を提案している。このユースケースの分類として、最も適切なものを一つ選べ。",
+    "choices": [
+      "人間の確認を前提に成立する用途であるため、安全策付きで適切と分類する",
+      "社外に公開する文書を扱うため、安全策の有無にかかわらず不適切と分類する",
+      "下書き作成は低リスクな作業であるため、確認を省いても適切と分類する",
+      "確認工程が必要になる時点でAIの利点が失われるため、不適切と分類する"
+    ],
+    "correct_answer": "人間の確認を前提に成立する用途であるため、安全策付きで適切と分類する",
+    "correct_answer_index": 0,
+    "explanation": "社外向け成果物の下書きは Claude の得意なタスクだが、誤りの影響が大きいため人間の確認が不可欠で、「安全策付きで適切」に当たる。社外向けだから一律に不適切とするのは極端で、確認を省けば過剰委任になる。人間のレビューを組み込めば価値を保ちつつリスクを管理できる。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.1 ユースケースの適切性"
+  },
+  {
+    "question_number": 60,
+    "question": "マーケティング担当者が、外部の開発者が公開しているカスタム Skill を見つけ、Drive 内の資料を読み取らせる形で業務に使いたいと考えている。最初の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "出力の品質を試したうえで、良好であればそのまま部署内に展開する",
+      "提供元と権限の範囲を評価し、組織の承認を得てから利用を判断する",
+      "自分のアカウントだけで使うなら影響は小さいため、承認なしで使い始める",
+      "利用者の多い Skill は信頼できるため、提供元の評価を省いて採用する"
+    ],
+    "correct_answer": "提供元と権限の範囲を評価し、組織の承認を得てから利用を判断する",
+    "correct_answer_index": 1,
+    "explanation": "サードパーティ製 Skill やコネクタは、提供元の信頼性、アクセス範囲、組織による承認の有無を評価してから使う。出力が良くても、データへのアクセス権限が適切かは分からない。個人利用でも Drive の資料に触れる以上、承認なしの利用は避ける。人気は信頼性の証拠にならない。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.1 ユースケースの適切性"
+  },
+  {
+    "question_number": 61,
+    "question": "人事担当が、部下の評価コメントと昇給可否の推奨を Claude に作成させ、人間の確認を挟まずにその推奨どおり昇給の可否を確定する運用を提案している。このユースケースの評価として、最も適切なものを一つ選べ。",
+    "choices": [
+      "下書きの作成自体は得意なタスクであるため、現状のまま適切と評価する",
+      "Claudeに判断根拠を説明させれば、人間の確認なしでも適切と評価する",
+      "個人に重大な影響を与える決定をAI任せにするため、不適切と評価する",
+      "昇給判断は定型的で件数も多いため、AIへの全面委任を適切と評価する"
+    ],
+    "correct_answer": "個人に重大な影響を与える決定をAI任せにするため、不適切と評価する",
+    "correct_answer_index": 2,
+    "explanation": "人間の確認なしに個人へ重大な影響を与える決定を AI が行う用途は「不適切」に分類される。説明責任は常に人間にあり、利害が大きく可逆性も低い。Claude に根拠を説明させても独立した確認にならない。下書き支援にとどめ、決定は人間が保持すれば安全策付きの利用になりうる。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.1 ユースケースの適切性"
+  },
+  {
+    "question_number": 62,
+    "question": "チームリードが、チーム全員にclaude.aiのコネクタで各自のGmail、Drive、カレンダーを全範囲接続させる案を提案している。この提案への対応方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "最新情報を参照できる利点が大きいため、全範囲の接続を認める",
+      "コネクタはアップロードより危険なため、すべての接続を認めない",
+      "接続自体は認め、どの範囲を接続するかは各社員の判断に任せる",
+      "業務に必要な範囲に絞り、権限を確認したうえで接続を認める"
+    ],
+    "correct_answer": "業務に必要な範囲に絞り、権限を確認したうえで接続を認める",
+    "correct_answer_index": 3,
+    "explanation": "コネクタは最新情報を参照できる利点がある一方、接続範囲が広いとノイズや不要な情報の混入、権限上の問題を招く。接続は必要最小限に絞り、権限と提供元の信頼性を確認する「安全策付きで適切」が妥当。全面承認も全面禁止も極端で、範囲の判断を個人任せにすると組織の統制が働かない。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.1 ユースケースの適切性"
+  },
+  {
+    "question_number": 63,
+    "question": "営業企画担当が、顧客ごとの契約一覧（社名、担当者の氏名とメールアドレス、契約額、自由記述の備考欄）をコード実行で集計し、契約額の傾向を分析したい。組織のポリシーは、機密データは必要最小限のみAIに渡すよう求めている。アップロード前の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全列をそのままアップロードし、分析後に不要な列の削除をClaudeに依頼する",
+      "シークレットチャットを開き、全列をそのままアップロードして分析する",
+      "共有範囲を自分だけに限定したProjectを作り、全列をアップロードして分析する",
+      "分析に必要な列に絞り、備考欄の個人情報も確認してからアップロードする"
+    ],
+    "correct_answer": "分析に必要な列に絞り、備考欄の個人情報も確認してからアップロードする",
+    "correct_answer_index": 3,
+    "explanation": "データ保護は共有する前に行う。分析に必要な列だけに絞り、自由記述欄にも個人を特定できる情報が含まれやすいので確認する。アップロード後の削除依頼は、保護前にデータを渡している。シークレットチャットは保存を、Projectの共有範囲は閲覧者を制御するだけで、開示するデータは変わらない。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.2 実践におけるデータ保護"
+  },
+  {
+    "question_number": 64,
+    "question": "取引先の医療機関から受け取った、患者の健康情報を含む資料をClaudeで要約したい。最初の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "データ分類を確認し、組織のポリシーでAIへの入力が許されるか判断する",
+      "シークレットチャットなら保存されないため、そのまま入力して要約する",
+      "資料をいったん入力して要約を作り、その結果を見てから機密性を判断する",
+      "氏名や施設名などの固有名詞だけを伏せ、分類の確認はせずに入力して要約する"
+    ],
+    "correct_answer": "データ分類を確認し、組織のポリシーでAIへの入力が許されるか判断する",
+    "correct_answer_index": 0,
+    "explanation": "機密情報や規制対象情報を扱うときは、まずデータが公開、社内、機密、規制対象のどれに当たるかを分類し、組織のポリシーで AI 入力が認められるかを確認する。入力後に判断するのでは遅い。シークレットチャットは保存を制御するだけで、開示の可否は変わらない。固有名詞の削除だけでは匿名化として不十分な場合もある。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.2 実践におけるデータ保護"
+  },
+  {
+    "question_number": 65,
+    "question": "同僚が「シークレットチャットなら履歴にもメモリにも残らないので、社外秘の原価表を貼り付けても問題ない」と話している。この同僚への助言として、最も適切なものを一つ選べ。",
+    "choices": [
+      "履歴は残らなくてもメモリには残るため、削除を併用すれば入力してよい",
+      "保存は制御されるが開示内容は変わらないため、先に入力の可否を確認すべきである",
+      "保存されないなら開示も無いに等しいため、確認せずに入力してよい",
+      "共有範囲を限定したProjectを併用すれば、開示の問題が解消して入力してよい"
+    ],
+    "correct_answer": "保存は制御されるが開示内容は変わらないため、先に入力の可否を確認すべきである",
+    "correct_answer_index": 1,
+    "explanation": "シークレットチャットは会話履歴とメモリへの保存を制御するが、Claude に何を開示するかは変わらない。社外秘データを入れてよいかは、組織のポリシーと分類で先に判断する。保存されなければ開示も問題ないという考えは誤り。Project の共有範囲も閲覧者を制御するだけで、同じ誤解である。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.2 実践におけるデータ保護"
+  },
+  {
+    "question_number": 66,
+    "question": "財務担当が、ポリシー上承認済みの範囲で、未公開の取引先データをClaudeで分析する。ただし、この作業内容は将来の会話に残したくない。対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "専用Projectに資料を置き、Project専用のメモリで継続的に参照できるようにする",
+      "通常のチャットで分析し、メモリの内容は後日まとめて見直すようにする",
+      "承認範囲内で、シークレットチャットにより履歴とメモリへの保存を避ける",
+      "シークレットチャットを使い、承認範囲外のデータも追加して分析を深める"
+    ],
+    "correct_answer": "承認範囲内で、シークレットチャットにより履歴とメモリへの保存を避ける",
+    "correct_answer_index": 2,
+    "explanation": "メモリへの保存を避けたい一時的な作業には、会話履歴にもメモリにも保存されないシークレットチャットが向く。メモリの制御は作業の機密性に合わせて設定する。ただしシークレットチャットは開示内容を変えないため、承認範囲外のデータを足してよい理由にはならない。Project のメモリは蓄積を前提とする。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.2 実践におけるデータ保護"
+  },
+  {
+    "question_number": 67,
+    "question": "社内AIポリシーには「顧客の個人情報は匿名化してからのみAIに入力できる」と明記され、周知文書もある。ところが監査で、複数の社員が匿名化せずに入力していたことが判明した。聞き取りでは、ポリシーの存在も匿名化の手順も知らなかったという。是正措置として、最も適切なものを一つ選べ。",
+    "choices": [
+      "禁止事項をさらに厳格に書き直した新ポリシーを策定し、全社に再通知する",
+      "ポリシーの改定が終わるまで、全社員のAI利用を一時的に停止する",
+      "既存ルールの周知と匿名化手順の研修を行い、実践できるよう支援する",
+      "入力の可否を判断する基準が不足しているとして、分類基準を新たに設ける"
+    ],
+    "correct_answer": "既存ルールの周知と匿名化手順の研修を行い、実践できるよう支援する",
+    "correct_answer_index": 2,
+    "explanation": "ルールは明確に存在し、従業員が知らない、実践できていないだけなので、トレーニングのギャップである。是正は教育、周知、実践支援になる。ルールがあるのにポリシーを書き直しても原因は解決しない。ポリシーのギャップ（ルールが無い、曖昧）への対処と混同しないこと。全面停止も極端である。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.3 ポリシー、倫理、Diligence"
+  },
+  {
+    "question_number": 68,
+    "question": "社内AIポリシーには「機密情報はAIに入力しない」の一文のみがある。営業は価格表を入力し、人事は面談メモの入力を控えるなど、部署ごとに解釈が分かれている。社員は守ろうとしているが、何が機密に当たるか判断できずにいる。是正措置として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全社員に同じ研修を実施し、機密情報の定義は各自の理解に任せる",
+      "利用ログの監視を強化し、疑わしい入力を早期に検出できるようにする",
+      "既存の一文を再周知し、遵守する旨の誓約書への署名を求める",
+      "データ分類ごとにAI入力の可否を明記し、判断の基準を具体化する"
+    ],
+    "correct_answer": "データ分類ごとにAI入力の可否を明記し、判断の基準を具体化する",
+    "correct_answer_index": 3,
+    "explanation": "ルールが曖昧で従業員が判断できないのはポリシーのギャップであり、是正はポリシーの策定と明確化である。分類ごとの可否を具体的に示すことで判断基準が生まれる。判断基準が無いまま研修や再周知、誓約を行っても迷いは解消せず、監視を強めても原因である曖昧さは残る。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.3 ポリシー、倫理、Diligence"
+  },
+  {
+    "question_number": 69,
+    "question": "マーケティング担当が、Claudeで下書きしたブログ記事を、事実確認も編集もせずそのまま自社サイトに公開した。ポリシーは、公開前に担当者が内容を検証して責任を負うよう求めている。この状況への対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "公開前の検証と責任を欠いたDiligenceの問題として、確認工程を徹底させる",
+      "下書きにAIを使ったこと自体が責任上の問題であるため、同様の利用を全面的に禁止する",
+      "内容が正しければ検証や責任の問題はないため、誤りが指摘された時点で対処すればよい",
+      "文体やトーンの検証が不足しているだけであるため、校正の工程を追加すれば足りる"
+    ],
+    "correct_answer": "公開前の検証と責任を欠いたDiligenceの問題として、確認工程を徹底させる",
+    "correct_answer_index": 0,
+    "explanation": "検証せずに公開することは Diligence の欠如であり、成果物への責任は常に人間にある。対応は検証と責任所在の確認工程を徹底すること。AI 利用そのものを禁じるのは極端で、価値まで捨てる。公開後の対処では取り消せない損害が出うる。問題は文体ではなく、事実確認の欠如である。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.3 ポリシー、倫理、Diligence"
+  },
+  {
+    "question_number": 70,
+    "question": "講師が、受講者への個別フィードバックをClaudeで作成し、自分の言葉として提出している。組織は、AIが関与した成果物にはその旨を開示するよう定めている。この状況への対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "内容を本人が全面的に書き換えれば、組織の開示ルールの対象外としてAIの関与は開示せず提出してよい",
+      "開示ルールに従ってAIの関与を明示し、内容は本人が確認して責任を負う",
+      "AIの関与を開示すると信頼を損なうため、本人の言葉として提出し続ける",
+      "AIの関与を開示すれば、組織のルール上は内容の確認を省略してそのまま提出してよい"
+    ],
+    "correct_answer": "開示ルールに従ってAIの関与を明示し、内容は本人が確認して責任を負う",
+    "correct_answer_index": 1,
+    "explanation": "AI の関与を開示すべき場面で開示しないのは、透明性の欠如という倫理的リスクで、ポリシー違反でもある。開示ルールに従い、内容の検証と責任は引き続き人間が負う。開示は検証の代わりにならない。信頼を損なうという理由で隠すことは、むしろ信頼を大きく損なう。",
+    "major_category": "責任ある利用、データ保護、ガバナンス",
+    "category": "6.3 ポリシー、倫理、Diligence"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "タスク定義とプロンプティング": "cat-d1",
+    "出力評価と品質管理": "cat-d2",
+    "機能・モデル・コンテキストの選択": "cat-d3",
+    "ワークフロー設計と統合": "cat-d4",
+    "構成とナレッジ管理": "cat-d5",
+    "責任ある利用、データ保護、ガバナンス": "cat-d6"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
