@@ -110,21 +110,38 @@ CertQuizNotifications.init('announcements.json', document.querySelector('.header
 
 ## Step 2: ルート index.html に試験カードを追加
 
-`index.html` の `<!-- 今後追加予定の試験 -->` コメントの直前に以下を挿入する：
+ルート `index.html` は提供元（主催者）ごとのセクションに分かれている。
+該当する提供元の `<section class="provider-section">` 内の `.exam-grid` の末尾（プレースホルダーがある場合はその直前）に以下を挿入する。
+提供元セクション内では見出しで提供元がわかるため、カードに `badge` は付けない：
 
 ```html
-<a class="exam-card <css-class>" href="exams/<exam-id>/index.html">
-  <span class="badge"><主催者名></span>
-  <h3><試験名></h3>
-  <p><説明文></p>
-</a>
+      <a class="exam-card <css-class>" href="exams/<exam-id>/index.html">
+        <h3><試験名></h3>
+        <p><説明文></p>
+      </a>
 ```
 
-`<css-class>` は新しいカラーに合わせて `.exam-card` に追加する CSS クラスを決め、
-対応するスタイルをルート `index.html` の `<style>` ブロックに追記する：
+あわせて以下の件数表示を更新する：
+
+- 先頭のジャンプリンク `.provider-nav` の「<提供元名>（N）」
+- セクション見出し `.provider-head` 内の `.count`（「…・N件」）
+
+**新しい提供元の場合**は、既存セクションと同じ構造でセクションを追加する：
+
+```html
+  <section class="provider-section" aria-labelledby="<css-class>">
+    <div class="provider-head" id="<css-class>"><span class="dot <css-class>"></span><h3><主催者名></h3><span class="count"><資格の総称>・1件</span></div>
+    <div class="exam-grid">
+      （カード）
+    </div>
+  </section>
+```
+
+さらに `.provider-nav` にジャンプリンク `<a href="#<css-class>"><span class="dot <css-class>"></span><主催者名>（1）</a>` を追加し、
+ルート `index.html` の `<style>` ブロックに識別色を追記する：
 
 ```css
-.exam-card.<css-class> .badge { background: <tint色>; color: <dark色>; }
+.dot.<css-class> { background: <ブランド色>; }
 ```
 
 ---

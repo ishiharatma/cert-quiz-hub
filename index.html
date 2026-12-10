@@ -224,6 +224,82 @@
   .exam-card.placeholder:hover { box-shadow: none; border-color: var(--border); }
   .exam-card.placeholder .badge { background: #dfe3e6; color: #6b7280; }
 
+  /* ---- Provider sections ---- */
+  .provider-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .provider-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--accent-dark);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    transition: border-color 0.15s;
+  }
+  .provider-nav a:hover { border-color: var(--accent); }
+  .provider-section { margin-top: 28px; }
+  .provider-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 10px 0 8px;
+    background: var(--bg);
+    border-bottom: 2px solid var(--border);
+    scroll-margin-top: 0;
+  }
+  .provider-head h3 { margin: 0; font-size: 1.1rem; }
+  .provider-head .count { font-size: 0.78rem; color: var(--muted); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+  .dot.anthropic { background: #d97757; }
+  .dot.aws { background: #ff9900; }
+  .dot.sakura { background: #4caf50; }
+  @media (max-width: 639px) {
+    .exam-grid { grid-template-columns: 1fr; gap: 10px; }
+    .exam-card { padding: 14px 16px; }
+    .exam-card p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  /* ---- Scroll to top ---- */
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+
 </style>
 </head>
 <body>
@@ -260,58 +336,67 @@
 <div class="container">
 
   <h2 class="section-title">試験を選ぶ</h2>
-  <div class="exam-grid">
+  <nav class="provider-nav" aria-label="提供元へ移動">
+    <a href="#anthropic"><span class="dot anthropic"></span>Anthropic（5）</a>
+    <a href="#aws"><span class="dot aws"></span>Amazon Web Services（1）</a>
+    <a href="#sakura"><span class="dot sakura"></span>さくらインターネット（1）</a>
+  </nav>
 
-    <a class="exam-card sakura" href="exams/sacloud-ai-certification/index.html">
-      <span class="badge">さくらインターネット</span>
-      <h3>さくらのAI検定</h3>
-      <p>学習ガイドと100問の想定問題集で対策できます。</p>
-    </a>
-
-    <a class="exam-card aws" href="exams/aws-aib-c01/index.html">
-      <span class="badge">Amazon Web Services</span>
-      <h3>AWS Certified AI Business Strategist (AIB-C01)</h3>
-      <p>AI戦略・ガバナンス・変革推進を問うビジネス職向け認定の学習ガイドと100問の想定問題集です。</p>
-    </a>
-
-    <a class="exam-card anthropic" href="exams/claude-ccao-f/index.html">
-      <span class="badge">Anthropic</span>
-      <h3>Claude Certified Associate – Foundations (CCAO-F)</h3>
-      <p>Claude を業務で使いこなす判断力を問うビジネス職向け認定の学習ガイドと70問の想定問題集です。</p>
-    </a>
-
-    <a class="exam-card anthropic" href="exams/claude-ccdv-f/index.html">
-      <span class="badge">Anthropic</span>
-      <h3>Claude Certified Developer – Foundations (CCDV-F)</h3>
-      <p>Claude を使ったアプリ・エージェント開発の実践力を問う開発者向け認定の学習ガイドと70問の想定問題集です。</p>
-    </a>
-
-    <a class="exam-card anthropic" href="exams/claude-ccar-f/index.html">
-      <span class="badge">Anthropic</span>
-      <h3>Claude Certified Architect – Foundations (CCAR-F)</h3>
-      <p>Claude を使った本番システムの設計判断とトレードオフを問うアーキテクト向け認定の学習ガイドと60問の想定問題集です。</p>
-    </a>
-    <a class="exam-card anthropic" href="exams/claude-ccar-p/index.html">
-      <span class="badge">Anthropic</span>
-      <h3>Claude Certified Architect – Professional (CCAR-P)</h3>
-      <p>本番の Claude ソリューションの設計・統合・評価・ガバナンスを一貫して担うアーキテクト上位認定の学習ガイドと70問の想定問題集です。</p>
-    </a>
-    <a class="exam-card anthropic" href="exams/claude-ccdv-p/index.html">
-      <span class="badge">Anthropic</span>
-      <h3>Claude Certified Developer – Professional (CCDV-P)</h3>
-      <p>本番で稼働する Claude システムの信頼性・可観測性・評価・コスト・セキュリティの運用力を問う開発者上位認定の学習ガイドと70問の想定問題集です。</p>
-    </a>
-
-    <!-- 今後追加予定の試験（例）。フォルダを追加したらこのプレースホルダーをリンクに差し替える -->
-    <div class="exam-card placeholder">
-      <span class="badge">準備中</span>
-      <h3>AWS Certified Solutions Architect - Associate</h3>
-      <p>今後追加予定です。</p>
+  <section class="provider-section" aria-labelledby="anthropic">
+    <div class="provider-head" id="anthropic"><span class="dot anthropic"></span><h3>Anthropic</h3><span class="count">Claude 認定資格・5件</span></div>
+    <div class="exam-grid">
+      <a class="exam-card anthropic" href="exams/claude-ccao-f/index.html">
+        <h3>Claude Certified Associate – Foundations (CCAO-F)</h3>
+        <p>Claude を業務で使いこなす判断力を問うビジネス職向け認定の学習ガイドと70問の想定問題集です。</p>
+      </a>
+      <a class="exam-card anthropic" href="exams/claude-ccdv-f/index.html">
+        <h3>Claude Certified Developer – Foundations (CCDV-F)</h3>
+        <p>Claude を使ったアプリ・エージェント開発の実践力を問う開発者向け認定の学習ガイドと70問の想定問題集です。</p>
+      </a>
+      <a class="exam-card anthropic" href="exams/claude-ccar-f/index.html">
+        <h3>Claude Certified Architect – Foundations (CCAR-F)</h3>
+        <p>Claude を使った本番システムの設計判断とトレードオフを問うアーキテクト向け認定の学習ガイドと60問の想定問題集です。</p>
+      </a>
+      <a class="exam-card anthropic" href="exams/claude-ccdv-p/index.html">
+        <h3>Claude Certified Developer – Professional (CCDV-P)</h3>
+        <p>本番で稼働する Claude システムの信頼性・可観測性・評価・コスト・セキュリティの運用力を問う開発者上位認定の学習ガイドと70問の想定問題集です。</p>
+      </a>
+      <a class="exam-card anthropic" href="exams/claude-ccar-p/index.html">
+        <h3>Claude Certified Architect – Professional (CCAR-P)</h3>
+        <p>本番の Claude ソリューションの設計・統合・評価・ガバナンスを一貫して担うアーキテクト上位認定の学習ガイドと70問の想定問題集です。</p>
+      </a>
     </div>
+  </section>
 
-  </div>
+  <section class="provider-section" aria-labelledby="aws">
+    <div class="provider-head" id="aws"><span class="dot aws"></span><h3>Amazon Web Services</h3><span class="count">AWS 認定・1件</span></div>
+    <div class="exam-grid">
+      <a class="exam-card aws" href="exams/aws-aib-c01/index.html">
+        <h3>AWS Certified AI Business Strategist (AIB-C01)</h3>
+        <p>AI戦略・ガバナンス・変革推進を問うビジネス職向け認定の学習ガイドと100問の想定問題集です。</p>
+      </a>
+      <!-- 今後追加予定の試験（例）。フォルダを追加したらこのプレースホルダーをリンクに差し替える -->
+      <div class="exam-card placeholder">
+        <span class="badge">準備中</span>
+        <h3>AWS Certified Solutions Architect - Associate</h3>
+        <p>今後追加予定です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="provider-section" aria-labelledby="sakura">
+    <div class="provider-head" id="sakura"><span class="dot sakura"></span><h3>さくらインターネット</h3><span class="count">さくらのAI検定・1件</span></div>
+    <div class="exam-grid">
+      <a class="exam-card sakura" href="exams/sacloud-ai-certification/index.html">
+        <h3>さくらのAI検定</h3>
+        <p>学習ガイドと100問の想定問題集で対策できます。</p>
+      </a>
+    </div>
+  </section>
 
 </div>
+
+<button type="button" id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
 
 <footer class="site-footer">
   <div class="footer-inner">
@@ -346,6 +431,15 @@
     if (event.key === 'Escape' && qrModal.classList.contains('show')) {
       qrModal.classList.remove('show');
     }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
 </script>
