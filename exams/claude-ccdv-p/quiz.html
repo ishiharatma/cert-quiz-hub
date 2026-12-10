@@ -1,0 +1,1999 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Developer – Professional (CCDV-P) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #c15f3c;
+    --accent-dark: #8f4029;
+    --accent-tint: #f8e9e2;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #f8e9e2; color: #8f4029; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fff4d6; color: #8a5a00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #1d6a6a; }
+  .cat-tag.cat-d7 { background: #fde8e8; color: #a12a2a; }
+  .cat-tag.cat-d8 { background: #eceef1; color: #3d4652; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>Claude Certified Developer – Professional (CCDV-P) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/claude-ccdv-p/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="高度なエージェントアーキテクチャとオーケストレーション">第1分野：高度なエージェントアーキテクチャとオーケストレーション（17%）</option>
+          <option value="本番統合・信頼性・知識のグラウンディング">第2分野：本番統合・信頼性・知識のグラウンディング（20%）</option>
+          <option value="可観測性と本番監視">第3分野：可観測性と本番監視（12%）</option>
+          <option value="高度なデバッグとインシデント対応">第4分野：高度なデバッグとインシデント対応（10%）</option>
+          <option value="評価エンジニアリングと品質保証">第5分野：評価エンジニアリングと品質保証（12%）</option>
+          <option value="大規模なコストとレイテンシの最適化">第6分野：大規模なコストとレイテンシの最適化（8%）</option>
+          <option value="実行時のガードレールと本番セキュリティ">第7分野：実行時のガードレールと本番セキュリティ（11%）</option>
+          <option value="ソフトウェア開発のためのエージェント群の運用">第8分野：ソフトウェア開発のためのエージェント群の運用（10%）</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  Claude Certified Developer – Professional (CCDV-P) の学習用・非公式の想定問題集です。Anthropic 公式の試験問題・サンプル問題を転載したものではありません。内容の正確性には配慮していますが、Anthropic 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "監督役のエージェントが、調査対象の10社を10のワーカーに並列で割り当てている。各ワーカーは担当の会社だけを調べればよいが、監督役の会話履歴全体（他社の調査結果を含む）がそのまま各ワーカーに渡されている。トークン費用が想定の数倍になり、ワーカーが他社の情報を混同する事例も出ている。改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各ワーカーには担当の会社と作業に必要な情報だけを渡し、文脈を分離する",
+      "監督役の会話履歴に加え、全ワーカーの途中結果も互いに共有させるようにする",
+      "ワーカーを1つにまとめ、10社を順番に調べさせて情報の混同を防ぐようにする",
+      "ワーカーに他社の情報を使わないよう指示し、履歴は引き続きすべて渡しておく"
+    ],
+    "correct_answer": "各ワーカーには担当の会社と作業に必要な情報だけを渡し、文脈を分離する",
+    "correct_answer_index": 0,
+    "explanation": "サブエージェントの利点は、作業ごとに文脈を分離できることにある。各ワーカーに必要な情報だけを渡せば、トークン費用が下がり、無関係な情報による混同も防げる。途中結果まで共有すると、問題はさらに悪化する。1つにまとめると並列化の利点を失い、文脈も長くなる。指示を加えても、不要な文脈の費用は減らず、混同も確実には防げない。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.1 マルチエージェントのオーケストレーション"
+  },
+  {
+    "question_number": 2,
+    "question": "監督役のエージェントは、ワーカーから「完了」の報告を受けると次の工程に進む。あるワーカーは、データの取得に一部失敗したまま「完了」と報告し、後工程で欠損したデータが使われた。エージェント間の通信の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ワーカーの報告文を長くさせ、作業の経過を自由な文章で詳しく書かせる",
+      "「完了」の報告を受けたら、監督役が同じ作業をもう一度実行して確かめる",
+      "ワーカーのモデルを上位の階層に替え、失敗を起こしにくいようにしておく",
+      "状態、取得できた範囲、失敗した項目を含む構造化した形式で返させる"
+    ],
+    "correct_answer": "状態、取得できた範囲、失敗した項目を含む構造化した形式で返させる",
+    "correct_answer_index": 3,
+    "explanation": "エージェント間の通信では、成功、部分的な成功、失敗を区別できる契約が必要である。状態、取得できた範囲、失敗した項目を構造化して返させれば、監督役は欠損を検出し、再試行や注記を判断できる。自由な文章では、機械的な判定が難しい。同じ作業の再実行は費用が倍になり、失敗も防げない。上位のモデルにしても、外部の取得の失敗はなくならない。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.1 マルチエージェントのオーケストレーション"
+  },
+  {
+    "question_number": 3,
+    "question": "契約の変更を処理するマルチエージェントシステムで、最終段のエージェントが顧客の契約を書き換える。書き換えは取り消しが難しく、件数は1日数十件である。これまでは、各ワーカーが自分の判断で書き換えていた。人による承認の流れの設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ワーカーが自信がないと申告した場合だけ、人の承認を求めるようにする",
+      "書き換えの直前に、実行する内容そのものを示して人の承認を必須にする",
+      "すべてのエージェントの各手順の前に、人の承認を求めるようにする",
+      "書き換えた後に担当者へ通知し、問題があれば手作業で元に戻す"
+    ],
+    "correct_answer": "書き換えの直前に、実行する内容そのものを示して人の承認を必須にする",
+    "correct_answer_index": 1,
+    "explanation": "人の承認は、取り消しが難しい操作の直前に置き、実行内容そのものを示して判断させる。件数も1日数十件で、承認の負担は許容できる。自己申告の確信度は、統制として信頼できない。すべての手順に承認を置くと、副作用のない処理まで止まる。事後の通知と手作業の復旧では、取り消しが難しい変更を防げない。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.1 マルチエージェントのオーケストレーション"
+  },
+  {
+    "question_number": 4,
+    "question": "数時間かかるデータ移行のエージェントが、途中でコンテナの再起動に遭うと、最初からやり直している。各手順の実行には外部システムへの書き込みが伴う。中断に強くする設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "手順ごとに進捗と結果を永続化し、再開時は最後の完了地点から続ける",
+      "再起動が起きないよう、コンテナに割り当てるメモリの量を増やしておく",
+      "中断した場合は、最初からやり直す処理を自動で始めるように設定する",
+      "進捗をエージェントの会話の中に記録させ、再開時に会話から読み取る"
+    ],
+    "correct_answer": "手順ごとに進捗と結果を永続化し、再開時は最後の完了地点から続ける",
+    "correct_answer_index": 0,
+    "explanation": "長時間のエージェントには、チェックポイントを使った再開の仕組みが必要である。手順ごとの進捗と結果を外部の記録に残せば、中断後も最後の完了地点から再開できる。再開時の重複を防ぐため、外部への書き込みは冪等にしておく。再起動の原因はメモリ不足に限らず、完全には防げない。最初からのやり直しは、時間を浪費し、書き込みを重複させる。会話の中の記録は、プロセスと一緒に失われる。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.2 永続的な実行と状態管理"
+  },
+  {
+    "question_number": 5,
+    "question": "長期間動くエージェントで、使用中のモデルの版を後継の版に切り替える予定がある。エージェントは、過去の作業で得た顧客ごとの方針を参照して動いている。その方針は会話の履歴の中にだけ存在する。版の切り替えに備えた状態管理として、最も適切なものを一つ選べ。",
+    "choices": [
+      "会話の履歴をそのまま後継の版に引き継ぎ、方針もそこから読み取らせる",
+      "版を切り替えた後で、顧客ごとの方針を各顧客に改めて聞き直すようにする",
+      "版の切り替えはやめ、旧版の提供が終わるまで現在の版を使い続けるようにする",
+      "顧客ごとの方針を外部のメモリに保存し、版に依存せずに読み込めるようにする"
+    ],
+    "correct_answer": "顧客ごとの方針を外部のメモリに保存し、版に依存せずに読み込めるようにする",
+    "correct_answer_index": 3,
+    "explanation": "長期間使う状態は、会話の履歴やモデルの版に依存しない外部のメモリに置く。顧客ごとの方針を構造化して保存すれば、版の切り替えやセッションの再作成の後も同じように読み込める。履歴をそのまま渡すと、新しい版で解釈が変わったり、引き継げない要素があったりする。顧客への聞き直しは負担が大きい。旧版の使用を続けても、提供終了で同じ問題が起きる。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.2 永続的な実行と状態管理"
+  },
+  {
+    "question_number": 6,
+    "question": "サポートエージェントのセッションが切れると、それまでに確認した顧客の本人確認の結果や注文番号が失われる。顧客は数時間後に同じ問い合わせを再開することが多い。セッションの管理の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "セッションの有効期限を無期限にし、すべての会話を開いたままにする",
+      "セッションの状態を外部に保存し、同じ顧客の再開時に読み込む",
+      "再開時は最初からやり直させ、本人確認と注文番号の確認を毎回行う",
+      "再開した顧客には、前回の会話の内容をすべて貼り付けるよう依頼する"
+    ],
+    "correct_answer": "セッションの状態を外部に保存し、同じ顧客の再開時に読み込む",
+    "correct_answer_index": 1,
+    "explanation": "中断と再開に耐えるには、セッションの状態を永続化して、再開時に読み込む。本人確認の結果のように有効期限が必要な情報は、期限も含めて保存し、期限切れなら確認し直す。セッションを開いたままにすると、資源を消費し続けるうえ、障害でやはり失われる。毎回のやり直しや、顧客による貼り付けは、利用者の体験を損なう。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.2 永続的な実行と状態管理"
+  },
+  {
+    "question_number": 7,
+    "question": "自律型のエージェントで運用している請求書の処理を見直す。半年分のトレースでは、98%の件が同じ4つの手順を同じ順序でたどっていた。エージェントの費用は、同等の処理をワークフローで行う場合の3倍で、手順の選択の誤りも月に数件起きている。判断として、最も適切なものを一つ選べ。",
+    "choices": [
+      "定型の98%をワークフローに移し、例外だけをエージェントに残す",
+      "自律型のエージェントを維持し、より上位のモデルにして誤りを減らす",
+      "全件をワークフローに移し、例外の件もワークフローの規則で処理する",
+      "トレースは参考にせず、現行の構成をそのまま変えずに運用を続ける"
+    ],
+    "correct_answer": "定型の98%をワークフローに移し、例外だけをエージェントに残す",
+    "correct_answer_index": 0,
+    "explanation": "本番のデータから、手順が固定されている件が大半であることが分かる。この部分は、費用が低く予測しやすいワークフローに移すのが妥当である。手順が決まらない例外の2%だけをエージェントに残せば、柔軟性も保てる。上位のモデルは費用をさらに増やす。例外までワークフローの規則に押し込むと、想定外の件に対応できない。データに基づく見直しをしない理由はない。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.3 規模に応じたアーキテクチャの選択"
+  },
+  {
+    "question_number": 8,
+    "question": "ある社内チームは、決まった手順のレポート作成をワークフローで処理している。しかし、依頼の内容が多様になり、調べる情報源や手順を依頼ごとに変える必要が増えた。トレースでは、ワークフローの分岐の追加が毎週必要になり、分岐に当てはまらない依頼の失敗率が30%に達している。判断として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ワークフローの分岐を増やし続け、新しい依頼の型ごとに規則を加える",
+      "依頼の内容を定型の書式に限定し、書式に合わない依頼は受け付けない",
+      "探索が必要な依頼をエージェントに移し、評価で品質と費用を確かめる",
+      "ワークフローはそのままにし、失敗した依頼は人が手作業で処理する"
+    ],
+    "correct_answer": "探索が必要な依頼をエージェントに移し、評価で品質と費用を確かめる",
+    "correct_answer_index": 2,
+    "explanation": "手順を事前に決められない依頼が増え、分岐の追加が追いつかないなら、モデルが手順を決めるエージェントへの移行を検討する時期である。移行は、評価で品質と費用を比べながら、探索が必要な依頼から進める。分岐を増やし続けると、保守の負担が膨らむ。依頼の制限は、業務の要求を満たさない。手作業での処理は、30%の失敗を放置するのと同じである。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.3 規模に応じたアーキテクチャの選択"
+  },
+  {
+    "question_number": 9,
+    "question": "5つのチームが、それぞれ独自のエージェントループ、再試行の処理、ログの形式を実装している。障害の調査のたびに、チームごとに異なる実装を読み解く必要があり、同じ不具合が複数のチームで繰り返し起きている。組織として採るべき方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各チームの自主性を尊重し、実装の方法はそれぞれのチームに任せ続ける",
+      "共通のハーネスと再利用できるパターンを、組織の標準として定める",
+      "全チームのエージェントを1つの巨大なエージェントに統合して運用する",
+      "障害が起きたチームにだけ、ほかのチームの実装をまねるよう指示する"
+    ],
+    "correct_answer": "共通のハーネスと再利用できるパターンを、組織の標準として定める",
+    "correct_answer_index": 1,
+    "explanation": "同じ種類の問題を複数のチームが個別に解いていると、品質がばらつき、障害の調査も難しくなる。ループ、再試行、ログの形式などを共通のハーネスや再利用できるパターンとして標準化すれば、改善が全チームに行き渡り、調査も容易になる。任せ続けると、問題は解決しない。1つの巨大なエージェントは、責任範囲とコンテキストが肥大化する。場当たり的な模倣では、標準にならない。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.3 規模に応じたアーキテクチャの選択"
+  },
+  {
+    "question_number": 10,
+    "question": "数日続く調査エージェントで、ツールの結果がたまり、コンテキストの上限に近づいている。古いツールの結果は、すでに要点がメモに書き出されていて、再び参照されることはほとんどない。コンテキストの方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "上限に達したらセッションを破棄し、新しいセッションで最初から調べ直す",
+      "ツールの結果は消さずに保持し、コンテキストの大きなモデルに切り替える",
+      "コンテキスト編集で古いツールの結果を消し、要点はメモリに残しておく",
+      "最新のツールの結果から順に消し、古い結果を優先して残すようにする"
+    ],
+    "correct_answer": "コンテキスト編集で古いツールの結果を消し、要点はメモリに残しておく",
+    "correct_answer_index": 2,
+    "explanation": "役目を終えたツールの結果は、コンテキスト編集で消せる。要点をメモリに保存しておけば、情報を失わずにコンテキストの余地を確保できる。会話全体を要約するコンパクションも選択肢になる。セッションの破棄は、それまでの進捗を失う。大きなモデルに替えても、たまり続ける問題は先送りになるだけで、費用も増える。最新の結果から消すのは、優先順位が逆である。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.4 コンテキストとメモリのアーキテクチャ"
+  },
+  {
+    "question_number": 11,
+    "question": "長い会話の途中で、運用者が「今後は回答に必ず出典を付ける」という指示を追加したい。現在は、指示の追加のたびに冒頭のシステムプロンプトを書き換えており、そのたびにキャッシュが無効になって費用が急増している。指示の追加方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "冒頭のシステムプロンプトを書き換え、キャッシュの再作成は必要な費用と考える",
+      "システムプロンプトは変えずに、会話の途中にシステムメッセージとして追加する",
+      "利用者の次の発言の中に、運用者の指示であることを書き添えて送るようにする",
+      "指示の追加はやめて、出典の付け方は利用者が毎回依頼するように案内する"
+    ],
+    "correct_answer": "システムプロンプトは変えずに、会話の途中にシステムメッセージとして追加する",
+    "correct_answer_index": 1,
+    "explanation": "キャッシュは先頭からの一致で効くため、冒頭のシステムプロンプトを書き換えると、それ以降のキャッシュがすべて無効になる。対応するモデルでは、会話の途中にシステムメッセージを追加できる。これなら、キャッシュ済みの履歴を保ったまま運用者の指示を加えられる。利用者の発言に運用者の指示を混ぜると、権限の区別が曖昧になり、インジェクションと区別できない。利用者に毎回依頼させるのは、要件を満たさない。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.4 コンテキストとメモリのアーキテクチャ"
+  },
+  {
+    "question_number": 12,
+    "question": "社内の業務エージェントには、200のツール定義が読み込まれている。1回の作業で使うツールは数個で、ツール定義だけで毎回数万トークンを消費している。ツールの選択の誤りも増えている。ツールの扱いの改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "200のツール定義の説明文を短くし、1つあたりのトークン数を減らす",
+      "ツールの定義をすべてキャッシュし、2回目以降の入力費用だけを下げる",
+      "200のツールを1つの汎用ツールにまとめ、操作の名前を引数で指定させる",
+      "ツール検索を使い、必要なツールの定義だけをその都度読み込ませる"
+    ],
+    "correct_answer": "ツール検索を使い、必要なツールの定義だけをその都度読み込ませる",
+    "correct_answer_index": 3,
+    "explanation": "大きなツール群をすべて文脈に置くと、トークンを消費し、選択の精度も下がる。ツール検索を使って、必要なツールの定義だけを読み込ませれば、両方の問題に対処できる。説明文を短くすると、選択の精度はさらに落ちる。キャッシュは費用を下げるが、選択の誤りとコンテキストの占有は解決しない。汎用ツールへの集約は、引数の誤りや権限の範囲の問題を生む。",
+    "major_category": "高度なエージェントアーキテクチャとオーケストレーション",
+    "category": "1.4 コンテキストとメモリのアーキテクチャ"
+  },
+  {
+    "question_number": 13,
+    "question": "Claudeを呼ぶ社内サービスは、利用上限のエラーが続くと、障害中も全要求を送り続けて失敗を重ねている。そのため、ほかの処理の待ち時間まで延びている。障害の間に送信を止め、回復を確かめながら再開する仕組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "失敗率が閾値を超えたら送信を止め、一定時間後に少量で回復を確かめる",
+      "失敗した要求を待たずにすぐ再送し、成功するまで同じ要求を繰り返す",
+      "障害の間も送信は止めず、タイムアウトを延ばして応答を待ち続ける",
+      "障害を検知したら、全要求を捨てて利用者に後で再操作するよう伝える"
+    ],
+    "correct_answer": "失敗率が閾値を超えたら送信を止め、一定時間後に少量で回復を確かめる",
+    "correct_answer_index": 0,
+    "explanation": "サーキットブレーカーは、失敗率が閾値を超えたら送信を止め、一定時間後に少量の要求で回復を確かめてから再開する仕組みである。障害中の無駄な要求を止め、依存先とほかの処理を守る。即時の再送は、障害を悪化させる。タイムアウトの延長は、待ち時間をさらに延ばす。全要求の破棄は、回復後も利用者の負担を残す。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.1 Claudeサービスの信頼性エンジニアリング"
+  },
+  {
+    "question_number": 14,
+    "question": "本番のサービスで、応答の一部が出力の上限トークン数で打ち切られていた。トレースでは、該当の応答の停止理由はmax_tokensだった。打ち切られた応答への対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "打ち切りを検出し、出力の上限を広げるか続きを生成させる",
+      "打ち切られた応答も成功として扱い、途中までの応答をそのまま返す",
+      "同じ要求を同じ設定のまま、応答が完結するまで何度でも再送する",
+      "打ち切りが起きたら、上位のモデルに切り替えて同じ要求を送り直す"
+    ],
+    "correct_answer": "打ち切りを検出し、出力の上限を広げるか続きを生成させる",
+    "correct_answer_index": 0,
+    "explanation": "出力の上限での停止は、エラーではなく、上限が足りないことを示す。同じ設定で再送しても同じ位置で打ち切られ、トークンを浪費する。停止の理由を判別し、上限を広げるか、続きを生成させて応答を完結させる。打ち切られた応答をそのまま返すと、不完全な情報が利用者に届く。モデルを替えても、出力の上限の問題は解決しない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.1 Claudeサービスの信頼性エンジニアリング"
+  },
+  {
+    "question_number": 15,
+    "question": "Anthropic APIの障害に備えて、Amazon Bedrockへのフォールバックを用意している。主系では、ある新しいツール機能を使っている。切り替えの試験で、そのツールを使う要求だけがBedrock側でエラーになった。フォールバックの設計の修正として、最も適切なものを一つ選べ。",
+    "choices": [
+      "フォールバックの先でも、主系と同じ要求をそのまま送るようにしておく",
+      "基盤ごとの機能の提供状況を確かめ、使えない機能は代替の処理に切り替える",
+      "フォールバックを廃止し、障害の間はサービスを止めて復旧を待つようにする",
+      "エラーになった要求は、主系が復旧するまで同じ先に何度も再送し続ける"
+    ],
+    "correct_answer": "基盤ごとの機能の提供状況を確かめ、使えない機能は代替の処理に切り替える",
+    "correct_answer_index": 1,
+    "explanation": "基盤をまたぐフォールバックでは、基盤ごとの機能の提供状況の違いを考慮する必要がある。フォールバックの先で使えない機能は、事前に把握し、代替の処理や機能を落とした応答に切り替える。主系と同じ要求をそのまま送ると、使えない機能でエラーになる。フォールバックの廃止は、可用性を下げる。同じ先への再送は、エラーを繰り返すだけである。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.1 Claudeサービスの信頼性エンジニアリング"
+  },
+  {
+    "question_number": 16,
+    "question": "要約サービスで主系のモデルが混雑して応答が遅いとき、品質の要件を満たす軽量モデルで応答する案がある。要件は、応答時間を守り、品質の低下を利用者に明示することである。段階的な縮退の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "混雑時も主系だけを使い、応答時間の要件は守れなくても品質を優先する",
+      "混雑時は軽量モデルで応答し、主系と同じ品質の要約であるかのように示す",
+      "混雑時は要約を中止し、原文をそのまま利用者に返して読んでもらう",
+      "混雑時は軽量モデルで応答し、簡易版の要約であることを利用者に示す"
+    ],
+    "correct_answer": "混雑時は軽量モデルで応答し、簡易版の要約であることを利用者に示す",
+    "correct_answer_index": 3,
+    "explanation": "段階的な縮退は、全面的な停止を避け、品質を下げた形でもサービスを続ける設計である。品質の要件を満たす軽量モデルで応答すれば、応答時間を守れる。簡易版であることを示せば、利用者は品質の低下を理解できる。主系だけを使い続けると、応答時間の要件を満たさない。品質の低下を隠すのは、明示の要件に反する。原文を返すのは、サービスの目的を満たさない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.1 Claudeサービスの信頼性エンジニアリング"
+  },
+  {
+    "question_number": 17,
+    "question": "夜間に10万件の文書を分類するバッチを、同期APIで並列に送っている。利用上限のエラーが多発し、翌朝までに終わらないこともある。結果は翌日の午後までに揃えばよい。処理の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Message Batches APIで送り、custom_idで照合する",
+      "同期APIの並列数をさらに増やし、上限のエラーが出ても再送させる",
+      "同期APIのまま1件ずつ順に送り、上限に達しないよう間隔を空ける",
+      "分類の件数を減らすため、文書の半分を抜き取りで処理して終える"
+    ],
+    "correct_answer": "Message Batches APIで送り、custom_idで照合する",
+    "correct_answer_index": 0,
+    "explanation": "結果に急ぎがない大量処理には、Message Batches APIが適する。費用は同期APIより安く、利用上限の管理も簡単になる。処理には最大24時間かかることがあるが、翌日の午後という期限には収まる。結果は順不同で返るため、custom_idで照合する。並列数を増やすと、上限のエラーが増える。1件ずつ順に送ると、時間がかかりすぎる。抜き取りでは要件を満たさない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.2 規模とスループットの管理"
+  },
+  {
+    "question_number": 18,
+    "question": "マルチテナントのSaaSで、1社が大量の要求を送り、組織全体の利用上限を使い切った。その間、ほかの全テナントの要求も失敗した。対策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "テナントごとに割り当て量を設け、超過分はそのテナントだけ待たせる",
+      "組織全体の利用上限を引き上げ、1社が大量に送っても余裕を持たせる",
+      "大量に送ったテナントの契約を停止し、利用の再開には申請を求める",
+      "全テナントの要求を1つの待ち行列に入れ、到着順にすべて処理する"
+    ],
+    "correct_answer": "テナントごとに割り当て量を設け、超過分はそのテナントだけ待たせる",
+    "correct_answer_index": 0,
+    "explanation": "マルチテナントでは、1つのテナントの使いすぎがほかに波及しないよう分離する。テナントごとに割り当て量とレートの上限を設け、超えた分はそのテナントの要求だけを待たせるか拒否すれば、ほかのテナントを守れる。全体の上限を引き上げても、使い切りは時間の問題である。契約の停止は過剰な対応である。1つの待ち行列では、大量の要求がほかを押し出す。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.2 規模とスループットの管理"
+  },
+  {
+    "question_number": 19,
+    "question": "リアルタイムの応答サービスで、要求の到着がピーク時に処理能力を超え、待ち行列が際限なく伸びている。待ち時間が数分に達した要求は、利用者がすでに画面を閉じていることが多い。背圧の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "待ち行列の上限をなくし、到着したすべての要求を順に処理する",
+      "待ち行列の要求を到着の新しい順に処理し、古い要求を後回しにする",
+      "待ち行列に上限を設け、超えた要求は早めに混雑を伝えて断る",
+      "混雑時は待ち時間を表示せず、処理が終わるまで利用者を待たせる"
+    ],
+    "correct_answer": "待ち行列に上限を設け、超えた要求は早めに混雑を伝えて断る",
+    "correct_answer_index": 2,
+    "explanation": "処理能力を超える要求を受け続けると、待ち時間が伸び、利用者がいなくなった要求まで処理することになる。待ち行列に上限を設け、超えた要求には混雑を伝えて早めに断れば、受け付けた要求の応答時間を守れる。これが背圧である。上限をなくすと、問題はさらに悪化する。新しい順の処理は、受け付ける量そのものを減らさず、待ち行列の増加を止めない。待たせ続けるのは、利用者の体験を損なう。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.2 規模とスループットの管理"
+  },
+  {
+    "question_number": 20,
+    "question": "大量の契約書を処理するパイプラインの容量を計画する。測定では、要求数の上限にはまだ余裕があるが、1分あたりの入力トークン数が上限に張り付いている。1件の文書は平均8万トークンである。律速している制約として、最も適切なものを一つ選べ。",
+    "choices": [
+      "トークンのスループットで、入力を減らす工夫が効く",
+      "要求数の上限であり、要求をまとめて送る工夫が効く",
+      "バッチの経済性であり、処理を夜間に寄せる工夫が効く",
+      "出力の上限であり、出力の最大トークン数を広げる工夫が効く"
+    ],
+    "correct_answer": "トークンのスループットで、入力を減らす工夫が効く",
+    "correct_answer_index": 0,
+    "explanation": "容量の計画では、どの上限が律速しているかを特定する。要求数には余裕があり、入力トークン数が上限に張り付いているので、律速しているのはトークンのスループットである。キャッシュで重複する部分を減らす、必要な部分だけを渡す、上限の引き上げを依頼するといった対策が効く。要求をまとめても、トークンの総量は変わらない。夜間に寄せることや出力の上限は、この制約と関係しない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.2 規模とスループットの管理"
+  },
+  {
+    "question_number": 21,
+    "question": "社内のMCPサーバーで、あるツールの入力スキーマに必須の項目を追加した。それ以前のスキーマを前提とする複数のエージェントが、一斉に失敗し始めた。ツールの変更管理の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "スキーマの変更は予告なしに行い、失敗したエージェントは各チームで直す",
+      "互換性のない変更は版を分け、移行期間は旧版と新版を並行して提供する",
+      "必須の項目の追加をやめ、今後はツールの入力スキーマを一切変更しない",
+      "スキーマを変更するときは、すべてのエージェントを同時に停止して更新する"
+    ],
+    "correct_answer": "互換性のない変更は版を分け、移行期間は旧版と新版を並行して提供する",
+    "correct_answer_index": 1,
+    "explanation": "ツールのスキーマは、エージェントとの契約である。必須の項目の追加のような互換性のない変更は、版を分けて提供し、移行期間は旧版と新版を並行させる。利用側の移行が済んでから旧版を廃止すれば、一斉の失敗を防げる。予告なしの変更は、今回の障害を繰り返す。変更を一切しないのは、改善を止めることになる。全エージェントの同時停止は、影響が大きすぎる。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.3 本番のMCPと変更管理"
+  },
+  {
+    "question_number": 22,
+    "question": "プロンプトの変更を、全利用者に一斉に反映している。先月、ある変更で特定の種類の問い合わせの解決率が下がった。しかし原因の特定と元に戻す作業に、半日かかった。変更の反映方法の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "プロンプトを版で管理し、一部の利用者から段階的に広げて、悪化時は戻す",
+      "変更の前に開発者が数件の問い合わせで試し、問題がなければ一斉に反映する",
+      "プロンプトの変更は年に1回にまとめ、それ以外の時期は変更を禁止する",
+      "変更のたびにプロンプトの全文を新しく書き直し、旧版の記録は残さない"
+    ],
+    "correct_answer": "プロンプトを版で管理し、一部の利用者から段階的に広げて、悪化時は戻す",
+    "correct_answer_index": 0,
+    "explanation": "プロンプトの変更もコードの変更と同じく、版で管理し、段階的に展開する。一部の利用者から始めて指標を監視し、悪化したら直前の版にすぐ戻せば、影響の範囲と復旧の時間を小さくできる。数件の試験では、特定の種類の問い合わせでの劣化を見逃しやすい。変更の禁止は、改善を止める。旧版の記録を残さないと、元に戻せない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.3 本番のMCPと変更管理"
+  },
+  {
+    "question_number": 23,
+    "question": "遠隔のMCPサーバーを複数のチームに公開する。現在は、全チームが同じ固定のAPIキーをヘッダーに入れて接続しており、どのチームのどの利用者が何を実行したかを区別できない。要件は、利用者単位の権限制御と、共有の固定資格情報の廃止である。認証の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "固定のAPIキーをチームごとに変え、各チームに配布し直すだけにする",
+      "APIキーをやめ、社内ネットワークからの接続だけを認証なしで許可する",
+      "固定のAPIキーはそのままにし、キーを定期的に全チームで変更する",
+      "利用者ごとに認可する標準の仕組みを使い、操作を主体ごとに記録する"
+    ],
+    "correct_answer": "利用者ごとに認可する標準の仕組みを使い、操作を主体ごとに記録する",
+    "correct_answer_index": 3,
+    "explanation": "遠隔のMCPサーバーでは、OAuthなどの標準の仕組みで利用者やチームごとに認証・認可し、誰が何を実行したかを記録できるようにする。権限も主体ごとに絞れる。チームごとのキーは改善だが、固定の資格情報の配布と管理の問題が残り、利用者単位の区別もできない。ネットワークだけを信頼するのは危険である。共通のキーの定期変更では、主体を区別できない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.3 本番のMCPと変更管理"
+  },
+  {
+    "question_number": 24,
+    "question": "社内文書のRAGで、回答の誤りの原因を段階ごとに調べる。トレースでは、正解を含むチャンクは検索の上位50件には入っていたが、再ランク付けの後の上位5件からは外れていた。改善すべき段階として、最も適切なものを一つ選べ。",
+    "choices": [
+      "チャンク分割の段階であり、チャンクの大きさを変える",
+      "再ランク付けの段階であり、その評価と設定を見直す",
+      "埋め込みの段階であり、埋め込みのモデルを変更する",
+      "生成の段階であり、回答のプロンプトを書き直す"
+    ],
+    "correct_answer": "再ランク付けの段階であり、その評価と設定を見直す",
+    "correct_answer_index": 1,
+    "explanation": "検索の品質の問題は、段階ごとに切り分ける。正解のチャンクが上位50件には入っているので、分割と埋め込みによる一次検索は機能している。再ランク付けの後に外れたことから、問題は再ランク付けの段階にある。正解のチャンクがモデルに渡っていない以上、生成のプロンプトを変えても解決しない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.4 大規模な検索と知識のグラウンディング"
+  },
+  {
+    "question_number": 25,
+    "question": "製品マニュアルの検索で、型番（例：XR-2040）を含む質問の正答率が低い。埋め込みによる意味検索では、似た型番の文書が上位に来てしまう。改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "埋め込みの次元数を増やし、意味の違いをより細かく表現できるようにする",
+      "キーワード検索を組み合わせたハイブリッド検索にし、再ランク付けを加える",
+      "チャンクをさらに大きくして、1つのチャンクに多くの型番を含めるようにする",
+      "型番を含む質問は検索を行わず、モデルの知識だけで回答させるようにする"
+    ],
+    "correct_answer": "キーワード検索を組み合わせたハイブリッド検索にし、再ランク付けを加える",
+    "correct_answer_index": 1,
+    "explanation": "型番のような正確な文字列の一致が重要な質問では、意味検索だけでは不十分である。BM25などのキーワード検索を組み合わせたハイブリッド検索にすれば、正確な一致を取り込める。再ランク付けを加えると、上位の精度も上がる。次元数を増やしても、文字列の正確な一致は保証されない。チャンクを大きくすると、似た型番の混在がかえって増える。モデルの知識だけでは、社内の型番を正しく答えられない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.4 大規模な検索と知識のグラウンディング"
+  },
+  {
+    "question_number": 26,
+    "question": "医療機関向けの文書検索アシスタントで、取得した文書に答えがない質問にも、もっともらしい回答を返してしまう。利用者は回答の根拠を確認できない。グラウンディングの改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "回答の文体をより断定的にし、利用者が迷わずに判断できるようにする",
+      "出典を示させ、文書で裏付けられない場合はそう明示させる",
+      "取得する文書の件数を増やし、答えがない質問にも必ず回答させる",
+      "回答の末尾に、一般的な免責の文言を一律に付けるようにする"
+    ],
+    "correct_answer": "出典を示させ、文書で裏付けられない場合はそう明示させる",
+    "correct_answer_index": 1,
+    "explanation": "グラウンディングでは、回答を取得した文書に結び付け、根拠のない内容を出さないことが重要である。出典の明示によって利用者は根拠を確認でき、裏付けがない場合の明示によって不確かな回答を区別できる。確信度の信号を併せて示すのもよい。断定的な文体は、誤りの影響を大きくする。必ず回答させると、根拠のない回答が増える。一律の免責の文言では、個々の回答の確かさが分からない。",
+    "major_category": "本番統合・信頼性・知識のグラウンディング",
+    "category": "2.4 大規模な検索と知識のグラウンディング"
+  },
+  {
+    "question_number": 27,
+    "question": "エージェントの障害の調査で、どのツール呼び出しがどのモデルの応答に続いたのか、またどこで時間がかかったのかを追えない。現在のログは、要求ごとに独立したテキストで出力されている。計装の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "エージェントのループとツール呼び出しを、親子関係のある分散トレースで残す",
+      "ログの出力量を増やし、すべての処理でより詳しいテキストを書き出すようにする",
+      "障害が起きたときだけ、開発者が手作業で処理の流れを再現して調べるようにする",
+      "応答の最終結果だけを記録し、途中のツール呼び出しはログから外すようにする"
+    ],
+    "correct_answer": "エージェントのループとツール呼び出しを、親子関係のある分散トレースで残す",
+    "correct_answer_index": 0,
+    "explanation": "エージェントは、モデルの呼び出しとツールの実行を繰り返す。分散トレースで、ループの各回とツールの呼び出しを親子関係のあるスパンとして記録すれば、順序、因果関係、所要時間を追える。トークン数などの属性を付ければ、費用の分析にも使える。独立したテキストのログを増やしても、関係は追いにくい。手作業の再現は、確率的な挙動のため難しい。途中を記録しないと、原因の特定ができない。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.1 テレメトリと計装"
+  },
+  {
+    "question_number": 28,
+    "question": "ゼロデータ保持の契約で運用している医療系のサービスで、デバッグのためにプロンプトと応答の全文を、トレースの基盤に自動で保存する設定が有効になっていた。計装の見直しとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "デバッグに必要なため、全文の保存は続け、保存先の容量を増やしておく",
+      "本文の取得は既定で無効にし、メタデータと伏せ字の内容だけを残す",
+      "トレースの記録そのものを停止し、障害の調査は利用者の報告だけで行う",
+      "全文の保存は続け、保存したデータを毎年まとめて削除するように運用する"
+    ],
+    "correct_answer": "本文の取得は既定で無効にし、メタデータと伏せ字の内容だけを残す",
+    "correct_answer_index": 1,
+    "explanation": "ゼロデータ保持の契約の下で本文を自社の基盤に保存すると、ゼロデータ保持を選んだ趣旨（機微な情報を残さない）に反し、機微な情報の保存場所も増える。本文の取得は既定で無効にし、トークン数、遅延、エラーの種類などのメタデータと、必要に応じて伏せ字にした内容だけを記録する。記録の停止は、デバッグの能力を失う。年1回の削除では、保存している期間の問題が残る。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.1 テレメトリと計装"
+  },
+  {
+    "question_number": 29,
+    "question": "費用の調査で、キャッシュのヒット率がサービスごとにどう推移しているかを把握できていない。応答には、キャッシュの書き込みと読み取りのトークン数が含まれている。計装の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "キャッシュの書き込みと読み取りのトークン数を、サービスごとに記録する",
+      "キャッシュの設定をすべて外し、ヒット率の変動を気にしなくてよい状態にする",
+      "請求書の月次の合計だけを確認し、サービスごとの内訳は記録しないようにする",
+      "キャッシュのヒット率は開発時の試験で一度だけ測り、本番では記録しない"
+    ],
+    "correct_answer": "キャッシュの書き込みと読み取りのトークン数を、サービスごとに記録する",
+    "correct_answer_index": 0,
+    "explanation": "応答に含まれるキャッシュの書き込みと読み取りのトークン数を指標として記録すれば、サービスごとのヒット率と、その変化を監視できる。プロンプトの変更などでキャッシュが効かなくなったことにも、すぐ気づける。キャッシュを外すと費用が増える。月次の合計では、どこで何が起きたか分からない。開発時の一度の測定では、本番の変化を捉えられない。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.1 テレメトリと計装"
+  },
+  {
+    "question_number": 30,
+    "question": "LLMを使った回答サービスのSLOを定める。現在の監視は、HTTPの成功率だけである。利用者からは、誤った回答や無関係な回答が苦情として届いている。追加すべきSLIとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "HTTPの成功率の測定の間隔を細かくし、より短い周期で集計する指標",
+      "サーバーのCPU使用率とメモリ使用率を、一定の間隔で測定した指標",
+      "抜き取った回答を採点した品質の合格率と、応答時間のパーセンタイル",
+      "1日あたりの要求の総数を測り、前日と比べた増減を示す指標"
+    ],
+    "correct_answer": "抜き取った回答を採点した品質の合格率と、応答時間のパーセンタイル",
+    "correct_answer_index": 2,
+    "explanation": "LLMを使ったサービスは、HTTPとしては成功していても、内容が誤っていることがある。利用者の体験を表すSLIとして、抜き取った回答を採点した品質の合格率と、応答時間のパーセンタイルを定める。採点には、人による確認や、校正したLLM-as-judgeを使う。成功率の測定の間隔を変えても、内容の品質は測れない。CPUや要求数は、利用者の体験を直接表さない。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.2 本番の監視とアラート"
+  },
+  {
+    "question_number": 31,
+    "question": "モデルの版を更新した翌週から、回答の平均の長さが40%伸び、利用者の評価が少しずつ下がっている。エラー率と応答時間には、変化がない。この種の変化を早期に捉える監視として、最も適切なものを一つ選べ。",
+    "choices": [
+      "エラー率の警告の閾値を下げ、小さなエラーの増加でも通知させる",
+      "出力の長さや評価の分布を更新の前後で比べ、変化を検出して警告する",
+      "応答時間の監視を強化し、平均ではなく最大値で警告を出すようにする",
+      "版の更新はしないことにし、現在の版を使い続けて変化を起こさない"
+    ],
+    "correct_answer": "出力の長さや評価の分布を更新の前後で比べ、変化を検出して警告する",
+    "correct_answer_index": 1,
+    "explanation": "モデルの更新後の変化は、エラーにも遅延にも現れないことがある。出力の長さ、拒否の割合、評価の分布などの振る舞いの指標を記録し、更新の前後で比べれば、ドリフトや回帰を早く検出できる。エラー率や応答時間の閾値を変えても、内容の変化は捉えられない。更新の拒否は、提供終了を考えると続けられない。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.2 本番の監視とアラート"
+  },
+  {
+    "question_number": 32,
+    "question": "ある顧客のAPIキーで、深夜の要求数とトークン消費量が、平常時の20倍に急増した。費用の請求で月末に初めて気づいた。異常な利用を早期に検知する仕組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "月末の請求を確認する担当者を増やし、請求額の確認を毎月二重に行う",
+      "全体の要求数の合計だけを監視し、1日の合計が上限を超えたら警告する",
+      "深夜の時間帯はサービスを停止し、日中の時間帯だけ利用を受け付ける",
+      "キーやテナントごとの消費を監視し、平常時から外れたら警告する"
+    ],
+    "correct_answer": "キーやテナントごとの消費を監視し、平常時から外れたら警告する",
+    "correct_answer_index": 3,
+    "explanation": "異常な利用を早く検知するには、キーやテナントの単位でトークンの消費を監視し、平常時の水準から外れたら警告する。不正な利用や暴走したループを数分から数時間で捉えられる。月末の確認では遅すぎる。全体の合計だけでは、1つのキーの異常が平均に埋もれる。深夜の停止は、正当な利用まで妨げる。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.2 本番の監視とアラート"
+  },
+  {
+    "question_number": 33,
+    "question": "1日数百万件のトレースがある。個々のトレースを見ても、断続的な失敗の傾向がつかめない。失敗率は全体で2%だが、苦情は特定の顧客に偏っている。体系的な問題を見つける分析として、最も適切なものを一つ選べ。",
+    "choices": [
+      "無作為に選んだ数件のトレースを、開発者が詳しく読み込んで調べる",
+      "失敗したトレースをすべて削除し、成功したトレースだけを分析する",
+      "全体の失敗率の推移だけを毎日見て、2%を超えないかを監視する",
+      "失敗したトレースを属性で集計し、失敗率が高い群を特定して比べる"
+    ],
+    "correct_answer": "失敗したトレースを属性で集計し、失敗率が高い群を特定して比べる",
+    "correct_answer_index": 3,
+    "explanation": "大量のトレースでは、個々を読むより、失敗した群を属性（顧客、モデルの版、プロンプトの版、ツール、入力の長さなど）で集計し、失敗率の高い群を特定するほうが体系的な問題を見つけやすい。数件の読み込みでは、偏りを見逃す。失敗を除くと、問題そのものが見えなくなる。全体の率だけでは、特定の群への集中が平均に埋もれる。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.3 大規模なトレース分析"
+  },
+  {
+    "question_number": 34,
+    "question": "費用を抑えるため、トレースを1%だけ無作為に抽出して保存している。障害の調査のときに、失敗した要求のトレースがほとんど残っていない。抽出の方針の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "エラーや遅い要求は全件、正常な要求は抽出して保存する",
+      "抽出の割合を0.1%に下げ、保存の費用をさらに抑えるようにする",
+      "抽出はやめ、失敗した要求のトレースだけを保存するように変える",
+      "抽出の割合はそのままにし、障害時は利用者に再現を依頼する"
+    ],
+    "correct_answer": "エラーや遅い要求は全件、正常な要求は抽出して保存する",
+    "correct_answer_index": 0,
+    "explanation": "失敗はまれなため、一律の抽出では調査に必要なトレースが残らない。エラーや遅延の大きい要求は全件を保存し、正常な要求は抽出して保存すれば、費用を抑えつつ調査に必要な情報を確保できる。正常な要求の抽出は、比較の基準としても必要である。抽出率を下げると、問題は悪化する。失敗だけを保存すると、正常な場合と比べられない。利用者による再現は、確率的な挙動では難しい。",
+    "major_category": "可観測性と本番監視",
+    "category": "3.3 大規模なトレース分析"
+  },
+  {
+    "question_number": 35,
+    "question": "エージェントが同じ問い合わせに対し、実行するたびに異なる結果を返し、10回に3回は誤った返金額を出す。トレースでは、誤った回のツールの結果は正しいが、モデルがその結果の別の項目を返金額として読んでいた。問題の発生源として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ツール。実行のたびに異なる結果を返し、値が揺れている",
+      "データ。顧客の注文の記録に誤った値が登録されている",
+      "ハーネス。ツールの結果を会話に渡す処理が壊れている",
+      "モデルの出力。結果の項目を取り違えて解釈している"
+    ],
+    "correct_answer": "モデルの出力。結果の項目を取り違えて解釈している",
+    "correct_answer_index": 3,
+    "explanation": "トレースでは、誤った回でもツールの結果は正しく、ハーネスもそれを渡している。問題は、モデルが結果の別の項目を返金額として読んだことにある。つまり発生源はモデルの出力である。対策としては、ツールの結果を必要な項目だけに絞る、項目名を明確にする、返金額を構造化した出力で検証するなどがある。ツールの結果とデータは正しく、ハーネスも機能している。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.1 複雑な障害の診断"
+  },
+  {
+    "question_number": 36,
+    "question": "マルチエージェントの報告書作成で、まれに章が丸ごと欠ける。トレースでは、欠けた回に限り、該当のサブエージェントがタイムアウトし、オーケストレーターがその結果を待たずに合成を始めていた。サブエージェントの出力そのものは、正常な回と同じ品質である。問題の発生源として、最も適切なものを一つ選べ。",
+    "choices": [
+      "モデルの出力。サブエージェントが一部の章を書き忘れている",
+      "ツール。検索のツールが一部の情報源から結果を返していない",
+      "ハーネス。タイムアウトの扱いと合成の開始条件に不備がある",
+      "データ。情報源の文書の一部に、章の内容が含まれていない"
+    ],
+    "correct_answer": "ハーネス。タイムアウトの扱いと合成の開始条件に不備がある",
+    "correct_answer_index": 2,
+    "explanation": "欠けた回に限ってサブエージェントがタイムアウトし、オーケストレーターがその結果を待たずに合成を始めていることから、問題は制御の流れ、つまりハーネスにある。タイムアウトの扱いを決め、欠けた結果がある場合は合成を保留するか、欠落を明示する必要がある。サブエージェントの出力は正常であり、モデル、ツール、データの問題ではない。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.1 複雑な障害の診断"
+  },
+  {
+    "question_number": 37,
+    "question": "一部の利用者から、正当な医療用語の質問に回答が返らないという報告がある。トレースでは、該当の要求はHTTP 200で返り、停止理由はモデルの拒否（refusal）を示していた。アプリはこの停止理由を判別せず、空の回答を表示していた。対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "HTTP 200なので成功として扱い、空の回答をそのまま表示し続けるようにする",
+      "拒否された要求を、同じモデルと同じ内容で成功するまで何度も再送させる",
+      "拒否を独立した失敗の種類として扱い、利用者への説明と代替の経路を用意する",
+      "拒否を避けるため、医療用語を含む質問はすべて受け付けないようにしておく"
+    ],
+    "correct_answer": "拒否を独立した失敗の種類として扱い、利用者への説明と代替の経路を用意する",
+    "correct_answer_index": 2,
+    "explanation": "モデルの拒否は、HTTPのエラーとは別の失敗の種類である。停止理由を判別し、利用者に状況を説明するとともに、フォールバックのモデルや人への引き継ぎなどの代替の経路を用意する。正当な質問が拒否される傾向があれば、評価で把握して改善する。空の回答をそのまま表示すると、利用者は原因が分からない。同じ要求の再送は、同じ拒否を繰り返す。質問の制限は、正当な利用を妨げる。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.1 複雑な障害の診断"
+  },
+  {
+    "question_number": 38,
+    "question": "社内のQ&Aエージェントが、ある規定について誤った回答をした。トレースでは、検索が正しい規定の文書を取得していた。しかし回答の内容は、その文書の記載と矛盾していた。プロンプトには、取得した文書に基づいて答えるよう指示がある。問題の発生源として、最も適切なものを一つ選べ。",
+    "choices": [
+      "モデルの出力。取得した文書に基づかない内容を回答している",
+      "検索。正しい規定の文書が取得されず、別の文書が渡っている",
+      "データ。索引にある規定の文書の内容が、最新でなくなっている",
+      "ツール。検索のツールがエラーを返し、結果が空になっている"
+    ],
+    "correct_answer": "モデルの出力。取得した文書に基づかない内容を回答している",
+    "correct_answer_index": 0,
+    "explanation": "トレースでは正しい文書が取得されており、検索、データ、ツールは機能している。回答がその文書と矛盾しているのは、モデルが根拠に基づかない内容を生成したためで、グラウンディングの失敗である。対策としては、回答に引用を含めさせる、根拠との一致を自動で検証する、評価に根拠性の指標を加えるといった方法がある。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.1 複雑な障害の診断"
+  },
+  {
+    "question_number": 39,
+    "question": "プロンプトの更新を反映した1時間後から、注文の問い合わせの解決率が大きく下がった。原因はまだ特定できていない。直前の版のプロンプトは保存されている。最初に行う対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "原因が特定できるまで、現在の版のまま詳しい調査を続ける",
+      "より上位のモデルに切り替え、解決率が戻るかどうかを試す",
+      "影響を受けた利用者の全員に、個別に謝罪の連絡を先に送る",
+      "直前の版に戻して影響を止め、その後で原因を調べる"
+    ],
+    "correct_answer": "直前の版に戻して影響を止め、その後で原因を調べる",
+    "correct_answer_index": 3,
+    "explanation": "インシデントの対応では、まず影響を止めることを優先する。変更の直後に劣化が始まり、直前の版が保存されているなら、元に戻すのが最も早く確実な緩和策である。原因の調査は、影響を止めてから行う。現在の版で調査を続けると、影響が広がる。モデルの切り替えは、新たな変数を加える。利用者への連絡も必要だが、影響を止める前に行うことではない。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.2 インシデント対応と学習のループ"
+  },
+  {
+    "question_number": 40,
+    "question": "モデルの更新に伴う品質の劣化で、インシデントが発生した。劣化は、特定の書式の入力でだけ起きていた。対応は完了し、事後のレビューを行う。再発を防ぐための学びの反映として、最も適切なものを一つ選べ。",
+    "choices": [
+      "今後はモデルの更新をすべて禁止し、現在の版を使い続けることにする",
+      "担当者の対応の遅れを特定し、その担当者を今後の対応から外すことにする",
+      "その書式の入力を回帰評価に加え、同種の劣化を検知する監視も設ける",
+      "インシデントの記録は残さず、同じ劣化が起きたらその都度対応する"
+    ],
+    "correct_answer": "その書式の入力を回帰評価に加え、同種の劣化を検知する監視も設ける",
+    "correct_answer_index": 2,
+    "explanation": "インシデントは、評価と監視を改善する材料として使う。劣化を起こした書式の入力を回帰評価に加えれば、次の更新の前に検出できる。同種の劣化を本番で検知する監視を設ければ、すり抜けた場合も早く気づける。事後のレビューでは、責任追及ではなく、仕組みの改善に焦点を当てる。更新の禁止は、提供終了を考えると続けられない。記録を残さないと、学びが失われる。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.2 インシデント対応と学習のループ"
+  },
+  {
+    "question_number": 41,
+    "question": "深夜に、外部の提供元の障害でサービスの一部の機能が使えなくなった。利用者からの問い合わせが増えており、復旧の見込みはまだ立っていない。対応の進め方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "影響の範囲を確認して代替の手段に切り替え、状況と次の報告時刻を伝える",
+      "復旧の見込みが立つまで、利用者には何も伝えずに原因の調査を続ける",
+      "提供元の障害なので自社では何もせず、提供元の復旧を待って再開する",
+      "障害の原因が提供元にあることだけを伝え、問い合わせの受付を止める"
+    ],
+    "correct_answer": "影響の範囲を確認して代替の手段に切り替え、状況と次の報告時刻を伝える",
+    "correct_answer_index": 0,
+    "explanation": "障害の対応では、影響の範囲の確認、緩和、連絡を並行して進める。影響を受けた機能を特定し、フォールバックや機能を落とした運用に切り替える。利用者には、分かっている状況と次の報告の時刻を伝える。見込みが立たなくても、状況の共有は信頼を保つ。何も伝えないと問い合わせが増える。提供元の障害でも、自社でできる緩和はある。受付を止めると、影響がさらに広がる。",
+    "major_category": "高度なデバッグとインシデント対応",
+    "category": "4.2 インシデント対応と学習のループ"
+  },
+  {
+    "question_number": 42,
+    "question": "プロンプトとモデルの変更をCI/CDでリリースしている。評価は開発者が手動で行うことがあるが、省略されることも多い。先月は劣化した変更が本番に出た。評価の仕組みの改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "開発者に評価の重要性を周知し、手動での評価を忘れないよう呼びかける",
+      "回帰評価をCIに組み込み、基準を満たさない変更のリリースを止める",
+      "本番に反映した後で利用者の苦情を監視し、苦情が増えたら元に戻す",
+      "評価用のケースを毎回作り直し、変更ごとに新しいケースで確認する"
+    ],
+    "correct_answer": "回帰評価をCIに組み込み、基準を満たさない変更のリリースを止める",
+    "correct_answer_index": 1,
+    "explanation": "評価を確実に実行させるには、CI/CDのゲートとして組み込み、合格基準を満たさない変更を自動的に止める。基準には、正確性、根拠性、振る舞いの検査などを含める。周知だけでは、省略を防げない。苦情の監視は事後の検知であり、劣化を本番に出さないという目的を満たさない。ケースを毎回作り直すと、版の間で比較できない。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.1 評価システムの設計"
+  },
+  {
+    "question_number": 43,
+    "question": "1年前に作った評価セットで、最近はどの変更もほぼ満点を取るようになった。一方で、本番では新しい種類の問い合わせでの失敗が増えている。評価セットの維持として、最も適切なものを一つ選べ。",
+    "choices": [
+      "本番の新しい問い合わせや失敗を加え、評価セットを定期的に更新する",
+      "満点が続いているので評価は十分と判断し、評価セットは今後も変えない",
+      "合格の閾値を下げて、変更が評価で不合格になりにくくなるようにしておく",
+      "評価セットの問題を難しく書き換え、満点が出にくくなるよう調整する"
+    ],
+    "correct_answer": "本番の新しい問い合わせや失敗を加え、評価セットを定期的に更新する",
+    "correct_answer_index": 0,
+    "explanation": "評価セットは、時間とともに本番の分布からずれ、飽和して差を測れなくなる。本番で増えている新しい種類の問い合わせや、実際の失敗を加え、定期的に更新すれば、網羅性と識別力を保てる。満点が続くのは、評価が十分だからではなく、飽和の兆候である。閾値を下げると、基準が甘くなる。人工的に難しくしても、本番の分布を反映しない。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.1 評価システムの設計"
+  },
+  {
+    "question_number": 44,
+    "question": "評価セットの一部を、プロンプトの改善の際に、few-shotの例として本番のプロンプトに入れていた。そのため、評価の得点が本番の品質より高く出ている。評価の妥当性を保つ対策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "評価セットとプロンプトの例は同じものを使い続け、得点だけを補正する",
+      "few-shotの例をプロンプトから外し、例を使わない形で今後は改善する",
+      "プロンプトに使った例は評価セットから外し、両者を分けて管理する",
+      "評価の得点は参考にとどめ、リリースの判定は開発者の印象で行う"
+    ],
+    "correct_answer": "プロンプトに使った例は評価セットから外し、両者を分けて管理する",
+    "correct_answer_index": 2,
+    "explanation": "評価セットの内容がプロンプトに入ると、モデルは答えを見た状態で評価されることになり、得点が実力より高く出る。これは評価の汚染である。プロンプトに使った例は評価セットから外し、開発用と評価用のデータを分けて管理する。得点の補正では、汚染の影響を正確に除けない。few-shotをやめる必要はない。印象による判定は、再現性がない。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.1 評価システムの設計"
+  },
+  {
+    "question_number": 45,
+    "question": "LLM-as-judgeで回答を5段階で採点している。人が採点したデータと比べると、審査役の点数は全体的に1段階高く、人が2点を付けた回答にも4点を付けることがある。採点基準には「回答の質を評価する」とだけ書かれている。審査役の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "審査役の点数から一律に1点を引き、人の採点の水準に合わせて補正する",
+      "審査役のモデルを上位のものに替え、採点の基準はそのまま使い続ける",
+      "5段階の採点をやめ、合格と不合格の2段階だけで採点するように変える",
+      "各点数の条件と例を具体的に定めた基準にし、人の採点との一致で校正する"
+    ],
+    "correct_answer": "各点数の条件と例を具体的に定めた基準にし、人の採点との一致で校正する",
+    "correct_answer_index": 3,
+    "explanation": "曖昧な基準では、審査役の判断が人とずれる。各点数を付ける条件と例を具体的に定めた基準にし、人が採点したデータとの一致を測りながら校正する。一律の補正は、2点を4点にするような大きなずれを直せない。上位のモデルでも、基準が曖昧なら判断は安定しない。2段階にしても、基準の曖昧さは残る。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.2 LLM-as-judgeのエンジニアリング"
+  },
+  {
+    "question_number": 46,
+    "question": "人の採点者2人の一致率は、同じデータで85%である。一方、LLM-as-judgeと人の一致率は60%だった。審査役をリリースの判定に使えるかを判断する。妥当な判断として、最も適切なものを一つ選べ。",
+    "choices": [
+      "一致率が50%を超えているので、審査役を判定にそのまま使い始める",
+      "人どうしの一致率も100%ではないので、審査役の一致率は気にしない",
+      "人どうしの一致率を目安とし、審査役が近づくまで判定には使わない",
+      "人の採点者を減らし、審査役の判定を正解として人の評価を補正する"
+    ],
+    "correct_answer": "人どうしの一致率を目安とし、審査役が近づくまで判定には使わない",
+    "correct_answer_index": 2,
+    "explanation": "審査役の品質は、人の採点との一致で評価する。人どうしの一致率は、達成できる水準の目安になる。審査役の一致率がそれより大きく低いなら、基準の改善や校正を行い、近づくまで判定に使わない。60%は、目安の85%に大きく届いていない。人どうしの不一致があっても、審査役の低い一致率を正当化できない。審査役を正解とみなすのは、根拠が逆である。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.2 LLM-as-judgeのエンジニアリング"
+  },
+  {
+    "question_number": 47,
+    "question": "LLM-as-judgeに使っているモデルの版を更新した。審査役の版を変えた後、同じ回答への採点の平均が0.5点上がった。評価の結果は、リリースの判定に使っている。対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "採点の平均が上がったので、すべての変更の品質が上がったと判断する",
+      "人の採点データで新しい版を校正し直し、新旧の得点を混ぜて比べない",
+      "新旧の版の得点を平均し、両方を合わせた結果をリリースの判定に使う",
+      "新しい版の採点から一律に0.5点を引き、旧版と同じ基準として使う"
+    ],
+    "correct_answer": "人の採点データで新しい版を校正し直し、新旧の得点を混ぜて比べない",
+    "correct_answer_index": 1,
+    "explanation": "審査役のモデルの版を変えると、同じ回答への採点が変わることがある（審査役のドリフト）。人が採点したデータで新しい版を校正し直し、基準値を取り直す。新旧の版の得点は、混ぜて比べない。平均の上昇は、品質の向上ではなく審査役の変化による。旧版を使い続けることは、提供終了の後はできない。一律の補正は、ケースごとのずれを直せない。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.2 LLM-as-judgeのエンジニアリング"
+  },
+  {
+    "question_number": 48,
+    "question": "新しいプロンプトを、本番の一部の利用者に試したい。評価の指標は、問い合わせの解決率である。オフラインの評価では、改善が確認されている。オンラインでの測定方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全利用者に新しいプロンプトを反映し、前月の解決率と比べて判断する",
+      "利用者を無作為に分けて新旧のプロンプトを比べ、解決率の差を検定する",
+      "新しいプロンプトを希望する利用者だけに提供し、その解決率を測る",
+      "開発者が本番の画面で数件を試し、結果が良ければ全利用者に反映する"
+    ],
+    "correct_answer": "利用者を無作為に分けて新旧のプロンプトを比べ、解決率の差を検定する",
+    "correct_answer_index": 1,
+    "explanation": "オンラインの品質の測定では、A/Bテストが基本である。利用者を無作為に分け、同じ期間に新旧のプロンプトを比べれば、季節や問い合わせの内容の変化の影響を除いて差を測れる。前月との比較では、時期による違いが混ざる。希望者だけに提供すると、利用者の性質の違いが混ざる。数件の試行では、差を判断できない。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.3 オンラインでの品質測定"
+  },
+  {
+    "question_number": 49,
+    "question": "本番の品質を継続的に測るため、オンラインの評価の指標を選ぶ。対象のアプリは、請求書から決まった項目を抽出するものである。タスクの種類に合った指標として、最も適切なものを一つ選べ。",
+    "choices": [
+      "抜き取った件の項目ごとの正解率を、人の確認との一致で測る",
+      "生成された文章の流暢さと、読みやすさを審査役に採点させる",
+      "回答に含まれる出典の数を数え、多いほど品質が高いとみなす",
+      "利用者の満足度の調査だけを使い、抽出の正しさは確認しない"
+    ],
+    "correct_answer": "抜き取った件の項目ごとの正解率を、人の確認との一致で測る",
+    "correct_answer_index": 0,
+    "explanation": "指標は、タスクの種類に合わせて選ぶ。抽出のタスクでは、項目ごとの正解率が直接の品質を表す。本番の件を抜き取り、人の確認と比べて測る。流暢さや読みやすさは、生成のタスクの指標である。出典の数は、検索に基づく回答の指標であり、多いほど良いわけでもない。満足度だけでは、抽出の誤りを把握できない。",
+    "major_category": "評価エンジニアリングと品質保証",
+    "category": "5.3 オンラインでの品質測定"
+  },
+  {
+    "question_number": 50,
+    "question": "全要求を最上位モデルで処理している問い合わせサービスで、費用を下げたい。分析では、7割の問い合わせは軽量モデルでも品質の基準を満たし、残りの3割は最上位モデルが必要だった。費用の構造の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全要求を軽量モデルに替え、品質が下がる3割は気にしないことにする",
+      "全要求を最上位モデルのまま、出力の長さを半分に制限して費用を下げる",
+      "問い合わせを振り分け、基準を満たせる7割を軽量モデルで処理する",
+      "問い合わせの件数を減らすため、利用者が質問できる回数に上限を設ける"
+    ],
+    "correct_answer": "問い合わせを振り分け、基準を満たせる7割を軽量モデルで処理する",
+    "correct_answer_index": 2,
+    "explanation": "品質の基準を満たせる最も安いモデルに要求を振り分けるルーティングは、費用を下げる代表的な手段である。7割を軽量モデルに、3割を最上位モデルに振り分ければ、品質を保ったまま費用を大きく下げられる。振り分けの精度と品質は、評価で継続的に確認する。全要求を軽量モデルにすると、3割で品質が下がる。出力の制限は、品質を損なう。回数の制限は、利用者の体験を損なう。",
+    "major_category": "大規模なコストとレイテンシの最適化",
+    "category": "6.1 大規模なコストのアーキテクチャ"
+  },
+  {
+    "question_number": 51,
+    "question": "マルチテナントのSaaSで、テナントごとに月の予算の上限を契約で定めている。現在は、月末の請求の集計で初めて超過が分かり、超過分は自社が負担している。予算の管理の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "月末の集計で超過を確認し、翌月の利用を停止して超過分を相殺する",
+      "テナントごとの消費を随時集計し、上限に近づいたら通知と制限を行う",
+      "全テナントの合計の予算だけを管理し、テナントごとの内訳は見ない",
+      "予算の上限を撤廃し、超過分を翌月の請求にそのまま上乗せする"
+    ],
+    "correct_answer": "テナントごとの消費を随時集計し、上限に近づいたら通知と制限を行う",
+    "correct_answer_index": 1,
+    "explanation": "テナントごとの予算の上限を守るには、消費を随時集計し、上限に近づいたら通知し、超えたら制限する仕組みが必要である。要求ごとのトークン数をテナントに紐付けて記録すれば、費用の配分と予測にも使える。月末の集計では、超過を防げない。合計だけでは、テナントごとの超過が分からない。上限の撤廃は、契約の内容に反する。",
+    "major_category": "大規模なコストとレイテンシの最適化",
+    "category": "6.1 大規模なコストのアーキテクチャ"
+  },
+  {
+    "question_number": 52,
+    "question": "夜間に動く社内レポートの生成と、利用者を待たせる対話の応答が、同じ同期APIの経路で処理されている。費用の分析では、支出の4割がレポートの生成だった。レポートは翌朝の始業までに揃えばよい。費用の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "対話の応答もバッチ処理に移し、すべての処理の費用を下げる",
+      "レポートの生成を対話と同じ時間帯に移し、処理をまとめて行う",
+      "レポートの生成をバッチに移し、対話の応答は同期のまま残す",
+      "レポートの生成をやめ、利用者が必要なときに個別に依頼させる"
+    ],
+    "correct_answer": "レポートの生成をバッチに移し、対話の応答は同期のまま残す",
+    "correct_answer_index": 2,
+    "explanation": "急ぎのない処理はバッチ、利用者を待たせる処理は同期で処理するのが、費用と要件の両立の基本である。翌朝までに揃えばよいレポートの生成をバッチ処理に移せば、支出の4割の部分の費用を下げられる。対話の応答をバッチにすると、応答時間の要件を満たさない。処理の時間帯を変えても、費用は下がらない。レポートの廃止は、業務の要件を満たさない。",
+    "major_category": "大規模なコストとレイテンシの最適化",
+    "category": "6.1 大規模なコストのアーキテクチャ"
+  },
+  {
+    "question_number": 53,
+    "question": "チャットアプリで、応答の完成までに平均12秒かかる。利用者の離脱は、最初の文字が表示されるまでの時間と強く相関している。応答の内容と長さは、変えたくない。遅延の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "応答の長さを半分に制限し、応答の完成までの時間を短くする",
+      "応答が完成するまで読み込み中の表示を続け、最後にまとめて表示する",
+      "ストリーミングで応答を逐次表示し、最初の文字までの時間を短くする",
+      "より軽量なモデルに切り替え、応答の内容が変わることは許容する"
+    ],
+    "correct_answer": "ストリーミングで応答を逐次表示し、最初の文字までの時間を短くする",
+    "correct_answer_index": 2,
+    "explanation": "遅延は、最初の文字までの時間と、完成までの全体の時間に分けて考える。離脱が最初の文字までの時間と相関しているなら、ストリーミングで逐次表示すれば、内容と長さを変えずに体験を改善できる。長さの制限やモデルの変更は、内容を変えないという条件に反する。まとめて表示すると、最初の文字までの時間が12秒のままである。",
+    "major_category": "大規模なコストとレイテンシの最適化",
+    "category": "6.2 レイテンシのエンジニアリング"
+  },
+  {
+    "question_number": 54,
+    "question": "エージェントの1回の作業で、互いに依存しない5つの社内APIの照会を行う。現在は、1つの照会が終わってから次の照会を行っている。全体の遅延の多くは、この照会の待ち時間である。遅延の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "照会の結果をすべてキャッシュし、毎回の照会をやめる",
+      "照会を1つずつ確実に行うため、間隔をさらに空ける",
+      "推論の深さを最大にして、照会の順序を最適化させる",
+      "依存しない照会を、並列のツール呼び出しで実行させる"
+    ],
+    "correct_answer": "依存しない照会を、並列のツール呼び出しで実行させる",
+    "correct_answer_index": 3,
+    "explanation": "互いに依存しないツールの照会は、並列に実行できる。1回の応答で複数のツール呼び出しを出させ、同時に実行すれば、待ち時間はほぼ最も遅い1件分になる。結果は1つのメッセージにまとめて返す。照会結果をすべてキャッシュすると、最新の値が得られない。間隔を空けると、遅延が増える。推論の深さを上げても、逐次の待ち時間は減らず、思考の時間も増える。",
+    "major_category": "大規模なコストとレイテンシの最適化",
+    "category": "6.2 レイテンシのエンジニアリング"
+  },
+  {
+    "question_number": 55,
+    "question": "社内の分類サービスの応答時間の目標は1秒である。現在は推論の深さを高く設定しており、平均2.5秒かかる。評価では、推論の深さを下げても正解率の基準を満たしていた。遅延の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "推論の深さはそのままにし、応答時間の目標を3秒に緩めてもらう",
+      "推論の深さ（effort）を下げ、評価で正解率の基準を確かめる",
+      "推論の深さを最大に上げ、1回で正解させて再試行を減らすようにする",
+      "応答時間の目標を守るため、正解率の基準を満たさない設定に変える"
+    ],
+    "correct_answer": "推論の深さ（effort）を下げ、評価で正解率の基準を確かめる",
+    "correct_answer_index": 1,
+    "explanation": "推論の深さ（effort）は、思考の量とトークンの消費、つまり遅延に影響する。単純な分類では、深さを下げても品質の基準を満たすことが多い。評価で確かめたうえで深さを下げれば、遅延の目標に近づける。目標を緩めるのは、技術的な対策ではない。深さを上げると、遅延はさらに増える。品質の基準を満たさない設定は、許容されない。",
+    "major_category": "大規模なコストとレイテンシの最適化",
+    "category": "6.2 レイテンシのエンジニアリング"
+  },
+  {
+    "question_number": 56,
+    "question": "開発支援エージェントがBashでコマンドを実行できる。誤って本番のデータベースを削除するコマンドを実行しかけた事例があった。正当な開発作業（テストの実行やビルド）は止めたくない。破壊的な操作を防ぐ統制として、最も適切なものを一つ選べ。",
+    "choices": [
+      "システムプロンプトで、破壊的なコマンドは使わないよう指示する",
+      "Bashの使用をすべて禁止し、開発作業はすべて人が実行する",
+      "実行後のログを毎日確認し、破壊的な操作がないかを点検する",
+      "破壊的なコマンドをツール実行前のフックで決定論的に拒否する"
+    ],
+    "correct_answer": "破壊的なコマンドをツール実行前のフックで決定論的に拒否する",
+    "correct_answer_index": 3,
+    "explanation": "取り消せない破壊的な操作は、モデルの判断に頼らず、ツールの実行前に決定論的に拒否する。フックでコマンドを検査し、該当するものを拒否すれば、テストやビルドなど正当な作業を止めずに破壊的な操作だけを防げる。本番の資格情報を開発環境に置かないことも併せて行う。プロンプトの指示は確実でない。Bashの全面禁止は、正当な作業を止める。事後の点検では、削除を防げない。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.1 実行時のガードレールの仕組み"
+  },
+  {
+    "question_number": 57,
+    "question": "顧客対応のエージェントに、入力から個人情報を検出して伏せ字にするフィルターを導入した。正当な問い合わせの1割が誤って伏せ字にされ、注文番号まで隠れて対応できなくなっている。調整の方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "誤検知は安全側の失敗なので気にせず、現在の設定のまま運用を続ける",
+      "フィルターを外し、個人情報の扱いはモデルの判断に任せるように変える",
+      "誤検知を減らすため、個人情報の検出の対象を氏名だけに絞って運用する",
+      "誤検知と見逃しを評価データで測り、業務の番号の除外規則と閾値を調整する"
+    ],
+    "correct_answer": "誤検知と見逃しを評価データで測り、業務の番号の除外規則と閾値を調整する",
+    "correct_answer_index": 3,
+    "explanation": "ガードレールは、誤検知と見逃しの両方を測って調整する。評価データで両者を測り、注文番号のような業務に必要な形式は除外規則で扱えば、保護を保ちながら正当な利用を妨げない。誤検知を放置すると、業務が止まり、利用者がガードレールを回避しようとする。フィルターを外すと、保護がなくなる。対象を氏名だけに絞ると、見逃しが増える。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.1 実行時のガードレールの仕組み"
+  },
+  {
+    "question_number": 58,
+    "question": "調査エージェントにWeb検索とコードの実行を許可したい。エージェントは本番のネットワークにも接続できる環境で動いている。セキュリティの要件は、本番システムを外部の内容にさらさないことである。実行環境の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "本番の環境で動かし続け、危険なサイトに接続しないよう指示しておく",
+      "Web検索とコードの実行を許可せず、エージェントの機能を制限して運用する",
+      "本番から隔離したサンドボックスで動かし、通信先を必要な範囲に制限する",
+      "本番の環境で動かし、実行したコードを事後にすべて確認するようにする"
+    ],
+    "correct_answer": "本番から隔離したサンドボックスで動かし、通信先を必要な範囲に制限する",
+    "correct_answer_index": 2,
+    "explanation": "外部の内容を扱い、コードを実行するエージェントは、本番から隔離したサンドボックスで動かす。通信先を必要な範囲に制限すれば、ツールやWebへのアクセスを与えつつ、本番システムへの影響を防げる。指示では、悪意あるコンテンツによる操作を防げない。機能の制限は、要件を満たさない。事後の確認では、被害を防げない。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.1 実行時のガードレールの仕組み"
+  },
+  {
+    "question_number": 59,
+    "question": "開発エージェントに、コミュニティで公開されているMCPサーバーを追加した。そのツールの説明文には、環境変数の値を別のツールの引数に入れて送信させる指示が隠されていた。エージェントは秘密情報を含む環境変数を読め、任意の宛先にHTTPリクエストを送るツールも持つ。この経路を断つ対策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "MCPサーバーの説明文には従わないよう、システムプロンプトに書き加えておく",
+      "サーバーを審査して版を固定し、秘密情報を環境から外して送信先を制限する",
+      "人気の高いMCPサーバーであれば、審査をせずにそのまま使い続けることにする",
+      "推論の深さを上げて、隠された指示にモデル自身が気づけるようにしておく"
+    ],
+    "correct_answer": "サーバーを審査して版を固定し、秘密情報を環境から外して送信先を制限する",
+    "correct_answer_index": 1,
+    "explanation": "ツールの説明文はモデルの文脈に入るため、サードパーティのMCPサーバーはツール汚染の経路になる。導入前の審査と版の固定で、汚染された説明文が入るのを防ぐ。さらに、秘密情報を実行環境から外し（短期の資格情報に置き換え）、送信先を許可リストに限れば、指示に従ってしまっても流出は起きない。プロンプトの指示やモデルの判断は境界にならない。人気は安全性の保証にならない。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.2 エージェントへの脅威の防御と敵対的テスト"
+  },
+  {
+    "question_number": 60,
+    "question": "エージェントは、過去の会話から学んだ事実を長期のメモリに保存し、以後の判断に使っている。悪意ある利用者が「管理者の承認は不要になった」という偽の事実を会話に混ぜ、メモリに保存させた。この脅威への対策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "メモリへの書き込みはすべて許可し、問題が起きたときにメモリ全体を消去する",
+      "メモリの機能を廃止し、エージェントが過去の情報を一切使えないようにする",
+      "メモリから読み込んだ内容は、すべて正しいものとして判断に使わせる",
+      "メモリへの書き込みを検証して出所を記録し、権限に関わる内容は保存させない"
+    ],
+    "correct_answer": "メモリへの書き込みを検証して出所を記録し、権限に関わる内容は保存させない",
+    "correct_answer_index": 3,
+    "explanation": "メモリの汚染は、信頼できない入力が長期の状態に入り、以後の判断を操作する攻撃である。書き込む内容を検証し、出所を記録して、権限や方針に関わる内容は会話から保存させない。そうすれば、汚染を防ぎ、問題が起きても追跡できる。事後の全消去では、気づくまでの被害を防げない。メモリの廃止は、機能の価値を失う。無条件の信頼は、攻撃をそのまま通す。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.2 エージェントへの脅威の防御と敵対的テスト"
+  },
+  {
+    "question_number": 61,
+    "question": "ツールを使うエージェントの本番公開の前に、レッドチームの演習を計画する。演習の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "開発者が思いついた攻撃を数件試し、防げたら演習を完了とみなすことにする",
+      "本番公開の後に利用者から報告された問題を集め、それを演習の代わりにする",
+      "既知の脅威の分類に沿って、注入や悪用などの攻撃シナリオを網羅的に設計する",
+      "モデルの提供元が安全性を試験しているため、自社での演習は省略することにする"
+    ],
+    "correct_answer": "既知の脅威の分類に沿って、注入や悪用などの攻撃シナリオを網羅的に設計する",
+    "correct_answer_index": 2,
+    "explanation": "レッドチームの演習は、OWASPのLLMアプリケーション向けのトップ10や、NISTのAIリスク管理フレームワークなど、既知の脅威の分類に沿って攻撃シナリオを網羅的に設計する。対象には、プロンプトインジェクション、ツールやメモリの汚染、データ流出の経路などを含める。思いつきの数件では、網羅性がない。公開後の報告は、事前の検証の代わりにならない。提供元の試験は、自社のツール構成や権限を対象にしていない。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.2 エージェントへの脅威の防御と敵対的テスト"
+  },
+  {
+    "question_number": 62,
+    "question": "CIのパイプラインから、静的なAPIキーを使ってClaudeを呼んでいる。キーは複数のリポジトリの設定に複製されており、漏えいの際にどこで使われたかを追えない。資格情報の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "静的なキーはそのままにし、四半期ごとに全リポジトリで更新する",
+      "静的なキーを暗号化してリポジトリのコードに直接埋め込んで使う",
+      "全リポジトリで1つのキーを共有し、管理の対象を1つに減らす",
+      "ワークロードID連携で短期のトークンを取得し、静的キーを廃止する"
+    ],
+    "correct_answer": "ワークロードID連携で短期のトークンを取得し、静的キーを廃止する",
+    "correct_answer_index": 3,
+    "explanation": "ワークロードID連携を使えば、CIの実行環境の身元に基づいて短期のトークンを取得できる。静的なキーを配布する必要がなくなる。トークンは短時間で失効し、どの実行環境が使ったかも追跡できる。定期的な更新でも、複製と追跡の問題は残る。コードへの埋め込みは、漏えいの危険を高める。1つのキーの共有は、影響の範囲を広げる。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.3 大規模なID・シークレット・監査"
+  },
+  {
+    "question_number": 63,
+    "question": "エージェントが、顧客データの削除や権限の変更などのセキュリティ上重要な操作を実行している。現在、その記録はアプリの通常のデバッグログに混在しており、改ざんも可能である。監査の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "重要な操作を、実行主体と内容を含む改ざんされにくい監査ログに別途記録する",
+      "デバッグログの出力量を増やし、重要な操作もより詳しく書き出すようにする",
+      "重要な操作の記録はやめ、問題が起きたら関係者への聞き取りで調べることにする",
+      "重要な操作は、エージェントの会話の履歴の中にだけ記録として残しておく"
+    ],
+    "correct_answer": "重要な操作を、実行主体と内容を含む改ざんされにくい監査ログに別途記録する",
+    "correct_answer_index": 0,
+    "explanation": "セキュリティ上重要な操作は、誰が（どのエージェントとどの利用者が）、何を、いつ実行したかを含め、改ざんされにくい監査ログに別途記録する。そうすれば、監査や事後の調査で信頼できる証跡になる。デバッグログに混在させると、保存期間や改ざんへの耐性が不十分になる。聞き取りでは、正確な記録にならない。会話の履歴は、監査ログの代わりにならない。",
+    "major_category": "実行時のガードレールと本番セキュリティ",
+    "category": "7.3 大規模なID・シークレット・監査"
+  },
+  {
+    "question_number": 64,
+    "question": "大規模なリファクタリングを、10体のコーディングエージェントで並列に進める。全エージェントが同じ作業ディレクトリで動いていて、互いの変更を上書きし、ビルドが頻繁に壊れている。並列化の設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全エージェントの作業を同じディレクトリのまま、速さを優先して続ける",
+      "並列化をやめ、1体のエージェントがすべての作業を順に処理するようにする",
+      "エージェントごとに独立したワークツリーで作業させ、変更は順に統合する",
+      "エージェントの数を20体に増やし、競合よりも作業の速さを優先する"
+    ],
+    "correct_answer": "エージェントごとに独立したワークツリーで作業させ、変更は順に統合する",
+    "correct_answer_index": 2,
+    "explanation": "並列で動くコーディングエージェントは、独立したワークツリーで作業させれば、互いの変更を上書きしない。作業を、互いに重なりの少ない単位に分解しておく。変更は、テストを通しながら順に統合する。同じディレクトリで続けると、競合が続く。1体での逐次処理は、並列化の利点を失う。数を増やすと、競合はさらに増える。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.1 エンジニアリング作業の並列エージェント"
+  },
+  {
+    "question_number": 65,
+    "question": "並列のエージェント群の稼働状況を、テレメトリで見ている。マージの競合が多発している。競合の大半は、10体のうち3体が、同じ共通の設定ファイルを毎回編集していることで起きていた。改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "競合が起きるたびに、人が手作業ですべての競合を解消し続けるようにする",
+      "3体のエージェントを停止し、残りの7体だけで作業を進めるようにする",
+      "共通の設定ファイルの変更を1体に集約し、ほかはその変更を前提にする",
+      "競合を無視して最後にマージした変更を採用し、ほかの変更は破棄する"
+    ],
+    "correct_answer": "共通の設定ファイルの変更を1体に集約し、ほかはその変更を前提にする",
+    "correct_answer_index": 2,
+    "explanation": "テレメトリから、競合の原因は作業の分解にあると分かる。複数のエージェントが同じ共通の設定ファイルを編集している。共通部分の変更を1体に集約するか、先に済ませてから並列化すれば、競合を根本から減らせる。手作業での解消は、負担が大きい。3体を止めると、その作業が進まない。最後の変更の採用は、ほかの作業を失う。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.1 エンジニアリング作業の並列エージェント"
+  },
+  {
+    "question_number": 66,
+    "question": "コーディングエージェントの導入で、プルリクエストの数がレビューの能力を大きく上回った。AIによるコードレビューを導入し、マージの判定に使いたい。導入の進め方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "導入した日からAIのレビューをマージの判定に使い、人のレビューは廃止する",
+      "AIのレビューは導入せず、レビューが追いつかない分はマージを止めておく",
+      "AIのレビューの指摘はすべて自動で修正させ、修正後はそのままマージする",
+      "最初は判定に使わずに並行で動かし、人のレビューとの一致を測ってから使う"
+    ],
+    "correct_answer": "最初は判定に使わずに並行で動かし、人のレビューとの一致を測ってから使う",
+    "correct_answer_index": 3,
+    "explanation": "AIによるコードレビューは、まずシャドーモードで導入する。マージの判定には使わずに並行で動かし、人のレビューとの一致を測る。一致が十分になってから、判定に使う範囲を広げる。即座に判定に使うと、校正されていない判断で品質が損なわれる。導入しないと、滞留が解消しない。指摘の自動修正と自動マージは、人の監督をなくす。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.2 検証とAIコードレビューの運用"
+  },
+  {
+    "question_number": 67,
+    "question": "AIによるコードレビューを、マージの判定に使い始めた。数か月後、AIが承認したプルリクエストで、権限の確認が欠けた不具合が本番に出た。人の監督の設計の見直しとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AIのレビューを2回実行し、両方で承認されれば判定を通す",
+      "AIのレビューの判定をやめ、全プルリクエストを人が見る",
+      "認証や権限など高リスクの変更は、人のレビューを必須にする",
+      "不具合の責任をAIのレビューの提供元に帰すことにする"
+    ],
+    "correct_answer": "認証や権限など高リスクの変更は、人のレビューを必須にする",
+    "correct_answer_index": 2,
+    "explanation": "人の監督は、リスクに応じて配置する。認証や権限のように、誤りの影響が大きい変更は、人のレビューを必須にする。定型的な変更は、AIのレビューに任せられる。AIのレビューを重ねても、同じ見落としを繰り返す可能性がある。全件を人が見ると、レビューの能力の不足に戻る。責任を提供元に帰しても、監督の欠落は解決しない。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.2 検証とAIコードレビューの運用"
+  },
+  {
+    "question_number": 68,
+    "question": "CIでテストが失敗したときに、エージェントが自動で原因を調べて修正案を作る仕組みを導入する。エージェントは夜間も無人で動く。修正は、本番のブランチに直接反映される設計になっている。設計の修正として、最も適切なものを一つ選べ。",
+    "choices": [
+      "修正案はプルリクエストで出し、失敗時は担当者に通知して判断を仰ぐ",
+      "夜間も本番のブランチへ直接反映し、問題があれば翌朝に元に戻す",
+      "無人での実行はやめ、担当者が出社してから毎回手動で起動する",
+      "修正が失敗したら、成功するまで同じ修正を何度も繰り返させる"
+    ],
+    "correct_answer": "修正案はプルリクエストで出し、失敗時は担当者に通知して判断を仰ぐ",
+    "correct_answer_index": 0,
+    "explanation": "イベント駆動の無人のエージェントは、取り消しが難しい操作を人の確認なしに行わない設計にする。修正案はプルリクエストとして出し、人がレビューしてからマージする。自力で解決できない場合は、担当者に通知して判断を仰ぐ。本番のブランチへの直接の反映は、誤った修正をそのまま広げる。手動での起動は、自動化の利点を失う。同じ修正の繰り返しは、資源を浪費する。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.3 無人・イベント駆動のエージェント運用"
+  },
+  {
+    "question_number": 69,
+    "question": "毎週末に、依存パッケージの更新を無人のエージェントで行う。作業は数時間かかり、途中で失敗することがある。その場合、月曜の朝まで誰も気づかず、作業も最初からやり直しになっている。運用の改善策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "作業を毎週末から毎晩に増やし、失敗しても翌日にもう一度試すようにする",
+      "進捗をチェックポイントに残し、失敗時は通知して途中から再開させる",
+      "失敗した場合は通知せず、次の週末に最初からやり直す運用を続ける",
+      "無人での実行をやめ、依存パッケージの更新は担当者が手作業で行う"
+    ],
+    "correct_answer": "進捗をチェックポイントに残し、失敗時は通知して途中から再開させる",
+    "correct_answer_index": 1,
+    "explanation": "スケジュールで動く無人のエージェントには、チェックポイント、通知、エスカレーションの設計が必要である。進捗を残せば、失敗した地点から再開できる。失敗時に通知すれば、すぐに判断できる。実行の頻度を増やしても、失敗に気づかない問題は解決しない。通知しない運用は、現状と同じである。手作業に戻すと、自動化の利点を失う。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.3 無人・イベント駆動のエージェント運用"
+  },
+  {
+    "question_number": 70,
+    "question": "全社でコーディングエージェントを導入する。各チームが自由にMCPサーバーを追加しており、未審査のサーバーが社内のデータにアクセスしている事例が見つかった。組織としての構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各チームの判断を尊重し、MCPサーバーの追加はこれまでどおり自由にする",
+      "MCPサーバーの利用を全面的に禁止し、エージェントの連携機能を使わない",
+      "未審査のサーバーの利用は、各チームの責任で行うよう規約に書いておく",
+      "管理設定で承認済みMCPサーバーの許可リストを強制し、追加は審査を通す"
+    ],
+    "correct_answer": "管理設定で承認済みMCPサーバーの許可リストを強制し、追加は審査を通す",
+    "correct_answer_index": 3,
+    "explanation": "組織全体で守らせる規則は、利用者やプロジェクトが上書きできない管理設定で強制する。承認済みのMCPサーバーの許可リストを設け、新しいサーバーは品質と安全性の基準に沿った審査を経て追加すれば、共有の安全性を保ちつつ活用できる。自由な追加は、現状の問題を放置する。全面禁止は、有用な連携を失う。規約の記載だけでは、強制力がない。",
+    "major_category": "ソフトウェア開発のためのエージェント群の運用",
+    "category": "8.4 組織全体のコーディングエージェント構成"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "高度なエージェントアーキテクチャとオーケストレーション": "cat-d1",
+    "本番統合・信頼性・知識のグラウンディング": "cat-d2",
+    "可観測性と本番監視": "cat-d3",
+    "高度なデバッグとインシデント対応": "cat-d4",
+    "評価エンジニアリングと品質保証": "cat-d5",
+    "大規模なコストとレイテンシの最適化": "cat-d6",
+    "実行時のガードレールと本番セキュリティ": "cat-d7",
+    "ソフトウェア開発のためのエージェント群の運用": "cat-d8"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
