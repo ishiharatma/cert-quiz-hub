@@ -1075,7 +1075,7 @@ AWS CAF では、クラウド（AI）変革の旅を **構想（Envision）→ �
 - 出題範囲の AWS サービスと機能：https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-business-strategist-01/aib-01-in-scope-services.html
 
 **フレームワーク・ガイダンス**
-- AWS クラウド導入フレームワーク for AI：https://docs.aws.amazon.com/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.html
+- 人工知能、機械学習、および生成 AI の AWS クラウド導入フレームワーク（AWS CAF for AI）：https://docs.aws.amazon.com/ja_jp/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.html
 - AWS CAF ガバナンスのパースペクティブ：https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/governance-perspective.html
 - AWS CAF 人材のパースペクティブ：https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/people-perspective.html
 - 生成 AI 成熟度モデル（AWS 規範ガイダンス）：https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-gen-ai-maturity-model/introduction.html
