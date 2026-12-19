@@ -1048,5 +1048,95 @@
     "explanation": "コードを実行して集計したい場合、運用体制がなければ、Anthropic側で実行される組み込みのコード実行ツールが適する。実行環境の構築や保守が不要になる。自社のサンドボックス構築は運用体制がないという制約に反する。集計を文章生成で行うと計算の正確性が保証されない。行ごとに返すMCPサーバーは非効率で、分析そのものを行わない。",
     "major_category": "ツールとMCP",
     "category": "8.3 機能メカニズムの選択"
+  },
+  {
+    "question_number": 71,
+    "question": "Messages APIで自作の在庫照会ツールとWeb検索ツールを併用するアプリを開発した。開発者は、応答に含まれるserver_tool_useブロックに対しても自前で検索を実行してtool_resultを返す処理を書いたが、レビューで不要な実装だと指摘された。正しい理解として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Web検索もクライアントツールの一種であり、自前で検索してtool_resultを返す実装が必要になる",
+      "Web検索はAnthropicがスキーマを定義したツールなので、実行と結果の返送はアプリ側が担う",
+      "Web検索はAnthropic側で実行され、結果ブロックも同じ応答に入るためtool_resultは返さない",
+      "Web検索の結果はstop_reasonがtool_useの応答だけで届くため、そのたびに再送して取得する"
+    ],
+    "correct_answer": "Web検索はAnthropic側で実行され、結果ブロックも同じ応答に入るためtool_resultは返さない",
+    "correct_answer_index": 2,
+    "explanation": "Web検索はサーバーツールで、Anthropicのインフラ上で実行される。応答にはserver_tool_useブロックと結果ブロック（web_search_tool_result）が同じ応答内に入り、アプリがtool_resultを返す必要はない。bashやtext_editorのようにAnthropicがスキーマだけを定義したツールはクライアントツールでアプリが実行するが、Web検索はそれとは異なる。Anthropic提供であることと、サーバーで実行されることは別の概念である。",
+    "major_category": "アプリケーションと統合",
+    "category": "2.1 Messages APIの仕組み"
+  },
+  {
+    "question_number": 72,
+    "question": "Web取得ツールと自作のrun_commandツールを持つアプリで、応答のstop_reasonがtool_useになり、結果ブロックのないserver_tool_use（web_fetch）とrun_commandのtool_useが含まれていた。アプリがrun_commandのtool_resultの後に「続けてください」というテキストを付けて送ったところ、web_fetchの結果ブロックがないという400エラーになった。最も適切な修正として、最も適切なものを一つ選べ。",
+    "choices": [
+      "web_fetchの内容を自前で取得してtool_resultとして追加し、テキストも付けたまま再送する",
+      "stop_reasonをpause_turnとみなし、応答をそのまま加えてuserメッセージなしで再送する",
+      "web_fetchをtoolsから外し、run_commandのtool_resultとテキストだけを改めて送り直す",
+      "テキストは付けず、同じtoolsのまま、run_commandのtool_resultだけのメッセージを返す"
+    ],
+    "correct_answer": "テキストは付けず、同じtoolsのまま、run_commandのtool_resultだけのメッセージを返す",
+    "correct_answer_index": 3,
+    "explanation": "サーバーツールとクライアントツールが同じ並列呼び出しに含まれると、APIはサーバーツールを実行せずtool_useで返す。続けるには、クライアントツールのtool_resultだけを含むuserメッセージを同じtoolsで送る。APIは次のリクエストの冒頭で保留中のweb_fetchを実行する。結果の後にテキストを足すとターンが終わったと見なされ、未解決の呼び出しとして400になる。toolsからweb_fetchを外しても400になり、pause_turnとして扱うとrun_commandの結果が欠ける。",
+    "major_category": "アプリケーションと統合",
+    "category": "2.1 Messages APIの仕組み"
+  },
+  {
+    "question_number": 73,
+    "question": "コード実行ツールで長いデータ分析を行わせるアプリがある。stop_reasonがpause_turnの応答に対し、応答を会話に加えたうえで「続けて」というuserメッセージを付けて再送しているが、再開後に前半で作成したファイルが見つからない事例が起きている。最も適切な修正として、最も適切なものを一つ選べ。",
+    "choices": [
+      "再送の前に新しいコンテナを作り直し、前半で作成したファイルをその都度アップロードし直す",
+      "pause_turnの応答を最終回答として扱い、続きは利用者に改めて質問し直してもらうよう案内する",
+      "応答はそのまま加えてuserメッセージは足さず、返されたcontainerのIDを付けて再送する",
+      "max_tokensを大きく増やし、サーバー側のループが1回の応答の中で必ず終わるようにしておく"
+    ],
+    "correct_answer": "応答はそのまま加えてuserメッセージは足さず、返されたcontainerのIDを付けて再送する",
+    "correct_answer_index": 2,
+    "explanation": "pause_turnはサーバーツールを実行するサーバー側ループが反復上限に達した一時停止である。続けるには応答のcontentを変更せずassistantとして加え、同じtoolsで再送する。userメッセージは足さない。応答にcontainerがあればそのIDも送り返す。送らないと新しいコンテナで実行され、前半のファイルが失われる。max_tokensは出力上限でありループの反復上限とは別物で、最終回答として扱うと処理が途中で終わる。",
+    "major_category": "アプリケーションと統合",
+    "category": "2.4 統合の耐障害性"
+  },
+  {
+    "question_number": 74,
+    "question": "Claude Sonnet 4.6向けに書かれた、thinkingをtype: \"enabled\"、budget_tokens: 10000で指定するコードを、モデルIDだけClaude Opus 5.5に変更したところ、すべての要求が400エラーになった。最も適切な修正として、最も適切なものを一つ選べ。",
+    "choices": [
+      "thinkingをadaptiveにしてbudget_tokensは削除し、思考の深さはeffortで指定する",
+      "budget_tokensを最小値の1024まで下げ、max_tokensより十分に小さい値になるよう調整して再送する",
+      "thinkingをdisabledに変え、推論が必要な処理はプロンプトで段階的に考えるよう指示しておく",
+      "budget_tokensをoutput_configの中へ移し、effortと同じ場所でトークン予算として指定し直す"
+    ],
+    "correct_answer": "thinkingをadaptiveにしてbudget_tokensは削除し、思考の深さはeffortで指定する",
+    "correct_answer_index": 0,
+    "explanation": "budget_tokensで思考量を指定する拡張思考はレガシー機能で、Claude 4.7以降のモデルはtype: \"enabled\"を400エラーで拒否する。移行はtype: \"adaptive\"に変えてbudget_tokensを削除し、深さをoutput_config.effortで明示する。値を下げても拒否は変わらない。Claude Opus 5.5は思考が常に有効で、disabledも400エラーになる。output_configに置けるのはeffortであり、budget_tokensではない。",
+    "major_category": "モデル選択と最適化",
+    "category": "5.1 生成の仕組みとモデルオプション"
+  },
+  {
+    "question_number": 75,
+    "question": "社内アシスタントには、簡単なFAQと複雑な分析依頼が混在して届く。適応型思考をhighのeffortで動かしているが、コストを下げつつ難しい依頼の品質は保ちたい。担当者は「思考トークンの予算を固定値で指定すべきだ」と提案している。最も適切な方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "全リクエストでbudget_tokensを2000に固定し、どの依頼でも思考の量が一定になるようにする",
+      "適応型思考のままeffortを一段下げ、評価セットで難しい依頼の品質が保たれるかを確認する",
+      "displayをomittedに変更して思考のテキストを返さないようにし、出力トークンの課金を減らす",
+      "依頼が簡単かどうかを毎回プロンプトで判断させ、簡単な依頼では思考を省くよう指示を加える"
+    ],
+    "correct_answer": "適応型思考のままeffortを一段下げ、評価セットで難しい依頼の品質が保たれるかを確認する",
+    "correct_answer_index": 1,
+    "explanation": "適応型思考ではClaudeが依頼ごとに思考の要否と量を判断するため、簡単な依頼と難しい依頼が混在する負荷に向く。コストを下げる最初の手段はeffortを下げることで、評価セットで品質を確認して決める。固定の予算は依頼の難しさに合わせた配分ができず、budget_tokens自体も非推奨で新しいモデルでは使えない。displayのomittedは思考テキストを返さないだけで、思考トークンの課金は変わらない。",
+    "major_category": "モデル選択と最適化",
+    "category": "5.3 コストの診断と最適化"
+  },
+  {
+    "question_number": 76,
+    "question": "思考を有効にしたツール使用のループで、入力トークンを節約するため、assistantメッセージから思考ブロックを取り除いてからtool_resultを返す実装にしたところ、エラーや推論のつながりの欠落が起きた。最も適切な修正として、最も適切なものを一つ選べ。",
+    "choices": [
+      "思考ブロックの本文を短い要約に書き換え、署名だけは元のまま残して会話履歴に入れて返す",
+      "tool_resultを返す要求でだけthinkingの指定を外し、ツールの実行中は思考を無効にしておく",
+      "tool_choiceで特定のツールを強制指定し、思考を経ずにツールが確実に呼ばれる構成にする",
+      "同じターンの思考ブロックは削除も改変もせず、tool_useブロックと共にそのまま送り返す"
+    ],
+    "correct_answer": "同じターンの思考ブロックは削除も改変もせず、tool_useブロックと共にそのまま送り返す",
+    "correct_answer_index": 3,
+    "explanation": "ツール使用のループは1つのassistantターンであり、tool_resultを返すときは、そのターンの思考ブロックをtool_useと共に完全かつ無変更で送り返す必要がある。思考ブロックには推論の続きに必要な情報が入っている。本文を書き換えると400エラーになる。ターンの途中で思考を外すと、その要求では思考が無効になる。ツールの強制指定は思考と併用できず、エラーになるか思考が省略される。",
+    "major_category": "モデル選択と最適化",
+    "category": "5.1 生成の仕組みとモデルオプション"
   }
 ]
