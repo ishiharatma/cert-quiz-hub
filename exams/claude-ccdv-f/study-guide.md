@@ -93,6 +93,8 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 | 7 | セキュリティと安全性（Security and Safety） | 8% |
 | 8 | ツールと MCP（Tools and MCP） | 10% |
 
+配点は公式試験ガイド Version 1.1（2026年12月7日発効）の「Exam Content Outline (Blueprint)」によります。それ以前に配布されていた版（同じく「Version 1.1」と表記され、発効が「November 2026」のもの）は 53 問で、第 2 分野 33.1%、第 3 分野 3.1% など配点が大きく異なります。古い情報源や旧版の PDF の配点と混同しないでください。
+
 第 2 分野（20%）と第 1 分野（17%）で全体の約 4 割を占めます。第 6 分野（15%）を加えた上位 3 分野で過半数です。
 
 ---
@@ -203,6 +205,29 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 - 1 回の応答に複数の `tool_use` がある（並列呼び出し）場合は、**すべての `tool_result` を 1 つの `user` メッセージにまとめて返す**。分けて返すと並列呼び出しをしなくなる
 - ツールが失敗したら、結果を捨てずに `is_error: true` を付けて内容を返す
 
+#### クライアントツールとサーバーツール {#client-vs-server-tools}
+
+ツールは「**コードがどこで実行されるか**」で 2 種類に分かれます。名前や定義の作り手ではなく、実行場所で区別するのがポイントです。
+
+| 観点 | クライアントツール | サーバーツール |
+|---|---|---|
+| 例 | 自作のツール（`input_schema` を自分で定義）、Anthropic がスキーマを定義したツール（`bash`、`text_editor`、computer use、memory など） | `web_search`、`web_fetch`、`code_execution`、`tool_search`、MCP コネクタなど |
+| 実行場所 | **自分のアプリケーション**（自社の環境） | **Anthropic のインフラ**（サーバー側のループで API が実行） |
+| モデルの出力 | `tool_use` ブロック（ID は `toolu_` で始まる） | `server_tool_use` ブロック（ID は `srvtoolu_` で始まる）と、その結果ブロック（`web_search_tool_result` など） |
+| `stop_reason` | `tool_use`（アプリの実行待ち） | 通常は結果込みで `end_turn` などに進む。長いターンは `pause_turn` |
+| `tool_result` を返すのは | **アプリ**。次の `user` メッセージで `tool_use_id` を付けて返す | **誰も返さない**。結果ブロックは API が同じ応答の中に入れる |
+| ハンドラーの実装 | 必要（実行・エラー処理・承認） | 不要。ツール定義を `tools` に入れるだけ |
+
+**押さえるべき注意点**
+
+- **「Anthropic 提供」＝「サーバーで実行」ではない**：`bash` や `text_editor`、computer use、memory は Anthropic がスキーマを定義し、モデルもその形式で訓練されていますが、実行するのはアプリです。`tool_result` もアプリが返します。
+- **`pause_turn` はサーバーツール特有の停止理由**：サーバー側のループが反復上限（既定はリクエストあたり 10 回）に達すると、ターンが途中で一時停止します。続けるには、応答の `content` を**変更せずに** `assistant` メッセージとして追加し、**同じ `tools`** で再送します。「続けて」などの `user` メッセージは足しません。`container` が返っていればその ID も送り返します（送らないと新しいコンテナになり、それまでのファイルが失われる）。一時停止は繰り返し起こり得るので、再送の回数に上限を設けます。
+- **クライアントツールの実行待ちで `pause_turn` になることはない**：アプリが実行すべきツールがあるときは必ず `tool_use` で止まります。
+- **サーバーツールとクライアントツールが同じ並列呼び出しに含まれた場合**：API はサーバーツールを実行せずに `stop_reason: "tool_use"` で返します。応答には結果ブロックのない `server_tool_use` が残ります（これ以外の目印はない）。アプリはクライアントツールを実行し、**`tool_result` ブロックだけ**を含む `user` メッセージを同じ `tools` で送ります。API は次のリクエストの冒頭で保留中のサーバーツールを実行し、その結果ブロックから応答を始めます。`tool_result` の後ろにテキストを足すとターンが終わったと見なされ、未解決のサーバーツール呼び出しとして 400 エラーになります。
+- **料金**：どちらも通常のトークン課金です。サーバーツールは利用量に応じた追加料金がかかることがあります（例：Web 検索は検索回数ごと）。
+
+出典：Anthropic「[Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)」「[Server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools)」「[Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)」（2026年12月19日確認）
+
 #### ストリーミングのイベント
 
 | イベント | 意味 |
@@ -222,13 +247,13 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 | `max_tokens` | 出力上限で打ち切り。不完全な出力として扱う |
 | `stop_sequence` | 指定した停止シーケンスに到達 |
 | `tool_use` | ツール呼び出し。結果を返してループを続ける |
-| `pause_turn` | 長いターンの一時停止（サーバーツール使用時など）。応答をそのまま加えて再送すると続きを実行 |
+| `pause_turn` | サーバーツールを実行するサーバー側ループが反復上限に達した一時停止。応答をそのまま `assistant` として加え、同じ `tools` で再送すると続きを実行（[クライアントツールとサーバーツール](#client-vs-server-tools)を参照） |
 | `refusal` | 安全上の理由で応答を拒否。`content` を使う前に必ず確認 |
 
 #### その他の機能
 
 - **ビジョン**：`image` ブロックで画像を渡す
-- **思考（thinking）**：現行モデルでは適応型思考（adaptive thinking）と `effort` で深さを制御。思考に使うトークンも出力トークンとして `max_tokens` に含まれる
+- **思考（thinking）**：現行モデルでは適応型思考（adaptive thinking）と `effort` で深さを制御。思考に使うトークンも出力トークンとして `max_tokens` に含まれる。`budget_tokens` を使う拡張思考との違いは [5.1](#thinking-modes) を参照
 - **構造化出力**：JSON スキーマで応答の形式を制約する。ツール定義に `strict: true` を付けると、ツールの入力をスキーマどおりにできる
 - **リアルタイムとバッチの選択**：即時性が要らない大量処理は Message Batches API（非同期・割安）。結果の順序は保証されないため `custom_id` で照合する
 
@@ -357,6 +382,69 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 - **コンテキストウィンドウ**：1 回の要求で扱える入力と出力の上限
 - **サンプリングと非決定性**：同じ入力でも出力は揺れ得る。プロンプトキャッシュは入力処理の再利用であり、出力を固定しない
 - **適応型思考と effort**：`effort`（low／medium／high／xhigh／max）で思考の深さとトークン消費を調整する。単純な処理は低く、難しい推論やコーディングは高くし、経路ごとに評価で確かめる。既定値はモデルによって異なるため、明示的に設定するのが安全
+
+#### 思考の設定：適応型思考と拡張思考（budget_tokens） {#thinking-modes}
+
+思考（thinking）には 2 つのモードがあります。**誰が「考える量」を決めるか**が本質的な違いです。
+
+| 観点 | 適応型思考（adaptive thinking） | 拡張思考（extended thinking／手動モード） |
+|---|---|---|
+| 指定方法 | `thinking: {"type": "adaptive"}`（多くの現行モデルは省略時も適応型） | `thinking: {"type": "enabled", "budget_tokens": N}` |
+| 考える量を決めるのは | **Claude**。リクエストごとに考えるか・どれだけ考えるかを判断する | **開発者**。リクエストごとに思考トークンの目安（予算）を指定する |
+| 深さの調整 | `output_config.effort`（low／medium／high／xhigh／max）。`thinking` の中ではなく `output_config` に置く | `budget_tokens` の値 |
+| 思考の省略 | 簡単な入力では思考ブロックが出ないことがある（低い effort ほど省略しやすい） | 毎ターンの冒頭で予算に沿って考える |
+| ツール呼び出しの間の思考（インターリーブ） | 自動 | 一部モデルでベータヘッダーが必要（Claude Opus 4.6 の手動モードでは不可） |
+| 位置付け | 推奨。現行モデルの標準 | **レガシー（非推奨）**。Claude 4.7 以降のモデルは 400 エラーで拒否 |
+
+**`budget_tokens` のルール（拡張思考）**
+
+- 最小 1,024 トークン。`max_tokens` より小さくする（思考トークンも `max_tokens` に数えられるため。インターリーブ思考の手動モードだけは例外で、予算がターン全体にかかるため `max_tokens` を超えてよい）
+- 予算は**目安であって厳密な上限ではない**。総出力の硬い上限は `max_tokens`
+- 32k を超える予算は、長時間のリクエストによるタイムアウトを避けるため Message Batches API を使う
+- `budget_tokens` を変えるとプロンプトキャッシュのブレークポイントが無効になる。会話中は値を固定する
+- 手動モードでは、思考を有効にしたリクエストの最後の assistant ターンが思考ブロックで始まっている必要がある（適応型にはこの制約がない）
+
+**モデルごとの扱い（代表例）**
+
+| モデル | `thinking` 省略時 | `"adaptive"` | `"enabled"` ＋ `budget_tokens` | `"disabled"` |
+|---|---|---|---|---|
+| Claude Opus 5.5 | 適応型 | 適応型 | 400 エラー | 400 エラー（思考は常に有効。減らすなら effort を下げる） |
+| Claude Haiku 5.5 | 適応型 | 適応型 | 400 エラー | effort が high 以下なら無効化できる |
+| Claude Opus 4.8／4.7 | 思考なし | 適応型 | 400 エラー | 思考なし |
+| Claude Opus 4.6／Sonnet 4.6 | 思考なし | 適応型 | 動作するが非推奨 | 思考なし |
+| Claude Haiku 4.5 | 思考なし | 400 エラー | 拡張思考（このモードのみ） | 思考なし |
+
+effort の既定値は Claude Opus 5.5 と Claude Haiku 5.5 が `medium`、それ以外の対応モデルは `high` です。既定値に依存せず明示的に設定します。
+
+**使い分けの判断**
+
+| 状況 | 選ぶもの |
+|---|---|
+| 簡単な依頼と難しい依頼が混在する、エージェントの各ステップで必要な推論量が変わる | 適応型思考。effort で全体の水準を決め、必要な推論は Claude に配分させる |
+| コストや遅延を下げたい | まず effort を下げる（思考を含む応答全体が縮む） |
+| もっと頻繁・深く考えさせたい | effort を上げる。足りなければプロンプトで「よく考えてから答えて」と促す |
+| 1 リクエストの出力量を確実に抑えたい | `max_tokens`（硬い上限）。effort は目安にすぎない |
+| 拡張思考しか使えないモデル（Claude Haiku 4.5 など）を使い続ける | `budget_tokens` を維持し、モデル移行時に適応型へ移す |
+| 新規開発で「思考トークン予算を指定したい」 | `budget_tokens` は選ばない。適応型＋effort＋`max_tokens` で制御する |
+
+適応型でコストを抑える手段は、硬い上限の `max_tokens` と、目安の effort の 2 つです。思考を有効にすると `stop_reason: "max_tokens"` で回答本文が切れやすくなります。その場合は、推論が必要な要求なら `max_tokens` を上げ、考えすぎなら effort を下げます。
+
+**拡張思考から適応型への移行手順**
+
+1. `thinking: {"type": "adaptive"}` にして `budget_tokens` を削除する
+2. `output_config.effort` で深さを明示する
+3. （任意）`interleaved-thinking-2025-05-14` ベータヘッダーを外す。適応型は自動でインターリーブする
+
+移行後は、簡単な入力で思考が省略されることがある、最初のリクエストはキャッシュに当たらないことがある、の 2 点を前提に評価し直します。
+
+**課金とツール使用時の注意**
+
+- 思考トークンは出力トークンとして課金される。`display: "omitted"`（Claude 4.7 以降の既定）で思考テキストを返さなくても課金は同じで、短くなるのは遅延だけ。思考に使った量は `usage.output_tokens_details.thinking_tokens` で確認できる
+- ツール使用中は、assistant メッセージの思考ブロックを**完全かつ無変更で**返す（改変すると 400 エラー）
+- 思考と併用できる `tool_choice` は `auto` と `none`。ツールの強制（`any`／`tool`）はエラーになるか思考が省略される
+- 思考の有効・無効やモードは、ツール使用のループ（1 つの assistant ターン）の途中で切り替えない。切り替えはターンの区切りで行う。モードや effort、`budget_tokens` を変えるとプロンプトキャッシュも無効になり得るため、1 つの会話の中では固定する
+
+出典：Anthropic「[Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)」「[Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)」「[Steering thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost)」「[Effort](https://platform.claude.com/docs/en/build-with-claude/effort)」（2026年12月19日確認）
 
 ### 5.2 モデルティアの選択とリリース計画（Model Tier Selection and Release Planning）
 
@@ -498,7 +586,7 @@ Claude Code では、MCP サーバーの設定をローカル、プロジェク�
 
 | 仕組み | 向いている状況 |
 |---|---|
-| 組み込みツール（Web 検索、Web 取得、コード実行など） | Anthropic が提供する機能で足りる。自社で実行環境を運用したくない |
+| 組み込みツール（Web 検索、Web 取得、コード実行など） | Anthropic が提供する機能で足りる。自社で実行環境を運用したくない（これらはサーバーツールで、Anthropic 側で実行される。`bash` や `text_editor` のように Anthropic がスキーマだけを定義し、実行はアプリが担うクライアントツールもある点に注意） |
 | カスタムツール | 1 つのアプリ固有の処理。アプリ側のコードで実行する |
 | Skills | 手順、知識、テンプレート、スクリプトをまとめて、必要なときに読み込ませる |
 | MCP サーバー | 外部システムへの接続を、複数のクライアント（Claude Code、claude.ai、自社エージェント）から一元的に提供・保守する |
@@ -537,7 +625,9 @@ Claude Code では、MCP サーバーの設定をローカル、プロジェク�
 
 ## 参考資料
 
-- Anthropic「Claude Certified Developer – Foundations Exam Guide」Version 1.1（2026年12月7日発効）
+- Anthropic「[Claude Certified Developer – Foundations Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)」Version 1.1（2026年12月7日発効。Anthropic Partner Academy の「[Claude Certification Exam Prep Courses](https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses)」ページからリンク。[日本語版](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf)もあり）。出題範囲と配点は同ガイド「5. Exam Content Outline (Blueprint)」による（2026年12月19日確認）
+- [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)／[Server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools)／[Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)（クライアントツールとサーバーツール、`pause_turn`）
+- [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)／[Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)／[Steering thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost)／[Effort](https://platform.claude.com/docs/en/build-with-claude/effort)（適応型思考、拡張思考、effort）
 - [Claude Developer Platform ドキュメント](https://platform.claude.com/docs)（Messages API、ツール使用、ストリーミング、プロンプトキャッシュ、Message Batches、Files API、構造化出力、エラー）
 - [Claude Code ドキュメント](https://code.claude.com/docs)（CLAUDE.md、設定、権限モード、フック、Skills、プラグイン、サブエージェント、ヘッドレスモード）
 - [Claude Agent SDK ドキュメント](https://code.claude.com/docs/en/agent-sdk)

@@ -3,6 +3,10 @@
   "expiryDays": 30,
   "notices": [
     {
+      "date": "2026/12/19",
+      "content": "学習ガイドに「クライアントツールとサーバーツール」「適応型思考と拡張思考（budget_tokens）」の解説を追加し、関連する問題を6問追加しました（全76問）。"
+    },
+    {
       "date": "2026/12/10",
       "content": "Claude Certified Developer – Foundations (CCDV-F) の学習ガイドと想定問題集（70問）を公開しました。"
     }
