@@ -3,15 +3,5 @@
 #scroll-top-btn:hover{background:#a04000}
 #scroll-top-btn.visible{opacity:1;visibility:visible}
 </style>
-<button id="scroll-top-btn" type="button" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
-<script>
-(function () {
-  var btn = document.getElementById('scroll-top-btn');
-  window.addEventListener('scroll', function () {
-    btn.classList.toggle('visible', window.scrollY > 300);
-  }, { passive: true });
-  btn.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-})();
-</script>
+<div><button id="scroll-top-btn" type="button" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button></div>
+<script src="../../assets/js/scroll-top.js"></script>
