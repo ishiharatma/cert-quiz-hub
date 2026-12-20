@@ -1686,6 +1686,7 @@
     if (state.current < state.order.length - 1) {
       state.current++;
       renderQuiz();
+      window.scrollTo(0, 0);
     } else {
       showResult();
     }

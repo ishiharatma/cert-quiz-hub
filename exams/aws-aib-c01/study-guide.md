@@ -3,6 +3,8 @@ layout: default
 title: AWS Certified AI Business Strategist (AIB-C01) 学習ガイド
 ---
 
+{% include scroll-top.html %}
+
 <div style="margin-bottom:1.5rem;">
   <a href="index.html" style="display:inline-flex;align-items:center;gap:4px;font-size:0.9rem;color:#586069;text-decoration:none;" onmouseover="this.style.color='#a04000'" onmouseout="this.style.color='#586069'">← 試験トップに戻る</a>
 </div>
