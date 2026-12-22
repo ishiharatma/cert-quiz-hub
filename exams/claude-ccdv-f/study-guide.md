@@ -26,6 +26,7 @@ title: Claude Certified Developer – Foundations (CCDV-F) 学習ガイド
 - [第 6 分野：プロンプトとコンテキストエンジニアリング（15%）](#第-6-分野プロンプトとコンテキストエンジニアリング15)
 - [第 7 分野：セキュリティと安全性（8%）](#第-7-分野セキュリティと安全性8)
 - [第 8 分野：ツールと MCP（10%）](#第-8-分野ツールと-mcp10)
+- [コード・ログ・設定の読み解き（診断演習）](#reading-code-and-logs)
 - [サンプル問題から読み取れる出題パターン](#サンプル問題から読み取れる出題パターン)
 - [試験ポリシー（受験手続き・再受験・更新）](#試験ポリシー受験手続き再受験更新)
 - [参考資料](#参考資料)
@@ -79,6 +80,8 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 - プロンプトで念押しする（決定論的に強制すべきことを確率的な指示で済ませる）
 
 「**原因はどこにあるか（統合層か、モデル出力か、設定か）**」を先に特定してから選択肢を見る癖をつけてください。
+
+公式ガイドの出題範囲には、「失敗しているコードとそのエラー出力の分析」「トレースからの障害診断」が含まれます。エラーコードや用語の意味を覚えるだけでは足りません。数行のコード、ログ、設定ファイルを読み、**どの行が原因か**を言い当てる練習が必要です。[コード・ログ・設定の読み解き](#reading-code-and-logs)の章で、読む手順と典型的な不具合をまとめています。
 
 ---
 
@@ -167,6 +170,28 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 - 「実行前に防ぐ」なら PreToolUse。PostToolUse は実行後なので防止にはならない
 - 役割上不要な能力は、プロンプトで禁じるのではなく**ツールを与えない**（サブエージェントの使用可能ツールを限定する）
 
+#### フックの終了コードと matcher {#hook-exit-codes}
+
+| 終了コード | 挙動 |
+|---|---|
+| 0 | 成功。処理を続ける（標準出力の JSON があれば反映。何も出力しないことは「承認」を意味しない） |
+| **2** | **ブロック**。PreToolUse ならツールを実行せず、標準エラーの内容を Claude に伝える |
+| 1 などそのほか | ブロックしないエラー。**ツールはそのまま実行される** |
+
+- 「検知のメッセージは出るのに止まらない」場合は、`exit 1` になっていないかを最初に確認する
+- JSON で返す場合は、`hookSpecificOutput` の中に `permissionDecision: "deny"` と理由を入れる
+- matcher は、英数字・`_`・縦棒だけなら**ツール名の完全一致**、ほかの記号を含むと正規表現として扱われる。MCP サーバーの全ツールを対象にするには `mcp__github__.*` と書く。`mcp__github` だけではどのツールにも一致しない
+- イベント名は大文字と小文字を区別する（`PreToolUse`）
+
+#### サブエージェントに渡るもの、渡らないもの
+
+| 渡る | 渡らない |
+|---|---|
+| サブエージェント自身のシステムプロンプト、呼び出し時のプロンプト | 親の会話の履歴、親が読んだファイルの内容 |
+| プロジェクトの CLAUDE.md、許可されたツールの定義 | 親のシステムプロンプト |
+
+「さっきのバグを直して」では伝わりません。対象のファイル、エラー、決定事項を、呼び出し時のプロンプトに書いて渡します（会話を引き継ぐ fork を除く）。
+
 #### 自作ループの基本形
 
 ```
@@ -175,7 +200,10 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
   stop_reason == "end_turn"  → 終了
   stop_reason == "max_tokens"→ 不完全。上限の見直しや分割を検討
   stop_reason == "pause_turn"→ 応答をそのまま会話に加えて再送し、続きを実行させる
+  stop_reason == "refusal"   → 拒否。専用の処理へ（再送のループに入れない）
 ```
+
+ループを続ける条件は「`end_turn` 以外」ではなく「**`tool_use` のとき**」と書きます。前者では、`max_tokens` や `refusal` でもツールの結果を返そうとして、空の `user` メッセージを送る不具合になります。
 
 最初の text ブロックだけを読んで終える、`stop_reason` を見ない、といった実装は典型的な不具合です。
 
@@ -198,7 +226,7 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 
 #### メッセージの構造
 
-- `system`：運用者の指示。`messages`：`user` と `assistant` の交互の履歴
+- `system`：運用者の指示。`messages`：`user` と `assistant` の履歴
 - Messages API は基本的にステートレス。会話を続けるには履歴をアプリ側で保持し、毎回送る
 
 #### ツール使用
@@ -206,6 +234,54 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 - モデルが `tool_use` ブロックを返す → アプリがツールを実行 → 次の `user` メッセージで `tool_result`（`tool_use_id` で対応付け）を返す
 - 1 回の応答に複数の `tool_use` がある（並列呼び出し）場合は、**すべての `tool_result` を 1 つの `user` メッセージにまとめて返す**。分けて返すと並列呼び出しをしなくなる
 - ツールが失敗したら、結果を捨てずに `is_error: true` を付けて内容を返す
+
+#### assistant メッセージを追加する場所 {#where-to-append-assistant}
+
+ツールを使う会話では、履歴に**必ず次の順序**で追加します。
+
+```python
+res = client.messages.create(model=MODEL, max_tokens=4096, tools=tools, messages=messages)
+
+while res.stop_reason == "tool_use":
+    # (1) モデルの応答を、contentごと変更せずに追加する
+    messages.append({"role": "assistant", "content": res.content})
+
+    # (2) すべてのtool_useに対するtool_resultを、1つのuserメッセージで返す
+    results = [
+        {"type": "tool_result", "tool_use_id": b.id, "content": run_tool(b.name, b.input)}
+        for b in res.content if b.type == "tool_use"
+    ]
+    messages.append({"role": "user", "content": results})
+
+    # (3) 同じtoolsで再度呼び出す
+    res = client.messages.create(model=MODEL, max_tokens=4096, tools=tools, messages=messages)
+```
+
+| よくある誤り | 起きること |
+|---|---|
+| (1) を忘れ、`tool_result` だけを追加する | 対応する `tool_use` がないため 400 エラー |
+| `res.content[0].text` だけを assistant として保存する | `tool_use` が履歴から消えて 400 エラー |
+| `tool_use` が複数あるのに、最初の 1 件しか返さない | `tool_use ids were found without tool_result blocks immediately after` の 400 エラー |
+| `tool_use` と `tool_result` の間に、別のメッセージを挟む | 同上 |
+| `tool_result` を `assistant` や `tool` ロールで送る | 誤り。`tool_result` は `user` メッセージに入れる（`tool` というロールはない） |
+| 同じ `user` メッセージで、テキストを `tool_result` より**前**に置く | 400 エラー。`tool_result` を先頭に並べ、テキストは後ろに置く |
+| `tool_result` の後ろに、毎回「結果を使って答えて」などのテキストを足す | モデルが自分の番を終え、空の `end_turn` を返すことがある。`tool_result` だけを返す |
+
+#### コンテンツブロック（message block）の種類 {#content-blocks}
+
+`content` は**型の異なるブロックの配列**です。`content[0]` が `text` とは限らないため、位置ではなく `type` で選びます。
+
+| ブロック | 現れる場所 | 意味と扱い |
+|---|---|---|
+| `text` | 両方 | 本文 |
+| `thinking` | assistant | 思考。本文より前に現れる。ツールを使う会話では変更せずに返す |
+| `tool_use` | assistant | **アプリが実行する**ツールの呼び出し。`tool_result` を返す |
+| `tool_result` | user | ツールの結果。`tool_use_id` で対応付ける |
+| `server_tool_use` と `web_search_tool_result` など | assistant | Anthropic が実行したツールの呼び出しと結果。アプリは結果を返さない |
+| `mcp_tool_use` / `mcp_tool_result` | assistant | MCP コネクタが実行したツールの呼び出しと結果。アプリは結果を返さない |
+| `image` / `document` | user | 画像／PDF やテキストの文書 |
+
+出典：Anthropic「[Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)」「[Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)」（2026年12月22日確認）
 
 #### クライアントツールとサーバーツール {#client-vs-server-tools}
 
@@ -238,6 +314,12 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 | `content_block_start` / `content_block_delta` / `content_block_stop` | **個々のコンテンツブロック**の開始・差分・終了 |
 | `message_delta` | `stop_reason` や使用量などメッセージ全体の更新 |
 | `message_stop` | **メッセージの終端** |
+| `error` | **HTTP 200 を返した後でも届く**エラー（`overloaded_error` など）。SDK の自動再試行の対象外 |
+| `ping` | 接続の維持。無視してよい。未知のイベントも無視して続ける |
+
+- ツールの入力は `input_json_delta` の `partial_json` として**文字列の断片**で届く。断片ごとにパースせず、ブロックごとに連結し、`content_block_stop` の後にパースする
+- `message_delta` の `usage` は**累計値**。足し合わせずに、最後の値を使う
+- HTTP ステータスだけで成否を決めない。`message_stop` まで届いたことを完了の条件にする
 
 `content_block_stop` を応答の終わりとみなすと、複数ブロックの応答が途中で切れます。`stop_reason` を読まないと、上限で切れた応答を完成品として表示してしまいます。
 
@@ -250,7 +332,12 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 | `stop_sequence` | 指定した停止シーケンスに到達 |
 | `tool_use` | ツール呼び出し。結果を返してループを続ける |
 | `pause_turn` | サーバーツールを実行するサーバー側ループが反復上限に達した一時停止。応答をそのまま `assistant` として加え、同じ `tools` で再送すると続きを実行（[クライアントツールとサーバーツール](#client-vs-server-tools)を参照） |
-| `refusal` | 安全上の理由で応答を拒否。`content` を使う前に必ず確認 |
+| `refusal` | 安全上の理由で応答を拒否。HTTP は 200 で返る。`content` を使う前に必ず確認 |
+| `model_context_window_exceeded` | 入力と出力の合計がコンテキストウィンドウに達した。`max_tokens` を上げても解決しない。履歴の要約や整理で入力を減らす |
+| `schema_enforcement_failed` | 構造化出力や strict ツールで、スキーマに合う出力を得られなかった（Claude 5.5 より後のモデル。HTTP 200）。応答を破棄し、ツールも実行しない |
+
+- **停止理由は HTTP エラーではない**。上の値はすべて HTTP 200 の応答に含まれるので、例外処理だけでは検知できない
+- `max_tokens` で止まった応答の `tool_use` は、入力が途中で切れている可能性がある。**ブロックの有無ではなく `stop_reason` で判断**し、実行せずに `max_tokens` を上げて要求し直す
 
 #### その他の機能
 
@@ -285,18 +372,47 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 |---|---|
 | 400 `invalid_request_error` | 要求の誤り。再試行しても直らないので要求を修正する |
 | 401／403 | 認証・権限の問題。再試行ではなく認証情報や権限を確認する |
+| 402 `billing_error` | 支払いの問題。再試行しても直らない |
+| 404 `not_found_error` | モデル ID やファイル ID の誤り。別のワークスペースのファイルを参照した場合も含む |
+| 409 `conflict_error` | リソースの競合。SDK の自動再試行の対象 |
 | 413 `request_too_large` | 要求が大きすぎる。入力を減らすか分割する |
 | 429 `rate_limit_error` | `retry-after` を尊重して待機・再試行。送信ペースを調整 |
 | 500 `api_error` | サーバー側の一時的な不具合。バックオフで再試行 |
 | 529 `overloaded_error` | 一時的な過負荷。指数バックオフで再試行し、上限に達したら代替モデルや退避経路へ |
-| タイムアウト | 長い出力はストリーミングに切り替える |
+| 504 `timeout_error`／接続のタイムアウト | 長い出力はストリーミングに切り替える |
 
-公式 SDK は、再試行が有効なエラーを既定で自動的に再試行します。独自の再試行を重ねる場合は、二重の再試行にならないよう注意します。
+#### 同じステータスでも原因が違う場合 {#same-status-different-cause}
+
+| 見えているもの | 見分ける手掛かり | 対応 |
+|---|---|---|
+| 429（流量制限） | `retry-after` がある | 指定された時間だけ待って再試行 |
+| 429（利用額の上限） | `retry-after` がなく、`enforced_spend_limit_reached` が付く | 待っても直らない。再試行を止めて通知し、上限を見直す |
+| 400（要求の誤り） | 同じ要求で必ず再現する | 要求を直す。モデルを替えるフォールバックの対象にもしない |
+| 200 の後の失敗 | ストリーム中の `error` イベント、`message_stop` が来ない | 未完了として扱い、要求し直す |
+
+#### SDK の自動再試行
+
+- 公式 SDK は**既定で 2 回**再試行する（最初の要求を含めて最大 3 回）。対象は接続エラー、タイムアウト、408、409、429、500 以上
+- アプリ側で 3 回のループを重ねると、3 × 3 で最大 9 回の要求になる。どちらか一方に任せる（アプリ側で制御するなら `max_retries=0`）
+- 待機は `retry-after` に従い、なければ指数バックオフ
+
+#### モデル世代の違いによる 400 エラー
+
+モデルを切り替えた直後に全要求が 400 になったら、要求の仕様の差を疑います。
+
+| 要求の内容 | 400 になるモデル | 置き換え |
+|---|---|---|
+| 末尾の `assistant` メッセージで書き出しを指定する（プレフィル） | Claude 4.6 以降 | 構造化出力、またはプロンプトでの指示 |
+| `thinking` の `budget_tokens` | Claude 4.7 以降 | 適応型思考と `effort` |
+| `tool_choice` の `any`／`tool` による強制 | Claude Opus 5.6、Sonnet 5.6 など | `auto` とプロンプトでの条件の指示、または構造化出力 |
+
+出典：Anthropic「[Errors](https://platform.claude.com/docs/en/api/errors)」「[Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)」（2026年12月22日確認）
 
 #### Files API と複数形式の取り込み
 
 - 一度アップロードしたファイルを `file_id` で何度も参照できる
 - 参照するブロックの種類をファイルの形式に合わせる：PDF・テキストは `document`、画像は `image`
+- ファイルは、アップロードに使った API キーのワークスペースに属する。環境ごとにワークスペースを分けているなら、`file_id` も環境ごとに管理する
 
 ---
 
@@ -311,7 +427,32 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 | 組織の管理ポリシー | 組織全体に適用する指示 |
 | `~/.claude/CLAUDE.md` | 個人の好み。全プロジェクトに適用 |
 | プロジェクトの `CLAUDE.md`（または `.claude/CLAUDE.md`） | チームで共有するプロジェクトの指示。リポジトリにコミット |
+| プロジェクトの `CLAUDE.local.md` | 個人用のプロジェクト固有の指示。コミットしない |
 | サブディレクトリの `CLAUDE.md` | そのディレクトリのファイルを扱うときに読み込まれる |
+
+#### CLAUDE.md が複数の場所にあるとき {#multiple-claude-md}
+
+**上書きではなく、すべて連結されます**。`settings.json` の優先順位と混同しやすい点です。
+
+```text
+shop/
+├── CLAUDE.md               (1) 起動時に読み込む（上位ディレクトリ）
+├── web/CLAUDE.md               読み込まない（web/ のファイルを扱えば読み込む）
+└── api/                    <- ここで claude を起動
+    ├── CLAUDE.md           (2) 起動時に読み込む
+    ├── CLAUDE.local.md     (3) 起動時に読み込む（同じ場所の CLAUDE.md の後）
+    └── tests/CLAUDE.md         tests/ のファイルを扱った時点で読み込む
+```
+
+- 全体の順序は、管理ポリシー → ユーザー（`~/.claude/CLAUDE.md`）→ プロジェクト（上位から起動ディレクトリへ）→ ローカル
+- **指示が矛盾すると、どちらに従うかは保証されない**。下位が必ず勝つわけではない。適用範囲を明記して矛盾をなくす
+- CLAUDE.md はコンテキストとして渡される指示であり、強制力はない。必ず守らせたいことはフックや権限で強制する
+- `@docs/style.md` で別のファイルを取り込める。相対パスは**記述したファイルの場所**が基準。コード表記の中では働かず、起動時に全文が読み込まれるのでコンテキストの節約にもならない
+- `.claude/rules/*.md` に `paths:` を付けると、該当するファイルを扱うときだけ読み込まれる
+- `--add-dir` で追加したディレクトリの CLAUDE.md は、既定では読み込まれない
+- 実際に何が読み込まれたかは `/context all` で確認する
+
+出典：Anthropic「[How Claude remembers your project](https://code.claude.com/docs/en/memory)」（2026年12月22日確認）
 
 #### settings.json の優先順位（高い順）
 
@@ -321,7 +462,7 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 4. プロジェクトの共有設定 `.claude/settings.json`
 5. ユーザー設定 `~/.claude/settings.json`
 
-権限ルールでは、拒否（deny）が許可（allow）より優先されます。
+権限ルールは、ほかの設定値と違って**全範囲のルールが結合**され、deny → ask → allow の順に評価されます。ユーザー設定の deny は、優先順位が上のプロジェクト設定の allow でも打ち消せません。また、「広い deny に、狭い allow で例外を作る」こともできません。
 
 #### 権限モード
 
@@ -348,6 +489,37 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 | サブエージェント（`.claude/agents/`） | 独立したコンテキストで行う専門的な作業。使えるツールを限定できる |
 | スラッシュコマンド | 利用者が明示的に呼び出す定型の操作 |
 | プラグイン | Skill、コマンド、サブエージェント、フック、MCP 設定を一式で配布。マーケットプレイス経由で導入・更新 |
+
+#### プラグインの構成と、読み込まれないときの確認 {#plugin-debugging}
+
+```text
+review-kit/
+├── .claude-plugin/
+│   └── plugin.json          <- ここに置くのは定義ファイルだけ
+├── skills/review/SKILL.md   <- 以下はすべてプラグインのルート直下
+├── agents/security.md
+├── hooks/hooks.json         <- 最上位に "hooks" キーが必要
+├── scripts/format.sh
+└── .mcp.json
+```
+
+| 症状 | 原因 | 修正 |
+|---|---|---|
+| プラグインは表示されるが、Skill やフックがない | `skills/` や `hooks/` を `.claude-plugin/` の中に置いた | プラグインのルート直下に移す |
+| `Validation errors: name` | 必須の `name` がない、または不正 | `name` を空白なしのケバブケースで付ける（必須はこの項目だけ） |
+| `JSON parse error` | `plugin.json` の構文が壊れている | カンマや括弧を直す |
+| `path not found`、`path escapes plugin directory` | パスの誤り、`..` の使用 | `./` で始まる、プラグイン内の相対パスにする |
+| `agents` を指定したら、既定の `agents/` が読まれなくなった | `commands`、`agents` の指定は既定フォルダを**置き換える**（`skills` は**追加**） | 既定のファイルも配列に加える |
+| 手元では動くが、ほかのプロジェクトではフックのスクリプトが見つからない | `./scripts/...` が作業中のプロジェクトを基準に探される | `"${CLAUDE_PLUGIN_ROOT}/scripts/format.sh"` と書く |
+| `--plugin-dir` では動くが、導入すると動かない | 導入時にキャッシュへコピーされ、プラグイン外のファイル（`../shared`）が含まれない | 必要なファイルをプラグインに含める |
+| 修正を公開したのに、利用者に届かない | `version` が変わっていない | `version` を上げる |
+| プラグインのルートに置いた CLAUDE.md が効かない | プラグインの CLAUDE.md は読み込まれない | Skill として書く |
+
+確認の順序：`claude plugin validate <ディレクトリ>` → `/plugin` の Errors タブ → `/reload-plugins` → `claude --debug`
+
+Skill 自体も、`skills/<名前>/SKILL.md` というディレクトリ構成が必須です。`skills/review.md` のような単独のファイルは認識されません。
+
+出典：Anthropic「[Plugins reference](https://code.claude.com/docs/en/plugins-reference)」「[Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting)」「[Hooks](https://code.claude.com/docs/en/hooks)」（2026年12月22日確認）
 
 ---
 
@@ -410,13 +582,13 @@ Claude Certified Developer – Foundations（CCDV-F）は、**Claude を使っ�
 
 | モデル | `thinking` 省略時 | `"adaptive"` | `"enabled"` ＋ `budget_tokens` | `"disabled"` |
 |---|---|---|---|---|
-| Claude Opus 5.5 | 適応型 | 適応型 | 400 エラー | 400 エラー（思考は常に有効。減らすなら effort を下げる） |
+| Claude Opus 5.6／Sonnet 5.6／Opus 5.5 | 適応型 | 適応型 | 400 エラー | 400 エラー（思考は常に有効。減らすなら effort を下げる） |
 | Claude Haiku 5.5 | 適応型 | 適応型 | 400 エラー | effort が high 以下なら無効化できる |
 | Claude Opus 4.8／4.7 | 思考なし | 適応型 | 400 エラー | 思考なし |
 | Claude Opus 4.6／Sonnet 4.6 | 思考なし | 適応型 | 動作するが非推奨 | 思考なし |
 | Claude Haiku 4.5 | 思考なし | 400 エラー | 拡張思考（このモードのみ） | 思考なし |
 
-effort の既定値は Claude Opus 5.5 と Claude Haiku 5.5 が `medium`、それ以外の対応モデルは `high` です。既定値に依存せず明示的に設定します。
+effort の既定値は Claude Opus 5.6、Sonnet 5.6、Opus 5.5、Haiku 5.5 が `medium`、それ以外の対応モデルは `high` です。既定値に依存せず明示的に設定します。
 
 **使い分けの判断**
 
@@ -470,6 +642,14 @@ effort の既定値は Claude Opus 5.5 と Claude Haiku 5.5 が `medium`、そ�
 - 多ターンの会話では、履歴の末尾のブレークポイントを毎ターン進める（ローリング）
 - 時刻やリクエスト ID などの可変要素は、ブレークポイントより後ろに置く
 - 効果は使用量の `cache_read_input_tokens` で確認する。一定の長さに満たない接頭部はキャッシュされない（最小長はモデルによる）
+- 使用量の 2 つの値から原因を切り分ける：
+
+| `cache_creation` | `cache_read` | 考えられる原因 |
+|---|---|---|
+| 0 | 0 | `cache_control` がない、または接頭部が最小長に満たない（エラーにはならない） |
+| 毎回 0 より大きい | 0 | 接頭部が毎回変わっている（時刻、UUID、順序が揺れるツール定義や JSON）、または期限切れ |
+| 小さい | 大きい | 正常に効いている |
+
 - キャッシュの書き込みは通常の入力より割高で、読み取りは大幅に割安。5 分と 1 時間の有効期間がある
 
 #### その他の手段
@@ -515,7 +695,7 @@ effort の既定値は Claude Opus 5.5 と Claude Haiku 5.5 が `medium`、そ�
 ### 6.4 グラウンディングと出典の明示（Grounding and Source Citation）
 
 - 回答を提供文書の範囲に限定し、根拠の箇所を引用させ、根拠がなければ「見つからない」と返させる
-- API の引用（citations）機能を使うと、文書のどの箇所に基づくかが応答に構造化されて付く
+- API の引用（citations）機能を使うと、文書のどの箇所に基づくかが応答に構造化されて付く。**構造化出力（`output_config.format`）とは併用できず**、400 エラーになる
 - **全文を渡すか、検索で一部を渡すか**の判断：
 
 | 条件 | 適した方式 |
@@ -582,6 +762,56 @@ effort の既定値は Claude Opus 5.5 と Claude Haiku 5.5 が `medium`、そ�
 
 Claude Code では、MCP サーバーの設定をローカル、プロジェクト（`.mcp.json` でチームと共有）、ユーザーの範囲で登録できます。
 
+#### stdio・Streamable HTTP・MCP コネクタの違い {#mcp-transports}
+
+stdio と Streamable HTTP は**通信方式**、MCP コネクタは**どこから接続するか**の違いです。
+
+| 観点 | stdio | Streamable HTTP | MCP コネクタ（Messages API、ベータ） |
+|---|---|---|---|
+| 接続するのは | 手元のクライアント（Claude Code、自作アプリ） | 手元のクライアント | **Anthropic のサーバー** |
+| サーバーの場所 | 同じマシンの子プロセス | リモート（またはローカル）の HTTP エンドポイント | インターネットから到達できる HTTP のみ。`localhost` と stdio は不可 |
+| 通信 | stdin／stdout に改行区切りの JSON-RPC | 1 つのエンドポイントへの POST。応答は JSON または SSE | 左の HTTP を API が代行 |
+| 認証 | 環境変数などで渡す | OAuth、ヘッダー。サーバーは `Origin` を検証する | `authorization_token` を要求に含める |
+| 使える機能 | ツール、リソース、プロンプト | 同左 | **ツールのみ** |
+| ツールの実行と結果 | クライアントが実行を仲介 | 同左 | 応答に `mcp_tool_use` と `mcp_tool_result` が含まれる。アプリは結果を返さない |
+
+以前の HTTP+SSE トランスポートは非推奨です。
+
+#### MCP の典型的な不具合
+
+| 症状 | 原因 | 修正 |
+|---|---|---|
+| stdio サーバーで JSON の解析エラー | `print` や `console.log` が **stdout** に出ている | ログは stderr に出す |
+| `.mcp.json` のリモートサーバーが使えない | `url` だけで `type` がない（stdio と見なされ、読み飛ばされる） | `"type": "http"` を加える |
+| `claude mcp add` で、サーバー用のオプションがエラーになる | 起動コマンドの前に `--` がない | `claude mcp add devdb -- npx devdb-mcp --port 5432` |
+| 共有の設定を更新したのに、1 人だけ古い接続先のまま | 同名のローカル定義が優先される（ローカル → プロジェクト → ユーザー。項目ごとの結合はしない） | 古いローカル定義を `claude mcp remove` で消す |
+| `${TOKEN}` がそのままの文字列で送られる | 環境変数が設定されていない | 変数を設定する。共有ファイルにトークンを直接書かない |
+| Agent SDK で接続済みなのに、ツールが拒否される | `allowed_tools` の名前が違う | `mcp__<サーバー>__<ツール>` の形で書く。`acceptEdits` は MCP ツールを承認しない |
+| CI で OAuth の認証ができない | 非対話では認証画面を出せない | ヘッダーのトークンなどで認証する |
+| コネクタの要求が検証エラーになる | `mcp_servers` に対応する `mcp_toolset` が `tools` にない | サーバーごとに、ちょうど 1 つの `mcp_toolset` を置く |
+
+コネクタの要求の形（ベータヘッダーが必要）：
+
+```json
+{
+  "mcp_servers": [
+    { "type": "url", "name": "crm", "url": "https://crm.example.com/mcp", "authorization_token": "..." }
+  ],
+  "tools": [
+    {
+      "type": "mcp_toolset",
+      "mcp_server_name": "crm",
+      "default_config": { "enabled": false },
+      "configs": { "search_customers": { "enabled": true } }
+    }
+  ]
+}
+```
+
+`default_config` を無効にし、必要なツールだけを有効にすると、許可リスト方式の最小権限になります。
+
+出典：Anthropic「[MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)」「[Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)」、Model Context Protocol「[Specification](https://modelcontextprotocol.io/specification)」（2026年12月22日確認）
+
 ### 8.3 機能メカニズムの選択（Capability Mechanism Selection）
 
 「**機能がどこにあるべきか、誰が保守するか、Claude がどう発見して呼び出すか**」で選びます。
@@ -592,6 +822,92 @@ Claude Code では、MCP サーバーの設定をローカル、プロジェク�
 | カスタムツール | 1 つのアプリ固有の処理。アプリ側のコードで実行する |
 | Skills | 手順、知識、テンプレート、スクリプトをまとめて、必要なときに読み込ませる |
 | MCP サーバー | 外部システムへの接続を、複数のクライアント（Claude Code、claude.ai、自社エージェント）から一元的に提供・保守する |
+
+---
+
+## コード・ログ・設定の読み解き（診断演習） {#reading-code-and-logs}
+
+公式ガイドの出題範囲にある「失敗しているコードとエラー出力の分析」「トレースからの診断」に備える章です。例はすべて、公開されている公式ドキュメントの仕様をもとに作った学習用のものです。
+
+### 読む手順
+
+1. **最初に異常が現れた行を探す**。最後のエラーは結果であり、原因はその前の行にあることが多い
+2. **どの層の問題かを決める**：要求の組み立て（400）、認証や設定、一時的な障害（429・529・500）、モデルの出力、ツールの実装
+3. **`stop_reason` と HTTP ステータスを別々に読む**。200 でも失敗していることがある
+4. **「同じ要求で必ず再現するか」を考える**。必ず再現するなら、再試行もモデルの変更も誤答
+5. 選択肢を、**原因の行を直接変えるもの**と、症状を和らげるだけのものに分ける
+
+### 例 1：ログから原因を特定する
+
+```text
+1 REQ  messages=1
+2 RES  stop_reason=tool_use content=[text, tool_use(toolu_01), tool_use(toolu_02)]
+3 EXEC toolu_01 -> ok
+4 REQ  messages=3 -> 400 tool_use ids were found without tool_result blocks
+```
+
+- 見えている失敗は 4 行目、**原因は 3 行目**。2 件の呼び出しのうち 1 件しか実行していない
+- 誤答になる対応：400 を再試行する、並列呼び出しを理由にモデルを替える、`max_tokens` を増やす
+
+### 例 2：数行のコードから原因を特定する
+
+```python
+calls = [b for b in res.content if b.type == "tool_use"]
+if calls:
+    results = [execute(c) for c in calls]
+```
+
+- **見ていないもの**を探す。このコードは `stop_reason` を確認していない
+- `max_tokens` で止まると、途中で切れた入力のままツールを実行してしまう
+- 修正は `if res.stop_reason == "tool_use":` で分岐すること
+
+### 例 3：再試行のログを読む
+
+| ログの並び | 診断 |
+|---|---|
+| 429（`retry-after: 12`）→ 12 秒後に 200 | 正常な再試行 |
+| 429（`retry-after` なし、`enforced_spend_limit_reached`）が続く | 利用額の上限。再試行しても直らない |
+| モデル A で 400 → B で 400 → C で 400 | 要求の誤り。フォールバックの対象が広すぎる |
+| 1 操作で 9 回の要求 | SDK（3 回）とアプリ（3 回）の再試行の重複 |
+| 200 → 差分を受信 → `error` イベント | ストリーム途中の失敗。200 だけで成功と判断している |
+
+### 例 4：エージェントのトレースを読む
+
+```text
+1 main  Read src/auth/session.ts
+2 main  原因を特定（期限切れ判定のタイムゾーン）
+3 main  Agent(prompt="さっき見つけたバグを直して")
+4 sub   Grep "bug|TODO" -> 無関係な箇所を修正
+```
+
+- 3 行目で渡した情報だけが、サブエージェントの知っていること。ファイル名も原因も渡っていない
+- モデルの能力ではなく、**情報の受け渡し**の問題
+
+### 例 5：統合層の問題か、モデルの問題か
+
+| トレースで確認すること | 分かること |
+|---|---|
+| ツールの結果と回答が一致しているか | 一致していて内容が誤りなら、検索やデータの問題 |
+| ツールの結果に正しい情報があるのに、回答が違うか | モデルの出力やプロンプトの問題 |
+| ツールの結果が空、または単に「Error」か | ツールの実装の問題（例外の握りつぶし、情報の足りないエラー） |
+| 要約（コンパクション）の前後で、制約が残っているか | 残っていなければ、制約の置き場所の問題 |
+
+### 症状から引く早見表
+
+| 症状 | 最初に疑うところ |
+|---|---|
+| 2 回目の要求だけが 400 | assistant の追加漏れ、`tool_result` の不足や順序 |
+| 回答が途中で終わるが、エラーはない | `stop_reason`、終端イベントの読み違い |
+| `content[0].text` で例外 | 先頭のブロックが `thinking` や `tool_use` |
+| ツールの結果を返した後の応答が空 | `tool_result` の後ろに足したテキスト |
+| モデルを替えた直後から、すべて 400 | プレフィル、`budget_tokens`、ツールの強制 |
+| 手元では動き、CI では動かない | `settings.local.json`、`CLAUDE.local.md`、`~/.claude/` にしかない設定 |
+| 指示が守られたり、守られなかったりする | 複数の CLAUDE.md の矛盾 |
+| フックは動くが、止まらない | `exit 1`（正しくは `exit 2`） |
+| プラグインはあるが、中身がない | `.claude-plugin/` の中に置いたフォルダ |
+| MCP サーバーが接続できない | stdio の stdout 汚染、`type` の抜け、コネクタからの `localhost` |
+
+練習問題では、「出題形式」で「コード・ログ・設定の読み解きのみ」を選ぶと、この種の問題だけを演習できます。
 
 ---
 
