@@ -1,0 +1,1840 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Developer - Associate (DVA-C03) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #0f6b8a;
+    --accent-dark: #0a4d64;
+    --accent-tint: #e5f3f8;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #fdeee3; color: #a04000; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fdf6dc; color: #8a6d00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #116466; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>AWS Certified Developer - Associate (DVA-C03) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/aws-dva-c03/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="AWSサービスによる開発">第1分野：AWSサービスによる開発</option>
+          <option value="セキュリティ">第2分野：セキュリティ</option>
+          <option value="テストとデプロイ">第3分野：テストとデプロイ</option>
+          <option value="トラブルシューティングと最適化">第4分野：トラブルシューティングと最適化</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  AWS Certified Developer - Associate (DVA-C03) の学習用・非公式の想定問題集です。AWS 公式の試験問題・練習問題を転載したものではありません。内容の正確性には配慮していますが、AWS 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "ECサイトの注文サービスは在庫サービスをHTTPで同期呼び出ししており、セール時に在庫サービスが遅延すると注文受付まで失敗する。注文受付を在庫処理の遅延から切り離す設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "在庫サービスのEC2を大きなインスタンスに変更し、処理能力を引き上げる",
+      "注文をSQSキューに送信し、在庫処理側がポーリングして非同期に処理する",
+      "注文サービスにリトライ処理を追加し、失敗時に即時に再呼び出しする",
+      "ALBを追加して在庫サービスを増やし、同期呼び出しの負荷を分散する"
+    ],
+    "correct_answer": "注文をSQSキューに送信し、在庫処理側がポーリングして非同期に処理する",
+    "correct_answer_index": 1,
+    "explanation": "SQSキューを間に置くと、注文サービスはメッセージを送るだけで受付を完了でき、在庫処理は自分のペースで取り出して処理できる（疎結合化）。インスタンスの大型化やALBでの分散は同期呼び出しのままなので、在庫側の遅延が注文受付に波及する構造は変わらない。即時リトライは遅延中の在庫サービスにさらに負荷をかける。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 2,
+    "question": "API Gateway経由で受け付けた動画変換リクエストは処理に数分以上かかる。クライアントには受付直後に応答し、完了は後から確認させたい。この要件を満たす呼び出しパターンとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "統合でLambdaを同期呼び出しし、変換が完了するまで接続を保持させる",
+      "受付IDを即時に返して処理は非同期で実行し、状態を別APIで照会させる",
+      "クライアント側のタイムアウトを延ばし、同期呼び出しの完了まで待たせる",
+      "変換処理を複数のLambdaに分割し、すべて同期で順に呼び出して完了させる"
+    ],
+    "correct_answer": "受付IDを即時に返して処理は非同期で実行し、状態を別APIで照会させる",
+    "correct_answer_index": 1,
+    "explanation": "長時間処理は、受付時に識別子だけ返して処理をキューやStep Functionsなどで非同期に進め、状態照会APIやコールバックで完了を知らせるのが定石である。API Gatewayの統合にはタイムアウトがあるため、同期呼び出しで接続を保持する方式やクライアント側だけタイムアウトを延ばす方式は適さない。処理を分割しても同期のままでは待ち時間は解消しない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 3,
+    "question": "AWS SDKでDynamoDBに大量の書き込みを行うバッチ処理で、ピーク時にスロットリング例外が断続的に発生している。データを失わずに処理を完了させる実装として、最も適切なものを一つ選べ。",
+    "choices": [
+      "スロットリング例外を受けたら、待機せずに同じ書き込みを即時に再送する",
+      "スロットリング例外を捕捉したら、その項目を破棄して成功として扱う",
+      "書き込みをすべて単一のスレッドに集約し、例外時は処理全体を停止する",
+      "SDKの再試行設定を使い、ジッター付きの指数バックオフで再試行する"
+    ],
+    "correct_answer": "SDKの再試行設定を使い、ジッター付きの指数バックオフで再試行する",
+    "correct_answer_index": 3,
+    "explanation": "スロットリングなどの一時的なエラーには、待機時間を指数的に延ばしつつランダムなゆらぎ（ジッター）を加えて再試行するのがAWS推奨の対処で、AWS SDKにも再試行機能が組み込まれている。待機なしの即時再送は負荷を悪化させ、例外の握りつぶしはデータ欠損につながる。処理全体の停止は可用性を下げる。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 4,
+    "question": "Webアプリのクリックストリームを収集し、同じユーザーのイベントは発生順に処理したい。また、集計用と不正検知用の複数のアプリが同じデータを読み、障害時は過去分を再処理したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "Kinesis Data Streamsを使い、ユーザーIDをパーティションキーに指定する",
+      "SQS標準キューを使い、ユーザーIDをメッセージ属性に指定して送信する",
+      "SNS標準トピックを使い、ユーザーIDごとにサブスクリプションを作成する",
+      "Kinesis Data Streamsを使い、ランダムな値をパーティションキーに指定する"
+    ],
+    "correct_answer": "Kinesis Data Streamsを使い、ユーザーIDをパーティションキーに指定する",
+    "correct_answer_index": 0,
+    "explanation": "Kinesis Data Streamsでは同じパーティションキーのレコードは同じシャードに入り順序が保たれる。保持期間内であれば複数のコンシューマーが独立して読み、再処理もできる。ランダムなキーでは同一ユーザーのイベントが別シャードに散って順序が崩れる。SQS標準キューは順序を保証せず、取り出したメッセージは削除されるため複数アプリでの再読み込みに向かない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 5,
+    "question": "S3バケットへのアップロードを契機に、プレフィックスごとに異なる処理を起動したい。今後も処理系が追加される予定で、既存の処理系のコードは変更したくない。この設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3イベント通知で単一のLambdaを呼び出し、コード内で全処理に振り分ける",
+      "各処理系が定期的にバケットを一覧取得し、新しいオブジェクトを検出する",
+      "CloudTrailのログを定期的にAthenaで検索し、新しいアップロードを検出する",
+      "S3のEventBridge通知を有効にし、ルールのイベントパターンで振り分ける"
+    ],
+    "correct_answer": "S3のEventBridge通知を有効にし、ルールのイベントパターンで振り分ける",
+    "correct_answer_index": 3,
+    "explanation": "S3はEventBridgeへのイベント送信に対応しており、ルールのイベントパターンでオブジェクトキーのプレフィックスなどを条件にターゲットを振り分けられる。処理系を増やすときはルールを追加するだけで済み、既存コードを変えずに済む。単一Lambdaでの振り分けは処理系追加のたびにコード変更が必要になり、定期的な一覧取得やログ検索は遅延とコストが大きい。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 6,
+    "question": "API GatewayのREST APIで、必須項目が欠けた不正なJSON本文がLambdaまで届き、無駄な呼び出しが発生している。Lambdaに届く前に本文を検証して拒否する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "使用量プランとAPIキーを設定し、不正な形式の本文を持つ要求を拒否する",
+      "CORS設定で許可するヘッダーを限定し、不正な形式の本文を拒否させる",
+      "メソッドにリクエスト検証とモデルを設定し、統合の前に本文を検証する",
+      "ステージ変数に検証ルールを記述し、統合の前に本文の形式を検証させる"
+    ],
+    "correct_answer": "メソッドにリクエスト検証とモデルを設定し、統合の前に本文を検証する",
+    "correct_answer_index": 2,
+    "explanation": "REST APIでは、JSONスキーマで定義したモデルとリクエスト検証をメソッドに設定すると、本文やパラメータが条件を満たさない要求を統合の前に400エラーで拒否できる。使用量プランとAPIキーは呼び出し量の制御と識別のための機能で、本文の内容は検証しない。CORSはブラウザのオリジン間アクセスの制御であり、ステージ変数は設定値を渡す仕組みにすぎない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 7,
+    "question": "開発者はAWS SDK for JavaScript v3の低レベルDynamoDBクライアントを使っており、属性値を型記述子付きの形式に手作業で変換するコードが煩雑になっている。この変換を簡素化する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "属性値をすべてJSON文字列に変換し、単一の文字列属性として保存する",
+      "低レベルクライアントのまま、型記述子を省いた値をそのまま送信する",
+      "DynamoDBのドキュメントクライアントを使い、ネイティブ型との変換を任せる",
+      "DynamoDB Streamsを有効にし、型の変換処理をストリーム側で行わせる"
+    ],
+    "correct_answer": "DynamoDBのドキュメントクライアントを使い、ネイティブ型との変換を任せる",
+    "correct_answer_index": 2,
+    "explanation": "低レベルAPIでは属性値を {\"S\": \"...\"} のような型記述子付きで扱う必要がある。SDKのドキュメントクライアント（lib-dynamodb）はJavaScriptのネイティブ型と DynamoDB の属性値形式を自動でマーシャリング／アンマーシャリングする。全体を1つのJSON文字列にすると属性単位の条件指定やインデックスが使えなくなり、型記述子の省略はAPIが受け付けない。Streamsは変更の取得機能で変換とは無関係である。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 8,
+    "question": "社内アプリに、問い合わせ本文を要約して担当者に表示する機能を追加したい。基盤モデルを自前でホストせず、マネージドAPIとしてSDKから呼び出したい。この実装として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Comprehendのエンティティ検出を呼び出し、要約を生成させる",
+      "Amazon Textractのドキュメント分析を呼び出し、要約を生成させる",
+      "Amazon BedrockのConverse APIをSDKから呼び出し、要約を生成させる",
+      "Amazon Kendraの検索APIをSDKから呼び出し、要約を生成させる"
+    ],
+    "correct_answer": "Amazon BedrockのConverse APIをSDKから呼び出し、要約を生成させる",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Bedrockは基盤モデルをマネージドAPIで提供し、Converse APIを使うとモデル間で共通の形式でメッセージを送り、要約などの生成結果を受け取れる。Comprehendのエンティティ検出は人名や組織名などの抽出、Textractは文書からの文字やフォームの抽出、Kendraはエンタープライズ検索であり、いずれも自由な要約文の生成を目的としたAPIではない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.1 AWSでホストするアプリケーションのコード開発"
+  },
+  {
+    "question_number": 9,
+    "question": "Lambda関数がプライベートサブネットのRDSに接続し、さらにインターネット上の外部決済APIも呼び出す必要がある。この要件を満たすネットワーク構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Lambdaをパブリックサブネットに接続し、インターネットゲートウェイから出す",
+      "LambdaをVPCに接続せず、RDSのセキュリティグループで全送信元を許可する",
+      "Lambdaをプライベートサブネットに接続し、NATゲートウェイ経由で外部に出す",
+      "LambdaをVPCに接続し、インターフェイスVPCエンドポイントで外部APIに出す"
+    ],
+    "correct_answer": "Lambdaをプライベートサブネットに接続し、NATゲートウェイ経由で外部に出す",
+    "correct_answer_index": 2,
+    "explanation": "VPCに接続したLambdaのネットワークインターフェイスにはパブリックIPが付かないため、パブリックサブネットに置いてもインターネットに直接出られない。プライベートサブネットに接続し、ルートテーブルでNATゲートウェイを経由させるのが正しい構成である。VPCエンドポイントはAWSサービスなどへの私的接続であり、任意の外部APIには使えない。RDSを全送信元に開放するのはセキュリティ上不適切である。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.2 AWS Lambdaのコード開発"
+  },
+  {
+    "question_number": 10,
+    "question": "Lambda関数の接続先DBのホスト名は環境ごとに異なり、DBのパスワードは定期的なローテーションが求められている。設定値の扱い方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ホスト名とパスワードをともに環境変数に置き、平文で読み込んで使う",
+      "ホスト名とパスワードをともにコード内の定数とし、環境ごとにビルドする",
+      "ホスト名は環境変数に置き、パスワードはSecrets Managerから取得する",
+      "ホスト名はSecrets Managerに置き、パスワードは環境変数に設定して使う"
+    ],
+    "correct_answer": "ホスト名は環境変数に置き、パスワードはSecrets Managerから取得する",
+    "correct_answer_index": 2,
+    "explanation": "環境ごとに変わる機密でない設定は環境変数で渡すと、コードを変えずに関数ごとの設定で切り替えられる。一方、ローテーションが必要な認証情報はSecrets Managerに保存し、実行時に取得すれば自動ローテーションにも追従できる。パスワードを環境変数やコードに置くとローテーションのたびに更新が必要で、漏えいリスクも高い。逆の配置は機密性の要件を満たさない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.2 AWS Lambdaのコード開発"
+  },
+  {
+    "question_number": 11,
+    "question": "S3イベント通知で非同期に呼び出されるLambda関数が、再試行後も失敗したイベントを失っている。失敗したイベントを後から分析・再処理できるようにする方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "関数のタイムアウトを上限まで延ばし、失敗そのものが起きないようにする",
+      "関数の予約済み同時実行数を0に設定し、失敗したイベントを保持させる",
+      "S3イベント通知の設定で再試行回数を増やし、失敗したイベントを記録する",
+      "非同期呼び出しの失敗時の送信先にSQSキューを設定し、イベントを保存する"
+    ],
+    "correct_answer": "非同期呼び出しの失敗時の送信先にSQSキューを設定し、イベントを保存する",
+    "correct_answer_index": 3,
+    "explanation": "非同期呼び出しでは、Lambdaが再試行しても失敗したイベントを失敗時の送信先（SQS、SNS、EventBridge、Lambda）やデッドレターキューに送れる。送信先にはイベント本体とエラー情報が含まれ、後から分析や再処理ができる。予約済み同時実行数を0にすると関数が一切実行されなくなる。タイムアウト延長はコードのエラーを防げず、再試行回数はS3側ではなくLambdaの非同期呼び出し設定で制御する。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.2 AWS Lambdaのコード開発"
+  },
+  {
+    "question_number": 12,
+    "question": "SQSキューをイベントソースとするLambda関数で、バッチ内の1件が失敗するとバッチ全体が再配信され、成功済みのメッセージまで重複処理されている。この問題の対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "バッチサイズを上限まで増やし、失敗したメッセージをまとめて再処理させる",
+      "関数内で例外をすべて握りつぶし、バッチ全体を常に成功として返すようにする",
+      "キューの可視性タイムアウトを0秒にし、失敗したメッセージをすぐ再配信させる",
+      "イベントソースマッピングでReportBatchItemFailuresを有効にし、失敗分だけ返す"
+    ],
+    "correct_answer": "イベントソースマッピングでReportBatchItemFailuresを有効にし、失敗分だけ返す",
+    "correct_answer_index": 3,
+    "explanation": "イベントソースマッピングで部分的なバッチ応答（ReportBatchItemFailures）を有効にし、関数が失敗したメッセージIDだけをbatchItemFailuresとして返すと、成功分はキューから削除され失敗分だけが再配信される。バッチサイズを増やすと重複の影響はむしろ広がる。例外の握りつぶしは失敗メッセージを失わせ、可視性タイムアウト0秒は処理中のメッセージまで別の呼び出しに渡ってしまう。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.2 AWS Lambdaのコード開発"
+  },
+  {
+    "question_number": 13,
+    "question": "Kinesis Data Streamsを処理するLambda関数で、形式不正の1レコードが原因で同じバッチの再試行が繰り返され、シャードの処理が止まっている。処理の停滞を防ぐ設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ストリームのシャード数を増やし、問題のレコードを別のシャードに移す",
+      "関数のメモリ設定を増やし、問題のレコードを処理できるようにする",
+      "バッチ分割、最大再試行回数、失敗時の送信先をマッピングに設定する",
+      "ストリームの保持期間を短くし、問題のレコードを早く失効させる"
+    ],
+    "correct_answer": "バッチ分割、最大再試行回数、失敗時の送信先をマッピングに設定する",
+    "correct_answer_index": 2,
+    "explanation": "ストリーム型のイベントソースマッピングでは、エラー時にバッチを二分して再試行するBisectBatchOnFunctionError、最大再試行回数やレコードの最大経過時間、失敗時の送信先を設定することで、問題のレコードを切り出してシャードの処理を先へ進められる。シャードを増やしても既存レコードは移動しない。メモリ増加は形式不正を解決せず、保持期間の短縮は正常なレコードも失うおそれがある。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.2 AWS Lambdaのコード開発"
+  },
+  {
+    "question_number": 14,
+    "question": "DynamoDBで注文テーブルを設計している。主なアクセスパターンは「特定の顧客の注文を新しい順に一覧する」である。効率的にクエリできるキー設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "パーティションキーを注文日時、ソートキーを顧客IDにする",
+      "パーティションキーを顧客ID、ソートキーを注文日時にする",
+      "パーティションキーを注文IDにし、顧客IDでScanを絞り込む",
+      "パーティションキーを顧客IDにし、注文日時は通常の属性にする"
+    ],
+    "correct_answer": "パーティションキーを顧客ID、ソートキーを注文日時にする",
+    "correct_answer_index": 1,
+    "explanation": "Queryはパーティションキーの等価条件で対象を絞り、ソートキーの順に結果を返す。顧客IDをパーティションキー、注文日時をソートキーにすれば、ScanIndexForwardをfalseにして新しい順に効率よく取得できる。注文日時をパーティションキーにすると顧客単位の検索ができない。注文IDをキーにしたScanは全件を読むため非効率で、注文日時を通常属性にすると並べ替えにソートキーを使えない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.3 アプリケーション開発でのデータストアの利用"
+  },
+  {
+    "question_number": 15,
+    "question": "運用中のDynamoDBユーザーテーブル（パーティションキーはユーザーID）に、「メールアドレスでユーザーを検索する」新しいアクセスパターンが追加された。最も適切なものを一つ選べ。",
+    "choices": [
+      "メールアドレスをソートキーとするLSIを既存テーブルに後から追加する",
+      "テーブルのパーティションキーを、メールアドレスに変更して運用する",
+      "テーブル全体をScanし、フィルタ式でメールアドレスを絞り込んで取得する",
+      "メールアドレスをパーティションキーとするGSIを既存テーブルに追加する"
+    ],
+    "correct_answer": "メールアドレスをパーティションキーとするGSIを既存テーブルに追加する",
+    "correct_answer_index": 3,
+    "explanation": "グローバルセカンダリインデックス（GSI）は既存テーブルにも後から追加でき、元のテーブルと異なるパーティションキーでクエリできる。ローカルセカンダリインデックス（LSI）はテーブル作成時にしか定義できず、パーティションキーも元のテーブルと同じである。既存テーブルのキースキーマは変更できない。Scanとフィルタ式は全項目を読むため、読み込み容量と時間を浪費する。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.3 アプリケーション開発でのデータストアの利用"
+  },
+  {
+    "question_number": 16,
+    "question": "DynamoDBに保存しているセッションデータを、有効期限を過ぎたら追加の読み書き容量を消費せずに自動で削除したい。この実装として、最も適切なものを一つ選べ。",
+    "choices": [
+      "期限をISO形式の日時文字列で属性に保存し、その属性でTTLを有効にする",
+      "EventBridgeで毎時Lambdaを起動し、Scanで期限切れの項目を削除する",
+      "DynamoDB Streamsを有効にし、期限切れになった項目を自動で削除させる",
+      "期限をエポック秒の数値で属性に保存し、その属性でTTLを有効にする"
+    ],
+    "correct_answer": "期限をエポック秒の数値で属性に保存し、その属性でTTLを有効にする",
+    "correct_answer_index": 3,
+    "explanation": "DynamoDBのTTLは、指定した属性の値をUNIXエポック秒の数値として解釈し、期限を過ぎた項目を書き込み容量を消費せずにバックグラウンドで削除する。文字列型の日時はTTLの対象として扱われない。定期的なScanと削除は読み書き容量を消費し、Streamsは変更履歴を流す機能であって削除は行わない。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.3 アプリケーション開発でのデータストアの利用"
+  },
+  {
+    "question_number": 17,
+    "question": "DynamoDBへの読み込みが非常に多い商品カタログAPIで、読み込みレイテンシをマイクロ秒単位に短縮したい。アプリのコード変更は最小限にしたい。この方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ElastiCacheを導入し、遅延読み込みのキャッシュ処理をすべて自作する",
+      "DynamoDBグローバルテーブルを作成し、別リージョンのレプリカから読む",
+      "読み込みを強力な整合性に切り替え、毎回の読み込み時間を短縮させる",
+      "DynamoDB Accelerator（DAX）を導入し、DAXクライアント経由で読み込む"
+    ],
+    "correct_answer": "DynamoDB Accelerator（DAX）を導入し、DAXクライアント経由で読み込む",
+    "correct_answer_index": 3,
+    "explanation": "DAXはDynamoDB専用のインメモリキャッシュで、DynamoDBと互換のAPIを持つDAXクライアントに切り替えるだけで、キャッシュヒット時にマイクロ秒単位の応答が得られる。ElastiCacheでも高速化できるが、キャッシュの読み書きや無効化を自前で実装する必要があり、コード変更が大きい。グローバルテーブルはマルチリージョン化の機能であり、強力な整合性の読み込みはむしろ容量消費が増える。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.3 アプリケーション開発でのデータストアの利用"
+  },
+  {
+    "question_number": 18,
+    "question": "アプリのログをS3に保存している。作成直後はよく参照するが一定期間後はほとんど参照せず、1年経過後は不要になる。運用負荷を抑えてコストを下げる方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ライフサイクルルールで低頻度アクセス用クラスに移行し、期限で削除する",
+      "バージョニングを有効にし、古いオブジェクトを自動的にアーカイブさせる",
+      "Transfer Accelerationを有効にし、保存にかかるコストを自動で削減する",
+      "毎日Lambdaでオブジェクトを一覧し、ストレージクラスを個別に変更する"
+    ],
+    "correct_answer": "ライフサイクルルールで低頻度アクセス用クラスに移行し、期限で削除する",
+    "correct_answer_index": 0,
+    "explanation": "S3ライフサイクルルールを使うと、作成からの経過日数に応じてS3 Standard-IAやS3 Glacierなどの安価なストレージクラスへ自動移行し、指定日数で失効（削除）させられる。バージョニングは上書き・削除からの保護機能でアーカイブは行わない。Transfer Accelerationは長距離転送の高速化機能である。Lambdaでの個別変更は実現できても運用負荷とリクエストコストが大きい。",
+    "major_category": "AWSサービスによる開発",
+    "category": "1.3 アプリケーション開発でのデータストアの利用"
+  },
+  {
+    "question_number": 19,
+    "question": "モバイルアプリの利用者がサインインした後、アプリから各利用者専用のS3プレフィックスへ直接ファイルを保存させたい。長期的な認証情報をアプリに埋め込まない方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ユーザープールで認証し、IDプールで一時的なAWS認証情報を取得させる",
+      "利用者ごとにIAMユーザーを作成し、そのアクセスキーをアプリに配布する",
+      "ユーザープールで認証し、取得したIDトークンでS3 APIを直接呼び出させる",
+      "IDプールだけを使い、全利用者に共通の長期アクセスキーを返して使わせる"
+    ],
+    "correct_answer": "ユーザープールで認証し、IDプールで一時的なAWS認証情報を取得させる",
+    "correct_answer_index": 0,
+    "explanation": "Cognitoユーザープールで利用者を認証し、そのトークンをIDプールに渡すと、IAMロールに基づく一時的なAWS認証情報が発行される。ロールのポリシーで利用者のIDを使ったプレフィックス制限もできる。S3 APIはユーザープールのIDトークンを直接受け付けず、署名には AWS 認証情報が必要である。IAMユーザーのアクセスキーをアプリに配布する方法は漏えい時の影響が大きく推奨されない。",
+    "major_category": "セキュリティ",
+    "category": "2.1 認証と認可の仕組みの実装"
+  },
+  {
+    "question_number": 20,
+    "question": "API GatewayのREST APIを、Cognitoユーザープールでサインインした利用者だけが呼び出せるようにしたい。Lambdaで独自の検証コードを書かずに実現する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM認可を設定し、ユーザープールのIDトークンで要求に署名させて送る",
+      "Cognitoユーザープールのオーソライザーを設定し、トークンを検証させる",
+      "APIキーを必須にし、ユーザープールのトークンとキーを照合して検証する",
+      "リソースポリシーで送信元IPを制限し、トークンの検証自体を不要にする"
+    ],
+    "correct_answer": "Cognitoユーザープールのオーソライザーを設定し、トークンを検証させる",
+    "correct_answer_index": 1,
+    "explanation": "REST APIのCognitoユーザープールオーソライザーは、Authorizationヘッダーのトークンの署名や有効期限をAPI Gatewayが検証し、無効な要求を統合の前に拒否する。IAM認可はSigV4署名によるもので、IDトークンを署名には使えない。APIキーは利用量管理用で認証手段としては推奨されず、IP制限だけでは利用者の認証にならない。",
+    "major_category": "セキュリティ",
+    "category": "2.1 認証と認可の仕組みの実装"
+  },
+  {
+    "question_number": 21,
+    "question": "開発者がローカルPCからAWS CLIとSDKで開発用アカウントを操作する。組織はIAM Identity Centerを導入しており、長期的なアクセスキーの利用を避けたい。最も適切なものを一つ選べ。",
+    "choices": [
+      "IAMユーザーのアクセスキーを発行し、環境変数に設定して利用する",
+      "ルートユーザーのアクセスキーを発行し、認証情報ファイルに保存する",
+      "チーム共用のIAMユーザーを作り、全員で同じアクセスキーを利用する",
+      "IAM Identity CenterのSSOプロファイルを設定し、一時認証情報を使う"
+    ],
+    "correct_answer": "IAM Identity CenterのSSOプロファイルを設定し、一時認証情報を使う",
+    "correct_answer_index": 3,
+    "explanation": "AWS CLIのSSOプロファイル（aws configure sso）を使うと、IAM Identity Centerでサインインして許可セットに対応する一時的な認証情報を取得でき、SDKも同じプロファイルを利用できる。IAMユーザーのアクセスキーは長期的な認証情報で要件に反する。ルートユーザーのアクセスキー作成は避けるべきで、共用ユーザーは操作者の追跡もできなくなる。",
+    "major_category": "セキュリティ",
+    "category": "2.1 認証と認可の仕組みの実装"
+  },
+  {
+    "question_number": 22,
+    "question": "非公開のS3バケットに、Webブラウザの利用者から大きな動画ファイルを直接アップロードさせたい。バケットを公開せず、アクセスキーも配布しない方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "バケットをパブリック書き込み可能にし、キー名を推測困難な値にする",
+      "ブラウザにIAMユーザーのアクセスキーを渡し、SDKで直接書き込ませる",
+      "バケットポリシーで全プリンシパルを許可し、Refererヘッダーで制限する",
+      "バックエンドで有効期限付きの署名付きURLを生成し、PUTで送らせる"
+    ],
+    "correct_answer": "バックエンドで有効期限付きの署名付きURLを生成し、PUTで送らせる",
+    "correct_answer_index": 3,
+    "explanation": "署名付きURLは、URLを作成したプリンシパルの権限に基づき、特定のオブジェクトへの特定の操作を有効期限付きで許可する。バックエンドが生成したURLにブラウザがPUTすれば、バケットを公開せず認証情報も渡さずに直接アップロードできる。パブリック書き込みやRefererによる制限は偽装が容易で安全でない。アクセスキーのブラウザへの配布は漏えいの危険が大きい。",
+    "major_category": "セキュリティ",
+    "category": "2.1 認証と認可の仕組みの実装"
+  },
+  {
+    "question_number": 23,
+    "question": "アカウントAのLambda関数から、アカウントBのSQSキューにメッセージを送る必要がある。長期的な認証情報を使わずに実現する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Aの実行ロールにBのキューへの許可を付け、B側の設定は変更しない",
+      "BのIAMユーザーのアクセスキーを、Aの関数の環境変数に設定する",
+      "AとBのVPCをピアリング接続し、IAMによる認可を不要にして送る",
+      "Bにロールを作り、信頼ポリシーでAの実行ロールを許可して引き受ける"
+    ],
+    "correct_answer": "Bにロールを作り、信頼ポリシーでAの実行ロールを許可して引き受ける",
+    "correct_answer_index": 3,
+    "explanation": "アカウントBに必要な権限を持つロールを作成し、その信頼ポリシーでアカウントAの実行ロールを信頼すれば、AのLambdaはsts:AssumeRoleで一時認証情報を取得してBのキューを操作できる。クロスアカウントでは呼び出し側の許可だけでは足りず、B側のロールやリソースポリシーでの許可も必要である。アクセスキーの埋め込みは長期認証情報にあたり、VPCピアリングはIAM認可を置き換えない。",
+    "major_category": "セキュリティ",
+    "category": "2.1 認証と認可の仕組みの実装"
+  },
+  {
+    "question_number": 24,
+    "question": "Cognito IDプールで取得した認証情報を使い、利用者がDynamoDBテーブルの自分の項目だけを読み書きできるようにしたい。パーティションキーは利用者のIDである。最も適切なものを一つ選べ。",
+    "choices": [
+      "ロールのポリシーでdynamodb:LeadingKeys条件を使い、自身のIDに限定する",
+      "利用者ごとにテーブルを作成し、テーブル名の違いでアクセスを分離する",
+      "テーブル全体への読み書きを許可し、アプリのフィルタで他人の項目を除く",
+      "テーブル全体の読み取りを許可し、取得した後にクライアント側で除外する"
+    ],
+    "correct_answer": "ロールのポリシーでdynamodb:LeadingKeys条件を使い、自身のIDに限定する",
+    "correct_answer_index": 0,
+    "explanation": "IAMポリシーの条件キーdynamodb:LeadingKeysに、IDプールのID（${cognito-identity.amazonaws.com:sub}）を指定すると、パーティションキーがその値の項目だけにアクセスを制限できる（きめ細かなアクセス制御）。アプリやクライアント側のフィルタは、認証情報自体が全項目にアクセスできるため不正利用を防げない。利用者ごとのテーブル作成は管理が煩雑でスケールしない。",
+    "major_category": "セキュリティ",
+    "category": "2.1 認証と認可の仕組みの実装"
+  },
+  {
+    "question_number": 25,
+    "question": "アプリケーションで数百MBのファイルをAWS KMSのキーを使って暗号化してから保存したい。KMSのキーマテリアルはKMSの外に出さない前提である。この実装として、最も適切なものを一つ選べ。",
+    "choices": [
+      "GenerateDataKeyでデータキーを取得し、データキーで手元で暗号化する",
+      "KMSのEncrypt APIにファイル全体を渡し、KMS側で直接暗号化させる",
+      "KMSキーのキーマテリアルをエクスポートし、手元でファイルを暗号化する",
+      "GenerateRandomで乱数を取得し、それをKMSキーとして登録して暗号化する"
+    ],
+    "correct_answer": "GenerateDataKeyでデータキーを取得し、データキーで手元で暗号化する",
+    "correct_answer_index": 0,
+    "explanation": "KMSのEncrypt APIで直接暗号化できるデータは小さなサイズ（4KBまで）に限られる。大きなデータはGenerateDataKeyで平文と暗号化済みのデータキーを受け取り、平文のデータキーで手元で暗号化して暗号化済みデータキーと一緒に保存するエンベロープ暗号化を使う。KMSで生成したキーマテリアルはエクスポートできず、乱数をKMSキーとして登録する使い方もしない。",
+    "major_category": "セキュリティ",
+    "category": "2.2 暗号化と機密データの管理"
+  },
+  {
+    "question_number": 26,
+    "question": "S3に保存する顧客データについて、保存時の暗号化に加えて、どのプリンシパルがいつ暗号化キーを使ったかを監査できるようにしたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "SSE-S3を設定し、S3が管理するキーの利用をCloudTrailで個別に追跡する",
+      "カスタマー管理キーでSSE-KMSを設定し、キーの利用をCloudTrailで追跡する",
+      "SSE-Cを設定し、暗号化キーの保管と利用の記録をすべてAWSに任せる",
+      "バージョニングを設定し、オブジェクトの保存時に自動で暗号化させる"
+    ],
+    "correct_answer": "カスタマー管理キーでSSE-KMSを設定し、キーの利用をCloudTrailで追跡する",
+    "correct_answer_index": 1,
+    "explanation": "SSE-KMSではS3がKMSのキーを使ってオブジェクトを暗号化し、キーの利用（DecryptやGenerateDataKey）がCloudTrailに記録される。カスタマー管理キーならキーポリシーで利用者も制御できる。SSE-S3はS3がキーを管理するため、キー利用の監査には向かない。SSE-Cはキーを利用者が提供・管理する方式で、AWSはキーを保存しない。バージョニングは暗号化機能ではない。",
+    "major_category": "セキュリティ",
+    "category": "2.2 暗号化と機密データの管理"
+  },
+  {
+    "question_number": 27,
+    "question": "規制要件により、医療データはAWS側で平文の状態が一度も存在してはならない。アプリからS3にデータを保存する際の暗号化方式として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3暗号化クライアントを使い、アップロード前にクライアント側で暗号化する",
+      "SSE-KMSを有効にし、S3側でオブジェクトの保存時に暗号化させて保管する",
+      "HTTPSでのみアップロードを許可し、転送中の暗号化だけで要件に対応する",
+      "SSE-S3を有効にし、S3バケットキーで暗号化処理の負荷を下げて保管する"
+    ],
+    "correct_answer": "S3暗号化クライアントを使い、アップロード前にクライアント側で暗号化する",
+    "correct_answer_index": 0,
+    "explanation": "クライアント側暗号化では、データをアプリ側で暗号化してから送信するため、AWS側には暗号文しか渡らない。SSE-KMSやSSE-S3などのサーバー側暗号化は、S3が受け取った平文を保存時に暗号化する方式で、要件を満たさない。HTTPSは転送中の保護であり、保存時の暗号化にはならない。バケットキーはSSE-KMSのコストを下げる機能である。",
+    "major_category": "セキュリティ",
+    "category": "2.2 暗号化と機密データの管理"
+  },
+  {
+    "question_number": 28,
+    "question": "一般公開するWebアプリのALBで、独自ドメインのHTTPS通信を提供したい。証明書の更新作業はできるだけ自動化したい。この方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "自己署名証明書を作成してIAMに登録し、ALBのリスナーに設定する",
+      "ACMでパブリック証明書をDNS検証で発行し、ALBのリスナーに設定する",
+      "AWS Private CAで証明書を発行し、一般の利用者向けに公開して使う",
+      "外部CAの証明書をIAMにアップロードし、自動更新を有効にして使う"
+    ],
+    "correct_answer": "ACMでパブリック証明書をDNS検証で発行し、ALBのリスナーに設定する",
+    "correct_answer_index": 1,
+    "explanation": "ACMが発行するパブリック証明書はALBなどの統合サービスに直接設定でき、DNS検証のCNAMEレコードが残っていれば自動で更新される。自己署名証明書やPrivate CAの証明書は一般のブラウザに信頼されないため公開サイトには向かない。IAMにアップロードした証明書にはACMのような自動更新の仕組みはない。",
+    "major_category": "セキュリティ",
+    "category": "2.2 暗号化と機密データの管理"
+  },
+  {
+    "question_number": 29,
+    "question": "Lambda関数が使うRDSのデータベースパスワードを、定期的かつ自動的にローテーションし、アプリは常に最新の値を取得できるようにしたい。最も適切なものを一つ選べ。",
+    "choices": [
+      "Parameter StoreのSecureStringに保存し、組み込みのローテーションを使う",
+      "KMSキーの自動ローテーションを有効にし、パスワードも更新させて使う",
+      "Secrets Managerにパスワードを保存し、自動ローテーションを設定する",
+      "Lambdaの環境変数をKMSで暗号化し、自動ローテーションを設定して使う"
+    ],
+    "correct_answer": "Secrets Managerにパスワードを保存し、自動ローテーションを設定する",
+    "correct_answer_index": 2,
+    "explanation": "Secrets Managerはシークレットの自動ローテーションに対応しており、RDSなどではローテーション用の関数でデータベース側のパスワードとシークレットの値を更新できる。アプリはGetSecretValueで常に最新の値を取得する。Parameter StoreのSecureStringには組み込みの自動ローテーション機能がない。KMSキーのローテーションは暗号化キーの更新であってパスワードは変わらず、環境変数の暗号化もローテーション機能を持たない。",
+    "major_category": "セキュリティ",
+    "category": "2.2 暗号化と機密データの管理"
+  },
+  {
+    "question_number": 30,
+    "question": "多数のS3バケットに保存された業務データの中に、個人情報（PII）が含まれていないかを自動的に検出し、該当するオブジェクトを把握したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon GuardDutyのS3保護を有効にし、バケット内の個人情報を特定する",
+      "Amazon Macieの機密データ検出ジョブで、バケット内の個人情報を特定する",
+      "Amazon Inspectorのスキャンを有効にし、バケット内の個人情報を特定する",
+      "AWS Configのマネージドルールを使い、バケット内の個人情報を特定する"
+    ],
+    "correct_answer": "Amazon Macieの機密データ検出ジョブで、バケット内の個人情報を特定する",
+    "correct_answer_index": 1,
+    "explanation": "Amazon Macieは機械学習とパターンマッチングでS3オブジェクトの内容を調べ、氏名やクレジットカード番号などの機密データを検出する。GuardDutyはS3へのアクセスログなどから脅威を検出するサービスで、オブジェクトの中身は分析しない。InspectorはEC2やコンテナイメージ、Lambdaの脆弱性スキャン、AWS Configはリソース設定の評価であり、データの内容検査ではない。",
+    "major_category": "セキュリティ",
+    "category": "2.2 暗号化と機密データの管理"
+  },
+  {
+    "question_number": 31,
+    "question": "インターネットへの経路がないプライベートサブネットのアプリから、Amazon Bedrockのモデルを呼び出したい。通信をAWSのネットワーク内に閉じる方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Bedrock Runtime用のゲートウェイVPCエンドポイントを作成して使う",
+      "Bedrock Runtime用のインターフェイスVPCエンドポイントを作成して使う",
+      "NATゲートウェイを追加し、Bedrockのパブリックエンドポイントに出す",
+      "インターネットゲートウェイを追加し、送信元IPを固定して呼び出す"
+    ],
+    "correct_answer": "Bedrock Runtime用のインターフェイスVPCエンドポイントを作成して使う",
+    "correct_answer_index": 1,
+    "explanation": "Amazon BedrockはAWS PrivateLinkによるインターフェイスVPCエンドポイントに対応しており、プライベートサブネットからインターネットを経由せずにBedrock Runtime APIを呼び出せる。ゲートウェイ型のVPCエンドポイントが使えるのはS3とDynamoDBだけである。NATゲートウェイやインターネットゲートウェイの追加は、インターネットへの経路を作るため要件に合わない。",
+    "major_category": "セキュリティ",
+    "category": "2.3 AIサービス利用時のセキュリティリスクへの対処"
+  },
+  {
+    "question_number": 32,
+    "question": "Bedrockを使った顧客向けチャットで、投資助言に当たる話題への回答を拒否し、応答に含まれる電話番号などの個人情報をマスクしたい。この実装として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Comprehendで入力だけを検査し、モデルの出力は検査せずに返却する",
+      "推論パラメータの温度を下げ、不適切な話題や個人情報の出力を防ぐ",
+      "Bedrockのガードレールで、拒否トピックと機密情報フィルタを設定する",
+      "システムプロンプトに禁止事項を書くだけで、すべての出力を制御する"
+    ],
+    "correct_answer": "Bedrockのガードレールで、拒否トピックと機密情報フィルタを設定する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Bedrockのガードレールでは、拒否トピック（denied topics）で特定の話題を拒否し、機密情報フィルタでPIIをブロックまたはマスクできる。コンテンツフィルタやプロンプト攻撃の検出も入力・出力の両方に適用できる。入力だけの検査では出力の個人情報を防げない。温度は出力のランダム性の調整にすぎず、システムプロンプトの指示だけではプロンプトインジェクションなどで回避されるおそれがある。",
+    "major_category": "セキュリティ",
+    "category": "2.3 AIサービス利用時のセキュリティリスクへの対処"
+  },
+  {
+    "question_number": 33,
+    "question": "Amazon Bedrockのエージェントに、顧客レコードを削除するアクションを持たせる。誤った判断で削除されないよう、実行前に利用者の承認を必須にしたい。最も適切なものを一つ選べ。",
+    "choices": [
+      "削除アクションでユーザー確認を有効にし、承認された後にだけ実行させる",
+      "実行ロールに管理者権限を付与し、削除の結果はログで事後に確認させる",
+      "エージェントのセッションを利用者間で共有し、承認の状況を引き継がせる",
+      "プロンプトに慎重に判断するよう書き、承認の手順はエージェントに任せる"
+    ],
+    "correct_answer": "削除アクションでユーザー確認を有効にし、承認された後にだけ実行させる",
+    "correct_answer_index": 0,
+    "explanation": "Bedrockエージェントのアクショングループでは、関数ごとにユーザー確認を有効にでき、エージェントは実行前に利用者へ確認を求め、承認された場合だけアクションを実行する（ヒューマンインザループ）。管理者権限の付与は最小権限に反し、事後確認では削除を防げない。セッションの共有はセッション分離に反し、プロンプトの指示だけでは確実な承認フローにならない。",
+    "major_category": "セキュリティ",
+    "category": "2.3 AIサービス利用時のセキュリティリスクへの対処"
+  },
+  {
+    "question_number": 34,
+    "question": "生成AIアプリのプロンプトや応答をCloudWatch Logsに記録しているが、利用者が入力したメールアドレスなどがそのまま残っている。ログ内の機密データを保護する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ロググループにデータ保護ポリシーを設定し、機密データをマスクさせる",
+      "ロググループの保持期間を無期限にし、閲覧したユーザーを記録させる",
+      "ロググループをKMSキーで暗号化し、閲覧時の表示を自動で伏せ字にする",
+      "ログをS3にエクスポートし、バケットのパブリックアクセスをブロックする"
+    ],
+    "correct_answer": "ロググループにデータ保護ポリシーを設定し、機密データをマスクさせる",
+    "correct_answer_index": 0,
+    "explanation": "CloudWatch Logsのデータ保護ポリシーは、メールアドレスなどのデータ識別子に一致するログ内の機密データを検出してマスクし、マスク解除には専用の権限を必要とする。KMSによるロググループの暗号化は保存時の保護であり、権限があれば平文で表示される。保持期間の延長は保護にならず、S3へのエクスポートやパブリックアクセスのブロックだけではログ内の個人情報は残ったままである。",
+    "major_category": "セキュリティ",
+    "category": "2.3 AIサービス利用時のセキュリティリスクへの対処"
+  },
+  {
+    "question_number": 35,
+    "question": "CI/CDで毎回コンテナイメージをAmazon ECRにプッシュしており、古いイメージが溜まって保存コストが増えている。最新の一定数だけを残して自動で整理する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ECRのイメージスキャンを有効にし、古いイメージを自動的に削除させる",
+      "ECRのライフサイクルポリシーで、条件に合う古いイメージを期限切れにする",
+      "ECRのタグのイミュータビリティを有効にし、古いイメージを削除させる",
+      "ECRのレプリケーションを設定し、古いイメージを別リージョンへ移す"
+    ],
+    "correct_answer": "ECRのライフサイクルポリシーで、条件に合う古いイメージを期限切れにする",
+    "correct_answer_index": 1,
+    "explanation": "ECRのライフサイクルポリシーでは、イメージ数や経過日数、タグの有無などの条件でルールを定義し、条件に合うイメージを自動で期限切れ（削除）にできる。イメージスキャンは脆弱性の検出機能、タグのイミュータビリティは同じタグの上書きを防ぐ機能で、いずれも削除は行わない。レプリケーションは別リージョンや別アカウントへの複製であり、保存量はむしろ増える。",
+    "major_category": "テストとデプロイ",
+    "category": "3.1 デプロイ用アプリケーション成果物の準備"
+  },
+  {
+    "question_number": 36,
+    "question": "ECSサービスが常にlatestタグのイメージを参照しており、どの版が動いているか分からず、ロールバックもできない。デプロイする版を確実に特定する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "常にlatestタグを上書きし、タスク定義もlatestを参照したままにする",
+      "デプロイのたびに別のリポジトリを作り、リポジトリ名で版を区別する",
+      "ライフサイクルポリシーでlatest以外を削除し、常に版を一つに保つ",
+      "コミットハッシュをタグに使い、タグのイミュータビリティを有効にする"
+    ],
+    "correct_answer": "コミットハッシュをタグに使い、タグのイミュータビリティを有効にする",
+    "correct_answer_index": 3,
+    "explanation": "コミットハッシュなど一意な値をタグにしてタスク定義から参照すれば、動作中の版が明確になり、前のタグを参照するタスク定義に戻すだけでロールバックできる。タグのイミュータビリティを有効にすると同じタグの上書きを防げる。latestの上書きは版の特定を不可能にする。版ごとのリポジトリ作成は管理が煩雑で、版を一つに保つとロールバック先がなくなる。",
+    "major_category": "テストとデプロイ",
+    "category": "3.1 デプロイ用アプリケーション成果物の準備"
+  },
+  {
+    "question_number": 37,
+    "question": "新機能をフラグで有効化し、一部の利用者から段階的に展開したい。異常を示すCloudWatchアラームが発生したら自動で元の設定に戻したい。この方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS AppConfigの機能フラグを使い、段階的なデプロイ戦略で配信する",
+      "Lambdaの環境変数を変更し、新しい設定を全関数へ一括で反映させる",
+      "Parameter Storeの値を変更し、全インスタンスを即時に再起動させる",
+      "S3に設定ファイルを置き、各インスタンスに起動時に一度だけ読ませる"
+    ],
+    "correct_answer": "AWS AppConfigの機能フラグを使い、段階的なデプロイ戦略で配信する",
+    "correct_answer_index": 0,
+    "explanation": "AWS AppConfigでは機能フラグなどの設定を、デプロイ戦略に従って時間をかけて段階的に配信でき、指定したCloudWatchアラームが発生すると自動でロールバックされる。環境変数やParameter Storeの値の変更は一括反映になり、段階的な配信やアラーム連動のロールバックの仕組みがない。起動時に一度だけ読む方式では稼働中のインスタンスに反映できない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.1 デプロイ用アプリケーション成果物の準備"
+  },
+  {
+    "question_number": 38,
+    "question": "同じAPI GatewayのREST APIでdevとprodの2つのステージを運用し、それぞれ同じLambda関数の異なるエイリアスを呼び出したい。管理するAPIは一つにしたい。最も適切なものを一つ選べ。",
+    "choices": [
+      "ステージごとにAPIを複製し、それぞれの統合先を個別に設定して使う",
+      "ステージ変数にエイリアス名を設定し、統合先の関数ARNで参照させる",
+      "ステージごとに使用量プランを作成し、プランで統合先を切り替えさせる",
+      "カスタムドメインのベースパスマッピングで、呼び出す関数を切り替える"
+    ],
+    "correct_answer": "ステージ変数にエイリアス名を設定し、統合先の関数ARNで参照させる",
+    "correct_answer_index": 1,
+    "explanation": "ステージ変数はステージごとに異なる値を持つ名前と値の組で、Lambda統合の関数ARNに ${stageVariables.alias} のように埋め込むと、ステージごとに別のエイリアスを呼び出せる。この場合、各エイリアスにAPI Gatewayからの呼び出しを許可する権限を付与しておく必要がある。APIの複製は管理対象が増える。使用量プランは呼び出し量の制限、ベースパスマッピングはドメインとAPI・ステージの対応付けで、統合先は切り替えない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.1 デプロイ用アプリケーション成果物の準備"
+  },
+  {
+    "question_number": 39,
+    "question": "AWS SAMで開発しているS3トリガーのLambda関数を、デプロイ前に手元で動作確認したい。実際のS3イベントに近い入力を用意して試す方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "sam deployで本番に配置し、本番のバケットに実ファイルを置いて試す",
+      "sam local generate-eventでイベントを作り、sam local invokeで実行する",
+      "sam syncで変更をクラウドに同期し、ログの出力だけで結果を確かめる",
+      "sam validateでテンプレートを検証し、関数の動作確認も同時に済ませる"
+    ],
+    "correct_answer": "sam local generate-eventでイベントを作り、sam local invokeで実行する",
+    "correct_answer_index": 1,
+    "explanation": "sam local generate-eventはS3やSQSなどのサンプルイベントのJSONを生成し、sam local invokeに -e で渡すと、コンテナ上で関数をローカル実行して結果を確認できる。sam validateはテンプレートの構文を検証するだけで、関数のコードは実行しない。本番環境への配置で試す方法は影響が大きく、sam syncはクラウド上での開発用同期でありローカルでの確認ではない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.2 アプリケーションテストの実装と自動化"
+  },
+  {
+    "question_number": 40,
+    "question": "バックエンドの実装が終わる前に、フロントエンドチームがAPIの仕様どおりの応答を使って画面の開発を進めたい。追加のコンピューティングを用意せずに実現する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "API GatewayのHTTPプロキシ統合で、未実装のバックエンドへ転送させる",
+      "API Gatewayのキャッシュを有効にし、未実装分のレスポンスを返させる",
+      "API Gatewayのモック統合で、仕様どおりの固定レスポンスを返させる",
+      "Lambdaプロキシ統合で、本番のデータベースから実データを返させる"
+    ],
+    "correct_answer": "API Gatewayのモック統合で、仕様どおりの固定レスポンスを返させる",
+    "correct_answer_index": 2,
+    "explanation": "API Gatewayのモック統合は、バックエンドに要求を送らず、統合レスポンスのマッピングテンプレートで定義した固定の応答を返す。バックエンドが未完成でも、仕様に沿ったステータスコードや本文でフロントエンドの開発とテストを進められる。未実装のバックエンドへのプロキシは応答を返せず、キャッシュは実際の応答があって初めて機能する。本番データベースの利用はテスト目的に不適切である。",
+    "major_category": "テストとデプロイ",
+    "category": "3.2 アプリケーションテストの実装と自動化"
+  },
+  {
+    "question_number": 41,
+    "question": "AWS CDK（TypeScript）で作成したスタックについて、S3バケットが必ず暗号化設定付きで合成されることを、CIの単体テストで自動検証したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "cdk deployで実環境にスタックを作成し、コンソールで設定を目視で確認する",
+      "assertionsモジュールのTemplate.fromStackで、合成結果のプロパティを検証する",
+      "cdk diffの出力を毎回人が読み、暗号化の設定が含まれているかを確認する",
+      "cdk bootstrapを実行し、作成されたブートストラップ用バケットを確認する"
+    ],
+    "correct_answer": "assertionsモジュールのTemplate.fromStackで、合成結果のプロパティを検証する",
+    "correct_answer_index": 1,
+    "explanation": "aws-cdk-lib/assertionsのTemplate.fromStackでスタックを合成したCloudFormationテンプレートを取得し、hasResourcePropertiesなどで特定のリソースとプロパティの存在を検証できる。実環境へのデプロイを伴わないため、CIで高速に繰り返し実行できる。デプロイ後の目視やdiffの目視確認は自動化されたテストではない。cdk bootstrapはデプロイ用の資源を準備するコマンドで、対象スタックの検証ではない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.2 アプリケーションテストの実装と自動化"
+  },
+  {
+    "question_number": 42,
+    "question": "同じLambda関数を開発と本番で使い分けている。本番では検証済みの固定のコードを使い、開発では最新のコードを試したい。この環境構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "prodエイリアスを$LATESTに向け、常に最新のコードを本番でも使わせる",
+      "検証済みのコードでバージョンを発行し、prodエイリアスをその版に向ける",
+      "環境ごとに関数を複製し、コードを手作業でコピーして同期を保たせる",
+      "環境変数で環境名を切り替え、開発と本番で同じ$LATESTを共有させる"
+    ],
+    "correct_answer": "検証済みのコードでバージョンを発行し、prodエイリアスをその版に向ける",
+    "correct_answer_index": 1,
+    "explanation": "Lambdaのバージョンは発行時点のコードと設定を変更不可のスナップショットとして保存し、エイリアスは特定のバージョンを指すポインタとして使える。prodエイリアスを検証済みのバージョンに、devエイリアスを$LATESTや新しい版に向ければ、呼び出し側はエイリアス名で環境を切り替えられる。$LATESTを本番で使うと未検証の変更が即座に反映される。手作業での複製は差分が生じやすい。",
+    "major_category": "テストとデプロイ",
+    "category": "3.2 アプリケーションテストの実装と自動化"
+  },
+  {
+    "question_number": 43,
+    "question": "AWS SAMで管理するLambda関数の新しい版を、まず一部のトラフィックで確かめ、エラー率のアラームが発生したら自動で前の版に戻したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "AutoPublishAliasだけを設定し、全トラフィックを一度に切り替える",
+      "スタックポリシーで、新しい版へのトラフィックの切り替え比率を設定する",
+      "予約済み同時実行数を使い、新旧のバージョンへの振り分け比率を決める",
+      "DeploymentPreferenceでカナリア型のデプロイとアラームを設定する"
+    ],
+    "correct_answer": "DeploymentPreferenceでカナリア型のデプロイとアラームを設定する",
+    "correct_answer_index": 3,
+    "explanation": "SAMのDeploymentPreferenceにCanary10Percent5Minutesなどのタイプと監視するCloudWatchアラームを指定すると、CodeDeployがエイリアスの加重を使って段階的にトラフィックを移し、アラーム発生時は自動でロールバックする。AutoPublishAliasだけでは全トラフィックが一度に新しい版へ移る。スタックポリシーは更新から保護するリソースの指定、予約済み同時実行数は同時実行の上限設定で、振り分けの機能ではない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.3 CI/CDサービスによるコードのデプロイ"
+  },
+  {
+    "question_number": 44,
+    "question": "ALBの背後で動くAmazon ECSサービスを、CodeDeployを使って新旧の環境を並行稼働させてから切り替えるブルー/グリーン方式でデプロイしたい。必要な構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ALBに二つのターゲットグループを用意し、CodeDeployに切り替えさせる",
+      "最小ヘルス率を0%にしたローリング更新で、全タスクを一度に入れ替える",
+      "Route 53の加重レコードを使い、各タスクへ直接トラフィックを振り分ける",
+      "CodeDeployのインプレースデプロイで、稼働中のタスクに新イメージを上書く"
+    ],
+    "correct_answer": "ALBに二つのターゲットグループを用意し、CodeDeployに切り替えさせる",
+    "correct_answer_index": 0,
+    "explanation": "CodeDeployによるECSのブルー/グリーンデプロイでは、ALBのリスナーと二つのターゲットグループを用意し、新しいタスクセットを片方に登録してからリスナーの転送先を切り替える。問題があれば元のターゲットグループに戻せる。ECSに対するCodeDeployはインプレース型をサポートしない。最小ヘルス率0%のローリング更新は一時的に全停止を伴い、並行稼働にならない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.3 CI/CDサービスによるコードのデプロイ"
+  },
+  {
+    "question_number": 45,
+    "question": "CodePipelineでステージング環境へのデプロイ後、品質保証担当者が確認してから本番環境にデプロイしたい。パイプラインを一つのまま運用する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CodeBuildのビルド仕様に待機処理を書き、担当者の確認まで処理を止める",
+      "本番用の変更セットを承認なしで直接実行し、確認は本番の稼働後に行う",
+      "ステージングの後に手動承認アクションを置き、承認後に本番へ進ませる",
+      "パイプラインを実行するたびに本番ステージを無効にし、確認後に有効化する"
+    ],
+    "correct_answer": "ステージングの後に手動承認アクションを置き、承認後に本番へ進ませる",
+    "correct_answer_index": 2,
+    "explanation": "CodePipelineの手動承認アクションをステージングと本番の間に置くと、パイプラインはその地点で停止し、権限を持つ担当者が承認すると次のステージに進む。SNS通知で担当者に知らせることもできる。CodeBuild内の待機処理はビルド時間を浪費し、承認の記録も残らない。承認なしの本番適用は要件に反し、ステージの都度の無効化は手作業が増えて誤操作を招く。",
+    "major_category": "テストとデプロイ",
+    "category": "3.3 CI/CDサービスによるコードのデプロイ"
+  },
+  {
+    "question_number": 46,
+    "question": "数十個のLambda関数が同じ社内共通ライブラリを使っており、各関数のデプロイパッケージが重複して大きくなっている。ライブラリを共通化して管理する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "共通ライブラリを各関数のパッケージに含め、それぞれ個別に更新させる",
+      "共通ライブラリをS3に置き、関数の呼び出しごとにダウンロードさせる",
+      "共通ライブラリを環境変数に符号化して格納し、実行時に展開させる",
+      "共通ライブラリをLambdaレイヤーにまとめ、各関数から参照させる"
+    ],
+    "correct_answer": "共通ライブラリをLambdaレイヤーにまとめ、各関数から参照させる",
+    "correct_answer_index": 3,
+    "explanation": "Lambdaレイヤーはライブラリなどを.zipアーカイブとして関数から分離して管理する仕組みで、複数の関数が同じレイヤーのバージョンを参照できる。各関数のパッケージが小さくなり、共通部分の更新も一か所で済む。各関数への個別同梱は重複と更新漏れを招く。呼び出しごとのダウンロードはレイテンシとコストを増やし、環境変数はサイズ上限が小さくライブラリの格納には使えない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.3 CI/CDサービスによるコードのデプロイ"
+  },
+  {
+    "question_number": 47,
+    "question": "本番のCloudFormationスタックを更新する前に、変更によってどのリソースが変更・置換されるかを確認したい。特にデータベースの置換を事前に把握したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "変更セットを作成し、置換が発生するリソースを適用前に確認する",
+      "ドリフト検出を実行し、これから適用する変更の影響を確認しておく",
+      "スタックを削除して作り直し、新旧の差分を作成した後で確認する",
+      "スタックポリシーを外して更新し、後からイベント履歴で影響を見る"
+    ],
+    "correct_answer": "変更セットを作成し、置換が発生するリソースを適用前に確認する",
+    "correct_answer_index": 0,
+    "explanation": "変更セットは、更新内容を適用する前に、追加・変更・削除されるリソースと、置換（Replacement）が発生するかどうかを一覧で示す。内容を確認してから実行するか破棄するかを選べる。ドリフト検出はテンプレート外で行われた変更を検出する機能で、これから適用する変更の影響は示さない。削除や事後確認はデータ損失を防げない。",
+    "major_category": "テストとデプロイ",
+    "category": "3.3 CI/CDサービスによるコードのデプロイ"
+  },
+  {
+    "question_number": 48,
+    "question": "API Gateway、複数のLambda関数、DynamoDBで構成されたアプリで、一部の要求だけ応答が遅い。どのサービス呼び出しで時間がかかっているかを特定する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS CloudTrailで管理イベントの履歴を確認し、遅延している呼び出しを探す",
+      "AWS X-Rayでトレースを有効にし、トレースとサービスマップで遅延箇所を探す",
+      "VPCフローログを有効にし、各サービスの処理時間を分析して遅延箇所を探す",
+      "AWS Configで設定変更の履歴を確認し、遅延の原因となった呼び出しを探す"
+    ],
+    "correct_answer": "AWS X-Rayでトレースを有効にし、トレースとサービスマップで遅延箇所を探す",
+    "correct_answer_index": 1,
+    "explanation": "AWS X-Rayは要求がサービス間をどう流れたかをトレースとして記録し、各セグメントやサブセグメントの所要時間、エラー、サービスマップを表示するため、遅延している呼び出しを特定できる。CloudTrailはAPIの操作記録、VPCフローログはIP通信のメタデータ、AWS Configはリソース設定の変更履歴であり、アプリの処理時間の内訳は分からない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.1 根本原因分析の支援"
+  },
+  {
+    "question_number": 49,
+    "question": "Lambda関数のログがCloudWatch Logsに大量に出力されている。直近1時間に発生したエラーを種類ごとに件数集計し、原因を絞り込みたい。最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudWatch Logs Insightsでクエリを実行し、エラーを種類別に集計する",
+      "CloudWatchメトリクスのグラフを使い、エラーメッセージの本文を確認する",
+      "ログをS3にエクスポートしてダウンロードし、手作業で検索して集計する",
+      "CloudTrail Lakeでクエリを実行し、アプリケーションのログを集計する"
+    ],
+    "correct_answer": "CloudWatch Logs Insightsでクエリを実行し、エラーを種類別に集計する",
+    "correct_answer_index": 0,
+    "explanation": "CloudWatch Logs Insightsでは、ロググループに対してfilter、parse、statsなどのコマンドを使ったクエリを対話的に実行でき、エラーの抽出や種類別の件数集計を素早く行える。メトリクスは数値の時系列でログ本文は見られない。S3へのエクスポートと手作業の検索は時間がかかる。CloudTrail LakeはAWS APIの操作記録などを対象とし、アプリのログ分析には使わない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.1 根本原因分析の支援"
+  },
+  {
+    "question_number": 50,
+    "question": "CloudFormationスタックの更新が失敗し、UPDATE_ROLLBACK_COMPLETEになった。失敗の根本原因を突き止めるために最初に確認すべきものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "スタックイベントで最後に記録されたロールバック完了の行を確認する",
+      "CloudWatchメトリクスで、スタックの更新時のCPU使用率を確認する",
+      "スタックイベントで最初に失敗したリソースの状態の理由を確認する",
+      "スタックのドリフト検出を実行し、結果から失敗の理由を確認する"
+    ],
+    "correct_answer": "スタックイベントで最初に失敗したリソースの状態の理由を確認する",
+    "correct_answer_index": 2,
+    "explanation": "スタックイベントには各リソースの状態と状態の理由が時系列で記録される。最初に失敗した（UPDATE_FAILEDなど）リソースの理由に、権限不足やパラメータの誤りといった根本原因が示されることが多い。最後のロールバック完了の行や、その前の連鎖的な失敗は結果にすぎない。スタックにCPU使用率のメトリクスはなく、ドリフト検出はテンプレート外の変更を調べる機能である。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.1 根本原因分析の支援"
+  },
+  {
+    "question_number": 51,
+    "question": "S3からオブジェクトを読み込むLambda関数が、実行時にAccessDeniedエラーで失敗している。バケットポリシーには明示的な拒否がない。この問題の対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "関数の実行ロールに、対象バケットへの必要なアクションを許可する",
+      "関数のリソースベースポリシーに、対象バケットへの読み取りを許可する",
+      "関数を呼び出す利用者のIAMポリシーに、バケットへの許可を追加する",
+      "関数のメモリ設定を増やし、S3の呼び出しが拒否されないようにする"
+    ],
+    "correct_answer": "関数の実行ロールに、対象バケットへの必要なアクションを許可する",
+    "correct_answer_index": 0,
+    "explanation": "Lambda関数がAWSサービスを呼び出すときは実行ロールの権限が使われるため、実行ロールのポリシーにs3:GetObjectなど必要なアクションを許可する必要がある。関数のリソースベースポリシーは、誰がその関数を呼び出せるかを制御するもので、関数からの呼び出し権限ではない。呼び出し元の利用者の権限は関数内のS3呼び出しには使われず、メモリ設定は権限と無関係である。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.1 根本原因分析の支援"
+  },
+  {
+    "question_number": 52,
+    "question": "Lambda関数で処理した注文件数を業務メトリクスとしてCloudWatchに記録したい。処理のたびに同期でAPIを呼び出すことによるレイテンシの増加を避けたい。最も適切なものを一つ選べ。",
+    "choices": [
+      "処理ごとにPutMetricDataを同期で呼び出し、メトリクスを直接送信する",
+      "ログに件数を自由な文章で出力し、担当者が定期的に目視で集計する",
+      "埋め込みメトリクスフォーマットでログを出し、メトリクスを自動抽出させる",
+      "CloudTrailのデータイベントを有効にし、注文件数を業務指標として集計する"
+    ],
+    "correct_answer": "埋め込みメトリクスフォーマットでログを出し、メトリクスを自動抽出させる",
+    "correct_answer_index": 2,
+    "explanation": "埋め込みメトリクスフォーマット（EMF）は、所定のJSON構造で標準出力にログを書くだけで、CloudWatchがログからカスタムメトリクスを自動的に抽出する仕組みで、関数内で同期的なAPI呼び出しが不要になる。PutMetricDataの都度呼び出しはレイテンシとAPIコストを増やす。目視集計は自動化されておらず、CloudTrailのデータイベントはAPI操作記録で業務指標ではない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.2 ログ記録・監視・オブザーバビリティの実践"
+  },
+  {
+    "question_number": 53,
+    "question": "複数のマイクロサービスのログから、特定の利用者の一連の処理を追跡し、自動で検索・集計できるようにしたい。各サービスのログ出力の方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "リクエストIDなどを項目に含めたJSON形式の構造化ログを出力する",
+      "人が読みやすい自由形式の文章で、処理の内容を詳細にログ出力する",
+      "エラーの発生時だけログを出力し、正常な処理の記録はすべて省く",
+      "入力データを個人情報も含めてすべて、そのままの形でログ出力する"
+    ],
+    "correct_answer": "リクエストIDなどを項目に含めたJSON形式の構造化ログを出力する",
+    "correct_answer_index": 0,
+    "explanation": "JSON形式の構造化ログにリクエストIDや利用者ID、処理名などを項目として含めると、CloudWatch Logs Insightsなどでフィールド単位に検索・集計でき、サービスをまたいで処理を追跡できる。自由形式の文章は機械的な解析が難しい。正常系を省くと処理の流れを再現できない。個人情報をそのまま出力するのはセキュリティとプライバシーの観点から避けるべきである。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.2 ログ記録・監視・オブザーバビリティの実践"
+  },
+  {
+    "question_number": 54,
+    "question": "SQSキューで処理に失敗したメッセージはデッドレターキュー（DLQ）に移る。DLQにメッセージが届いたら、すぐに運用担当者へメールで通知したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "DLQのNumberOfMessagesDeletedにアラームを設定し、SNSで担当者に通知する",
+      "DLQのメッセージ保持期間を延ばし、担当者が毎日コンソールで目視確認する",
+      "DLQのApproximateNumberOfMessagesVisibleにアラームを設定し、SNSで通知する",
+      "元キューの可視性タイムアウトを延ばし、DLQへの移動そのものを発生させない"
+    ],
+    "correct_answer": "DLQのApproximateNumberOfMessagesVisibleにアラームを設定し、SNSで通知する",
+    "correct_answer_index": 2,
+    "explanation": "DLQに滞留しているメッセージ数はApproximateNumberOfMessagesVisibleで分かるため、この値が0より大きくなったらCloudWatchアラームを発報し、SNSトピック経由でメール通知するのが一般的である。NumberOfMessagesDeletedは削除されたメッセージの数で、DLQへの到着を示さない。毎日の目視確認は即時通知にならず、可視性タイムアウトの延長は処理失敗の原因を解決しない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.2 ログ記録・監視・オブザーバビリティの実践"
+  },
+  {
+    "question_number": 55,
+    "question": "ECSのタスクでアプリのプロセスは動き続けているが、内部の不具合で要求に応答しなくなることがある。こうしたタスクを自動で検出して置き換えたい。この方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "サービスの希望タスク数を増やし、応答しないタスクはそのまま放置する",
+      "CloudWatch Logsの保持期間を延ばし、応答が止まった記録を残しておく",
+      "タスク定義にコンテナのヘルスチェックを定義し、異常時に置き換えさせる",
+      "タスクのCPU予約を増やし、応答の停止を自動的に解消するようにする"
+    ],
+    "correct_answer": "タスク定義にコンテナのヘルスチェックを定義し、異常時に置き換えさせる",
+    "correct_answer_index": 2,
+    "explanation": "ECSのタスク定義でコンテナのヘルスチェック（実行するコマンド、間隔、再試行回数など）を定義すると、プロセスが生きていても応答しないコンテナをUNHEALTHYと判定でき、サービスはそのタスクを停止して新しいタスクに置き換える。ALBのヘルスチェックを併用することもできる。タスク数の増加は異常タスクを残したままになる。ログ保持やCPU予約の変更では検出も置き換えもできない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.2 ログ記録・監視・オブザーバビリティの実践"
+  },
+  {
+    "question_number": 56,
+    "question": "Javaで実装したLambda関数で、初期化に時間がかかるコールドスタートが応答時間の要件を満たせない。トラフィックの多い時間帯の遅延を確実に抑える方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "関数に予約済み同時実行を設定し、初期化済みの環境を確保させる",
+      "関数のタイムアウトを延ばし、コールドスタートの影響を抑えさせる",
+      "関数を$LATESTのまま公開し、初期化済みの環境を常に維持させる",
+      "関数のエイリアスに、プロビジョニングされた同時実行を設定する"
+    ],
+    "correct_answer": "関数のエイリアスに、プロビジョニングされた同時実行を設定する",
+    "correct_answer_index": 3,
+    "explanation": "プロビジョニングされた同時実行は、指定した数の実行環境をあらかじめ初期化しておき、要求に即座に応答できるようにする機能で、バージョンまたはエイリアスに設定する（$LATESTには設定できない）。予約済み同時実行は関数が使える同時実行数の確保と上限設定で、環境の事前初期化は行わない。タイムアウトの延長は失敗を減らすだけで、初期化時間は短くならない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.3 アプリケーションの最適化"
+  },
+  {
+    "question_number": 57,
+    "question": "CPU負荷の高い画像処理を行うLambda関数の実行時間を短縮したい。コードは変更せず、関数の設定だけで処理性能を向上させる方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "メモリ設定を増やし、それに比例して割り当てられるCPUも増やす",
+      "タイムアウトを延ばし、それに比例して割り当てられるCPUも増やす",
+      "エフェメラルストレージを増やし、割り当てられるCPUを増やす",
+      "予約済み同時実行を増やし、1回の実行あたりのCPUを増やす"
+    ],
+    "correct_answer": "メモリ設定を増やし、それに比例して割り当てられるCPUも増やす",
+    "correct_answer_index": 0,
+    "explanation": "LambdaではCPU能力がメモリ設定に比例して割り当てられるため、メモリを増やすとCPU負荷の高い処理の実行時間が短くなる。実行時間が縮むことで、課金額の増加が小さく抑えられる場合もある。タイムアウトやエフェメラルストレージ（/tmp）の設定はCPUの割り当てに影響しない。予約済み同時実行は同時に動く環境の数の設定であり、1回あたりの性能は変わらない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.3 アプリケーションの最適化"
+  },
+  {
+    "question_number": 58,
+    "question": "注文確定イベントを、在庫・請求・通知の3つの処理系がそれぞれ独立して受け取り、各自のペースで処理したい。処理系の一つが停止しても他に影響させたくない。最も適切なものを一つ選べ。",
+    "choices": [
+      "単一のSQSキューを3つの処理系で共有し、それぞれにポーリングさせる",
+      "SQS FIFOキューを一つ作成し、処理系ごとにメッセージグループIDを分ける",
+      "SNSトピックに処理系ごとのSQSキューをサブスクライブさせて受け取らせる",
+      "各処理系に注文サービスのAPIを定期的に呼び出させ、新しい注文を取らせる"
+    ],
+    "correct_answer": "SNSトピックに処理系ごとのSQSキューをサブスクライブさせて受け取らせる",
+    "correct_answer_index": 2,
+    "explanation": "SNSとSQSのファンアウト構成では、トピックに発行した1件のメッセージが各サブスクライバーのキューに複製されるため、各処理系は自分のキューから独立して処理でき、停止中の分もキューに保持される。単一キューの共有では各メッセージがいずれか1つの処理系にしか渡らない。FIFOのメッセージグループは順序保証の単位で配信先の複製は行わず、定期的なAPI呼び出しは結合度と負荷を高める。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.3 アプリケーションの最適化"
+  },
+  {
+    "question_number": 59,
+    "question": "Lambda関数からRDS for MySQLに接続するアプリで、アクセス急増時に同時実行が増え、データベースの接続数が上限に達してエラーになる。この問題の対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Lambdaの同時実行数の上限を引き上げ、接続の待ちを解消させるようにする",
+      "RDS Proxyを導入し、データベースへの接続をプールして再利用させる",
+      "ハンドラー内で毎回接続を開いて閉じ、接続の総数を減らすようにする",
+      "DBインスタンスのストレージ容量を増やし、最大接続数を引き上げる"
+    ],
+    "correct_answer": "RDS Proxyを導入し、データベースへの接続をプールして再利用させる",
+    "correct_answer_index": 1,
+    "explanation": "RDS ProxyはLambdaなどからの多数の接続を受け付け、データベースへの接続をプールして共有・再利用するため、接続数の急増を吸収できる。Secrets ManagerやIAM認証とも連携する。同時実行数の引き上げは接続数をさらに増やす。毎回の接続・切断は確立のオーバーヘッドを増やし、同時接続数の問題も解決しない。ストレージ容量は最大接続数を決める要素ではない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.3 アプリケーションの最適化"
+  },
+  {
+    "question_number": 60,
+    "question": "世界中の利用者に配信している静的な画像やJavaScriptファイルの読み込みが遅く、オリジンのS3へのリクエストも多い。レイテンシとオリジン負荷の両方を下げる方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 Transfer Accelerationを有効にし、静的ファイルを各地でキャッシュさせる",
+      "ALBのスティッキーセッションを有効にし、静的ファイルをキャッシュさせる",
+      "Route 53のレイテンシールーティングを使い、静的ファイルをキャッシュさせる",
+      "CloudFrontのディストリビューションを作成し、静的ファイルをキャッシュさせる"
+    ],
+    "correct_answer": "CloudFrontのディストリビューションを作成し、静的ファイルをキャッシュさせる",
+    "correct_answer_index": 3,
+    "explanation": "CloudFrontは世界中のエッジロケーションでコンテンツをキャッシュし、利用者に近い場所から配信するため、レイテンシが下がり、キャッシュヒット分はオリジンへのリクエストも減る。S3 Transfer Accelerationはエッジ経由でS3への転送経路を最適化する機能で、キャッシュはしない。スティッキーセッションは同じターゲットへの振り分け、レイテンシールーティングはDNSでの宛先選択であり、いずれもキャッシュ機能ではない。",
+    "major_category": "トラブルシューティングと最適化",
+    "category": "4.3 アプリケーションの最適化"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "AWSサービスによる開発": "cat-d1",
+    "セキュリティ": "cat-d2",
+    "テストとデプロイ": "cat-d3",
+    "トラブルシューティングと最適化": "cat-d4"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>

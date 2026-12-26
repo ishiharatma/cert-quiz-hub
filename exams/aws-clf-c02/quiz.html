@@ -1,0 +1,1840 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Cloud Practitioner (CLF-C02) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #146eb4;
+    --accent-dark: #0d4f82;
+    --accent-tint: #e7f1fa;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #fdeee3; color: #a04000; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fdf6dc; color: #8a6d00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #116466; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>AWS Certified Cloud Practitioner (CLF-C02) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/aws-clf-c02/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="クラウドの概念">第1分野：クラウドの概念</option>
+          <option value="セキュリティとコンプライアンス">第2分野：セキュリティとコンプライアンス</option>
+          <option value="クラウドテクノロジーとサービス">第3分野：クラウドテクノロジーとサービス</option>
+          <option value="請求、料金、およびサポート">第4分野：請求、料金、およびサポート</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  AWS Certified Cloud Practitioner (CLF-C02) の学習用・非公式の想定問題集です。AWS 公式の試験問題・練習問題を転載したものではありません。内容の正確性には配慮していますが、AWS 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "あるスタートアップは、新サービスの需要が読めないため、自社でサーバーを購入するかどうか迷っている。AWS を利用した場合に得られる利点の説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "需要の増減に合わせてリソースを追加・削減でき、容量を事前に推測しなくてよい",
+      "需要の最大値を事前に見積もり、その分のサーバーを長期契約で確保できる",
+      "需要に関係なく一定量のサーバーを常時稼働させ、性能を保証してもらえる",
+      "需要の予測をAWSが代行し、最適なサーバー台数を自動で購入してくれる"
+    ],
+    "correct_answer": "需要の増減に合わせてリソースを追加・削減でき、容量を事前に推測しなくてよい",
+    "correct_answer_index": 0,
+    "explanation": "クラウドの利点の一つは、容量を推測する必要がなくなることである。需要に応じてリソースを増減できるため、過剰調達や不足を避けられる。長期契約での事前確保や常時一定量の稼働はオンプレミス的な考え方であり、AWS が需要を予測してサーバーを購入するという仕組みも存在しない。",
+    "major_category": "クラウドの概念",
+    "category": "1.1 AWS クラウドの利点の定義"
+  },
+  {
+    "question_number": 2,
+    "question": "ある企業は、新しいアイデアを試すための検証環境を数分で用意し、不要になればすぐ破棄したいと考えている。この要望に対応するクラウドの利点として、最も適切なものを一つ選べ。",
+    "choices": [
+      "規模の経済により、従量課金の単価が利用量に応じて下がっていく点",
+      "スピードと俊敏性の向上により、実験と検証のサイクルを短縮できる点",
+      "高可用性により、検証環境が障害の影響を受けずに稼働し続ける点",
+      "グローバル展開により、複数の地域へ同時にサービスを公開できる点"
+    ],
+    "correct_answer": "スピードと俊敏性の向上により、実験と検証のサイクルを短縮できる点",
+    "correct_answer_index": 1,
+    "explanation": "リソースを数分で調達・破棄できることは、クラウドの「スピードと俊敏性」の利点である。実験のコストと時間が小さくなり、試行錯誤を素早く回せる。規模の経済はコスト面の利点、グローバル展開は地理的な到達範囲の利点であり、検証環境の迅速な用意という要望の中心ではない。",
+    "major_category": "クラウドの概念",
+    "category": "1.1 AWS クラウドの利点の定義"
+  },
+  {
+    "question_number": 3,
+    "question": "ある製造業の情報システム部門は、データセンターの電源・空調・ラック管理に多くの工数を割いており、本来の業務に集中したいと考えている。AWS 移行で期待できる効果として、最も適切なものを一つ選べ。",
+    "choices": [
+      "データセンターの物理設備を自社で増設し、より柔軟に構成を変更できるようになる",
+      "データセンターの機器を AWS に売却し、その代金で運用費をまかなえるようになる",
+      "データセンターの運用と保守から解放され、差別化につながる業務に集中できる",
+      "データセンターの電源と空調の管理を、自社の運用チームが引き続き担当できる"
+    ],
+    "correct_answer": "データセンターの運用と保守から解放され、差別化につながる業務に集中できる",
+    "correct_answer_index": 2,
+    "explanation": "AWS を使うと、物理データセンターの運用・保守は AWS が担うため、利用者は差別化につながらない重労働から解放され、アプリケーションや顧客価値に集中できる。電源・空調は AWS の責任範囲であり、利用者が管理するものではない。機器を AWS に売却する仕組みは一般的な移行の効果ではない。",
+    "major_category": "クラウドの概念",
+    "category": "1.1 AWS クラウドの利点の定義"
+  },
+  {
+    "question_number": 4,
+    "question": "ある EC 企業は、世界各国の顧客に低いレイテンシーでサービスを提供したいが、各国にデータセンターを建設する予算はない。AWS の利点として、最も適切なものを一つ選べ。",
+    "choices": [
+      "数分で世界中のリージョンにデプロイでき、短期間でグローバルに展開できる",
+      "1つのリージョンにデプロイすれば、全世界に自動で複製されて配信される",
+      "各国に専用のデータセンターを建設してもらい、自社専用として利用できる",
+      "各国の通信事業者と個別に契約し、専用回線で低遅延を実現してもらえる"
+    ],
+    "correct_answer": "数分で世界中のリージョンにデプロイでき、短期間でグローバルに展開できる",
+    "correct_answer_index": 0,
+    "explanation": "AWS は世界各地にリージョンを持ち、利用者は数分で複数の地域にアプリケーションをデプロイできる（「数分でグローバル展開」の利点）。専用データセンターの建設は提供形態ではなく、1リージョンへのデプロイが自動で全世界に複製されることもない。配信の高速化には CloudFront などを利用者が構成する。",
+    "major_category": "クラウドの概念",
+    "category": "1.1 AWS クラウドの利点の定義"
+  },
+  {
+    "question_number": 5,
+    "question": "ある企業は、システム設計が AWS のベストプラクティスに沿っているかを、運用上の優秀性やセキュリティなどの観点で体系的に見直したい。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Compute Optimizer のサイズの推奨事項",
+      "AWS Trusted Advisor のコスト最適化チェック",
+      "AWS Well-Architected フレームワークのレビュー",
+      "AWS クラウド導入フレームワークの導入計画"
+    ],
+    "correct_answer": "AWS Well-Architected フレームワークのレビュー",
+    "correct_answer_index": 2,
+    "explanation": "AWS Well-Architected フレームワークは、運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性の6つの柱で設計を評価する枠組みである。クラウド導入フレームワーク（CAF）は組織のクラウド導入計画のための枠組みで、設計レビューが目的ではない。Compute Optimizer はリソースのサイズ推奨に限られる。",
+    "major_category": "クラウドの概念",
+    "category": "1.2 AWS クラウドの設計原則の特定"
+  },
+  {
+    "question_number": 6,
+    "question": "あるチームは、障害が起きても自動的に回復し、需要に応じて水平にスケールする構成を目指している。Well-Architected フレームワークでこの考え方を主に扱う柱として、最も適切なものを一つ選べ。",
+    "choices": [
+      "持続可能性の柱",
+      "信頼性の柱",
+      "コスト最適化の柱",
+      "運用上の優秀性の柱"
+    ],
+    "correct_answer": "信頼性の柱",
+    "correct_answer_index": 1,
+    "explanation": "信頼性の柱は、障害からの自動復旧、水平スケーリングによる可用性向上、容量の推測をやめることなどを設計原則に含む。持続可能性の柱は環境への影響の最小化、コスト最適化の柱は不要な支出の削減が主眼である。運用上の優秀性は運用手順の改善やコードによる運用を扱い、障害からの自動回復そのものの中心ではない。",
+    "major_category": "クラウドの概念",
+    "category": "1.2 AWS クラウドの設計原則の特定"
+  },
+  {
+    "question_number": 7,
+    "question": "あるチームは、1台のサーバーが停止すると全体が止まる構成を見直し、コンポーネント間の依存を減らしたい。AWS の設計原則に沿った方針として、最も適切なものを一つ選べ。",
+    "choices": [
+      "コンポーネントを1台に集約し、高性能なサーバーへ垂直に拡張させる",
+      "コンポーネントの停止に備え、手動の切り替え手順書を整備しておく",
+      "コンポーネントを疎結合にし、キューなどを介して非同期に連携させる",
+      "コンポーネントを密結合にし、直接呼び出しで応答速度を優先させる"
+    ],
+    "correct_answer": "コンポーネントを疎結合にし、キューなどを介して非同期に連携させる",
+    "correct_answer_index": 2,
+    "explanation": "疎結合化は AWS の設計原則の一つで、Amazon SQS などのキューを介してコンポーネントを非同期に連携させると、一部の障害が全体に波及しにくくなる。1台への集約や密結合は単一障害点を増やす。手順書の整備は無意味ではないが、手動の切り替えに頼るより、自動で回復できる構成にするほうが原則に沿う。",
+    "major_category": "クラウドの概念",
+    "category": "1.2 AWS クラウドの設計原則の特定"
+  },
+  {
+    "question_number": 8,
+    "question": "ある企業は、ワークロードの環境負荷を減らすため、使用率の低いリソースを減らし、必要な分だけを使う設計にしたい。この取り組みを扱う Well-Architected の柱として、最も適切なものを一つ選べ。",
+    "choices": [
+      "持続可能性の柱の設計原則",
+      "パフォーマンス効率の柱の設計原則",
+      "信頼性の柱の設計原則",
+      "セキュリティの柱の設計原則"
+    ],
+    "correct_answer": "持続可能性の柱の設計原則",
+    "correct_answer_index": 0,
+    "explanation": "持続可能性の柱は、ワークロードの環境への影響を最小化することを目的とし、使用率を最大化して必要な分だけのリソースを使うことなどを原則に含む。パフォーマンス効率の柱は要件に合わせてリソースを効率的に使うことを扱うが、環境負荷の削減を主目的とはしない。信頼性やセキュリティの柱は別の観点である。",
+    "major_category": "クラウドの概念",
+    "category": "1.2 AWS クラウドの設計原則の特定"
+  },
+  {
+    "question_number": 9,
+    "question": "ある企業の経営層は、クラウド導入を進めるにあたり、ビジネス、人材、ガバナンスなどの観点から組織の準備状況を整理したい。活用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS クラウド導入フレームワーク（AWS CAF）",
+      "AWS Database Migration Service",
+      "AWS Application Migration Service",
+      "AWS Well-Architected フレームワーク"
+    ],
+    "correct_answer": "AWS クラウド導入フレームワーク（AWS CAF）",
+    "correct_answer_index": 0,
+    "explanation": "AWS CAF は、ビジネス、人材、ガバナンス、プラットフォーム、セキュリティ、オペレーションの6つの観点でクラウド導入の準備と計画を支援する。Well-Architected は個々のワークロード設計の評価に使う。Application Migration Service や Database Migration Service は実際の移行作業を行うサービスであり、組織の準備状況の整理には使わない。",
+    "major_category": "クラウドの概念",
+    "category": "1.3 AWS クラウドへの移行の利点と戦略"
+  },
+  {
+    "question_number": 10,
+    "question": "ある企業は、オンプレミスの多数のサーバーを、アプリケーションの変更を最小限にして短期間で AWS へ移したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Migration Hub Refactor Spaces",
+      "AWS Snowball Edge Storage Optimized",
+      "AWS Database Migration Service",
+      "AWS Application Migration Service"
+    ],
+    "correct_answer": "AWS Application Migration Service",
+    "correct_answer_index": 3,
+    "explanation": "AWS Application Migration Service は、サーバーを継続的にレプリケーションし、変更を最小限にしたリホスト（リフトアンドシフト）を行うサービスである。Database Migration Service はデータベースの移行用で、サーバー全体の移行には使わない。Snowball Edge は大容量データの物理的な転送、Refactor Spaces はアプリケーションの段階的なリファクタリングを支援する。",
+    "major_category": "クラウドの概念",
+    "category": "1.3 AWS クラウドへの移行の利点と戦略"
+  },
+  {
+    "question_number": 11,
+    "question": "ある企業は、数百 TB のデータを AWS へ移したいが、インターネット回線が細く転送に数か月かかる見込みである。対応策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Snowball Edge デバイスで物理的にデータを輸送する",
+      "AWS Site-to-Site VPN を張って暗号化しながら転送する",
+      "Amazon S3 Transfer Acceleration で転送を高速化する",
+      "AWS DataSync でインターネット経由の転送を並列化する"
+    ],
+    "correct_answer": "AWS Snowball Edge デバイスで物理的にデータを輸送する",
+    "correct_answer_index": 0,
+    "explanation": "回線帯域が不足して大容量データの転送に長期間かかる場合は、Snowball Edge などの物理デバイスにデータを格納して AWS に輸送するのが適している。DataSync や Transfer Acceleration、Site-to-Site VPN はいずれもネットワーク経由の転送であり、回線そのものが細いという制約は解消できない。",
+    "major_category": "クラウドの概念",
+    "category": "1.3 AWS クラウドへの移行の利点と戦略"
+  },
+  {
+    "question_number": 12,
+    "question": "ある企業の財務部門は、AWS 移行によって費用構造がどう変わるかを経営層に説明したい。説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "設備投資と運用費の両方が不要になり、費用が発生しなくなる",
+      "初期の設備投資が増えるが、毎月の運用費は固定費として安定する",
+      "変動費が固定費に置き換わり、毎月の支払額を事前に確定できる",
+      "初期の設備投資を、利用した分だけ支払う変動費に置き換えられる"
+    ],
+    "correct_answer": "初期の設備投資を、利用した分だけ支払う変動費に置き換えられる",
+    "correct_answer_index": 3,
+    "explanation": "クラウドでは、データセンターやサーバーへの先行投資（設備投資）を、使った分だけ支払う変動費に置き換えられる。これは AWS が挙げるクラウドの代表的な利点である。初期投資が増えるという説明や、変動費が固定費になるという説明は逆である。費用がゼロになることもない。",
+    "major_category": "クラウドの概念",
+    "category": "1.4 クラウドエコノミクスの概念"
+  },
+  {
+    "question_number": 13,
+    "question": "ある企業は、オンプレミスと AWS の総保有コスト（TCO）を比較している。オンプレミス側で見落としやすく、比較に含めるべき費用として、最も適切なものを一つ選べ。",
+    "choices": [
+      "データセンターの電力、冷却、設備保守、運用人件費などの費用",
+      "AWS のマネジメントコンソールにログインする際の操作料金",
+      "AWS のサービスを利用する際に発生する従量課金の利用料金",
+      "AWS アカウントの作成時に一律で請求される登録手数料"
+    ],
+    "correct_answer": "データセンターの電力、冷却、設備保守、運用人件費などの費用",
+    "correct_answer_index": 0,
+    "explanation": "TCO の比較では、サーバー本体だけでなく、電力、冷却、ラックスペース、設備保守、運用担当者の人件費など、オンプレミスの間接費も含める必要がある。AWS の従量料金は AWS 側の費用であり、オンプレミス側の見落としではない。コンソール操作の料金やアカウント作成時の登録手数料は存在しない。",
+    "major_category": "クラウドの概念",
+    "category": "1.4 クラウドエコノミクスの概念"
+  },
+  {
+    "question_number": 14,
+    "question": "ある企業は、AWS が多数の顧客の利用を集約していることで、自社単独より低い単価でサービスを使えると聞いた。この利点を表す用語として、最も適切なものを一つ選べ。",
+    "choices": [
+      "容量の推測が不要になるメリット",
+      "大規模な規模の経済によるメリット",
+      "スピードと俊敏性の向上のメリット",
+      "数分でグローバル展開できるメリット"
+    ],
+    "correct_answer": "大規模な規模の経済によるメリット",
+    "correct_answer_index": 1,
+    "explanation": "AWS は多数の顧客の利用を集約することで、個々の企業が単独で実現するよりも低い変動費を実現できる。これが「規模の経済によるメリット」である。容量の推測が不要になる点は需要への柔軟な対応、スピードと俊敏性はリソース調達の迅速さ、グローバル展開は地理的な到達範囲に関する利点である。",
+    "major_category": "クラウドの概念",
+    "category": "1.4 クラウドエコノミクスの概念"
+  },
+  {
+    "question_number": 15,
+    "question": "ある企業は Amazon EC2 上で業務アプリケーションを運用している。責任共有モデルにおいて利用者側の責任となるものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "データセンターの物理的な入退室管理と監視カメラの運用",
+      "リージョン間を結ぶ AWS グローバルネットワークの運用",
+      "EC2 を動かす物理ホストのハードウェア保守と交換作業",
+      "ゲスト OS のパッチ適用とセキュリティグループの設定"
+    ],
+    "correct_answer": "ゲスト OS のパッチ適用とセキュリティグループの設定",
+    "correct_answer_index": 3,
+    "explanation": "EC2 では、ゲスト OS の更新とパッチ適用、インストールしたソフトウェア、セキュリティグループの設定は利用者の責任である。物理的なセキュリティ、ハードウェアの保守、AWS のグローバルネットワークは「クラウドのセキュリティ」として AWS の責任範囲に含まれる。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.1 AWS 責任共有モデルの理解"
+  },
+  {
+    "question_number": 16,
+    "question": "ある企業は Amazon RDS for MySQL を利用している。責任共有モデルにおいて AWS 側の責任となるものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "データベースユーザーの作成とアクセス権限の付与の管理",
+      "データベースに格納する個人情報の分類と取り扱いの管理",
+      "データベースへの接続を許可する送信元 IP 範囲の管理",
+      "データベースエンジンのパッチ適用と基盤ホストの OS の管理"
+    ],
+    "correct_answer": "データベースエンジンのパッチ適用と基盤ホストの OS の管理",
+    "correct_answer_index": 3,
+    "explanation": "RDS はマネージドサービスであり、基盤となるホストの OS やデータベースエンジンのパッチ適用は AWS が行う（メンテナンスウィンドウは利用者が指定できる）。データベースユーザーと権限、格納データの分類、セキュリティグループで許可する接続元の管理は利用者の責任である。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.1 AWS 責任共有モデルの理解"
+  },
+  {
+    "question_number": 17,
+    "question": "責任共有モデルで「クラウドのセキュリティ（Security OF the Cloud）」と表現される AWS の責任範囲の説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "利用者がクラウド上に保存するデータの暗号化と分類、アクセス管理",
+      "AWS のサービスを実行するハードウェア、ソフトウェア、施設などの保護",
+      "利用者が作成する IAM ユーザーとパスワードポリシーの設定と管理",
+      "利用者が EC2 上にインストールしたアプリケーションの脆弱性対策"
+    ],
+    "correct_answer": "AWS のサービスを実行するハードウェア、ソフトウェア、施設などの保護",
+    "correct_answer_index": 1,
+    "explanation": "「クラウドのセキュリティ」は、AWS のサービスを実行するインフラストラクチャ（ハードウェア、ソフトウェア、ネットワーク、施設）の保護を指し、AWS が責任を負う。データの暗号化と分類、IAM の設定、EC2 上のアプリケーションの対策は「クラウドにおけるセキュリティ」として利用者の責任である。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.1 AWS 責任共有モデルの理解"
+  },
+  {
+    "question_number": 18,
+    "question": "ある企業は、EC2 から AWS Lambda に処理を移行しようとしている。責任共有モデルの観点で変化する点の説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "関数のコードと実行ロールの権限設定まで、すべての管理が AWS の責任となる",
+      "責任の分担はサービスに関係なく同じであり、移行しても何も変化しない",
+      "OS やランタイム基盤の管理が利用者の責任となり、パッチの適用作業が増える",
+      "OS やランタイム基盤の管理が AWS の責任となり、利用者はコードと権限に集中できる"
+    ],
+    "correct_answer": "OS やランタイム基盤の管理が AWS の責任となり、利用者はコードと権限に集中できる",
+    "correct_answer_index": 3,
+    "explanation": "責任の範囲は利用するサービスによって変わる。Lambda はサーバーレスであり、基盤の OS やランタイム環境の管理は AWS が担うため、利用者はコード、データ、IAM の権限などに集中できる。ただし、関数のコードや実行ロールの権限設定は引き続き利用者の責任である。サービスによって分担が変わらないという説明は誤りである。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.1 AWS 責任共有モデルの理解"
+  },
+  {
+    "question_number": 19,
+    "question": "責任共有モデルにおいて、AWS と利用者の双方が関わる「共有コントロール」の例として、最も適切なものを一つ選べ。",
+    "choices": [
+      "物理的および環境的な統制（データセンターの電源や空調の管理）",
+      "施設のセキュリティ（データセンターの警備と入退室の記録の管理）",
+      "パッチ管理（AWS は基盤、利用者はゲスト OS やアプリケーション）",
+      "利用者固有の統制（特定の環境内で利用者がデータを区分する管理）"
+    ],
+    "correct_answer": "パッチ管理（AWS は基盤、利用者はゲスト OS やアプリケーション）",
+    "correct_answer_index": 2,
+    "explanation": "AWS は、パッチ管理、設定管理、意識向上とトレーニングを共有コントロールの例として挙げている。パッチ管理では、AWS がインフラのパッチを、利用者がゲスト OS やアプリケーションのパッチを担当する。物理的・環境的な統制や施設のセキュリティは AWS が、利用者固有の統制は利用者が単独で担う。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.1 AWS 責任共有モデルの理解"
+  },
+  {
+    "question_number": 20,
+    "question": "ある企業の監査担当者は、AWS が取得している ISO 認証や SOC レポートなどのコンプライアンス報告書をダウンロードしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Security Hub",
+      "AWS Audit Manager",
+      "AWS Config",
+      "AWS Artifact"
+    ],
+    "correct_answer": "AWS Artifact",
+    "correct_answer_index": 3,
+    "explanation": "AWS Artifact は、AWS のセキュリティおよびコンプライアンスに関するレポート（SOC レポートや ISO 認証など）や一部の契約をセルフサービスで入手できるポータルである。Audit Manager は利用者自身の AWS 利用状況の監査証拠を収集するサービス、Security Hub はセキュリティ検出結果の集約、Config はリソース設定の記録と評価に使う。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 21,
+    "question": "ある企業は、「誰が、いつ、どの API を呼び出してリソースを削除したか」を後から調査できるようにしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Inspector の検出結果",
+      "AWS X-Ray のトレース",
+      "AWS CloudTrail の証跡",
+      "Amazon CloudWatch のメトリクス"
+    ],
+    "correct_answer": "AWS CloudTrail の証跡",
+    "correct_answer_index": 2,
+    "explanation": "AWS CloudTrail は、AWS アカウント内で行われた API 呼び出しやコンソール操作を記録し、誰がいつ何をしたかの監査に使える。CloudWatch はメトリクスやログの監視、X-Ray はアプリケーションのリクエストのトレース、Inspector は脆弱性の検出に使うサービスであり、API 操作の監査証跡を記録する目的には合わない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 22,
+    "question": "ある企業は、S3 バケットが公開設定になっていないかなど、リソースの設定が社内ルールに準拠しているかを継続的に評価し、設定変更の履歴も残したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS CloudTrail",
+      "AWS Artifact",
+      "Amazon Macie",
+      "AWS Config"
+    ],
+    "correct_answer": "AWS Config",
+    "correct_answer_index": 3,
+    "explanation": "AWS Config は、リソースの設定と変更履歴を記録し、Config ルールで望ましい設定に準拠しているかを継続的に評価できる。CloudTrail は API 操作の記録で、設定が準拠しているかの評価は行わない。Artifact は AWS 自身のコンプライアンスレポートの入手、Macie は S3 内の機密データの検出に使う。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 23,
+    "question": "ある企業は、S3 に保存された大量のファイルの中に、クレジットカード番号などの機密データが含まれていないかを自動で検出したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Macie",
+      "Amazon GuardDuty",
+      "AWS Shield",
+      "Amazon Inspector"
+    ],
+    "correct_answer": "Amazon Macie",
+    "correct_answer_index": 0,
+    "explanation": "Amazon Macie は、機械学習とパターンマッチングを使って S3 内の個人情報などの機密データを検出するサービスである。GuardDuty はログを分析して脅威を検出し、Inspector は EC2 やコンテナイメージなどの脆弱性をスキャンする。Shield は DDoS 攻撃からの保護であり、データの内容は検査しない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 24,
+    "question": "ある企業は、保存データを暗号化するための暗号鍵を一元的に作成・管理し、鍵の利用を IAM で制御したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Certificate Manager（ACM）",
+      "AWS Secrets Manager の自動ローテーション",
+      "AWS Key Management Service（AWS KMS）",
+      "AWS IAM Identity Center の許可セット"
+    ],
+    "correct_answer": "AWS Key Management Service（AWS KMS）",
+    "correct_answer_index": 2,
+    "explanation": "AWS KMS は暗号鍵を作成・管理し、多くの AWS サービスと統合して保存データを暗号化できる。鍵の利用はキーポリシーや IAM で制御する。ACM は SSL/TLS 証明書の管理、Secrets Manager はデータベースのパスワードなどのシークレットの保管とローテーション、IAM Identity Center は複数アカウントへのアクセス管理に使う。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 25,
+    "question": "ある企業は、AWS アカウント作成時に使ったルートユーザーの保護を強化したい。AWS が推奨する対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ルートユーザーを削除し、IAM ユーザーだけでアカウントを使用する",
+      "ルートユーザーの認証情報を運用チーム全員で共有して使用する",
+      "ルートユーザーに MFA を設定し、日常の作業には使用しない",
+      "ルートユーザーのアクセスキーを作成し、自動化処理に使用する"
+    ],
+    "correct_answer": "ルートユーザーに MFA を設定し、日常の作業には使用しない",
+    "correct_answer_index": 2,
+    "explanation": "ルートユーザーはアカウント内のすべての操作ができるため、MFA を有効にし、ルートユーザーが必要な一部のタスク以外では使わないことが推奨される。ルートユーザーのアクセスキーの作成や認証情報の共有はリスクを高める。ルートユーザーはアカウントから削除できないため、厳重に保護して使用を最小限にする。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.3 AWS のアクセス管理機能の特定"
+  },
+  {
+    "question_number": 26,
+    "question": "ある企業は、EC2 上のアプリケーションから S3 にアクセスさせたいが、アクセスキーをサーバーに保存したくない。対応策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "必要な権限を持つ S3 バケットを公開し、認証なしでアクセスさせる",
+      "必要な権限を持つ IAM ユーザーのアクセスキーをコードに埋め込む",
+      "必要な権限を持つ IAM ロールを EC2 インスタンスに割り当てる",
+      "必要な権限をルートユーザーに付与し、その認証情報を使用させる"
+    ],
+    "correct_answer": "必要な権限を持つ IAM ロールを EC2 インスタンスに割り当てる",
+    "correct_answer_index": 2,
+    "explanation": "IAM ロールを EC2 インスタンスに割り当てると、一時的な認証情報が自動で提供され、長期的なアクセスキーを保存せずに AWS サービスへアクセスできる。アクセスキーのコードへの埋め込みは漏えいのリスクが高い。ルートユーザーの利用やバケットの公開は、最小権限の原則に反し、セキュリティ上問題がある。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.3 AWS のアクセス管理機能の特定"
+  },
+  {
+    "question_number": 27,
+    "question": "ある企業は、IAM ユーザーには業務に必要な操作だけを許可し、不要な権限は与えないようにしたい。この考え方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "最小権限の原則",
+      "責任共有の原則",
+      "多層防御の原則",
+      "職務分掌の原則"
+    ],
+    "correct_answer": "最小権限の原則",
+    "correct_answer_index": 0,
+    "explanation": "最小権限の原則とは、タスクの実行に必要な権限だけを付与し、それ以上は与えないという考え方で、IAM のベストプラクティスの中心である。多層防御は複数の層でセキュリティ対策を重ねる考え方、職務分掌は一人に権限を集中させない考え方である。責任共有モデルは AWS と利用者の責任分担を示すもので、権限付与の原則ではない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.3 AWS のアクセス管理機能の特定"
+  },
+  {
+    "question_number": 28,
+    "question": "ある企業は、複数の AWS アカウントへのアクセスを、社内の既存の ID を使って一元的に管理し、シングルサインオンで利用させたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Resource Access Manager",
+      "AWS IAM Identity Center",
+      "Amazon Cognito のユーザープール",
+      "AWS Secrets Manager"
+    ],
+    "correct_answer": "AWS IAM Identity Center",
+    "correct_answer_index": 1,
+    "explanation": "AWS IAM Identity Center は、複数の AWS アカウントやアプリケーションへのアクセスを一元管理し、外部の ID プロバイダーと連携したシングルサインオンを提供する。Cognito は主に自社が開発するアプリケーションのエンドユーザー認証に使う。Secrets Manager はシークレットの保管、Resource Access Manager はリソースのアカウント間共有に使う。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.3 AWS のアクセス管理機能の特定"
+  },
+  {
+    "question_number": 29,
+    "question": "ある企業は、VPC フローログや CloudTrail のログを分析し、不審な通信や不正なアクセスの兆候を継続的に検出したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Macie の機密データ検出",
+      "Amazon GuardDuty の脅威検出",
+      "AWS WAF のウェブ ACL ルール",
+      "Amazon Inspector の脆弱性スキャン"
+    ],
+    "correct_answer": "Amazon GuardDuty の脅威検出",
+    "correct_answer_index": 1,
+    "explanation": "Amazon GuardDuty は、CloudTrail のイベント、VPC フローログ、DNS ログなどを分析し、不審なアクティビティや脅威を継続的に検出するサービスである。Inspector はソフトウェアの脆弱性のスキャン、WAF はウェブアプリケーションへのリクエストのフィルタリング、Macie は S3 内の機密データの検出に使い、ログに基づく脅威検出は行わない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.4 セキュリティのためのコンポーネントとリソースの特定"
+  },
+  {
+    "question_number": 30,
+    "question": "ある企業は、ウェブアプリケーションへの SQL インジェクションやクロスサイトスクリプティングなどの攻撃をブロックしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon GuardDuty の脅威検出",
+      "AWS WAF のウェブ ACL ルール",
+      "AWS Firewall Manager のポリシー",
+      "AWS Shield Standard の DDoS 保護"
+    ],
+    "correct_answer": "AWS WAF のウェブ ACL ルール",
+    "correct_answer_index": 1,
+    "explanation": "AWS WAF は、CloudFront や Application Load Balancer などに対するウェブリクエストを、ルールに基づいて許可・ブロックし、SQL インジェクションや XSS などの攻撃を防ぐ。Shield Standard は主にネットワーク層やトランスポート層の DDoS 攻撃からの保護である。GuardDuty は脅威の検出で、リクエストを遮断しない。Firewall Manager は複数アカウントのルールの一元管理に使う。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.4 セキュリティのためのコンポーネントとリソースの特定"
+  },
+  {
+    "question_number": 31,
+    "question": "ある企業は、EC2 インスタンスやコンテナイメージにソフトウェアの既知の脆弱性がないかを自動でスキャンしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Detective",
+      "AWS Trusted Advisor",
+      "Amazon Inspector",
+      "AWS Security Hub"
+    ],
+    "correct_answer": "Amazon Inspector",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Inspector は、EC2 インスタンス、Amazon ECR のコンテナイメージ、Lambda 関数などを対象に、ソフトウェアの既知の脆弱性や意図しないネットワーク到達性を自動でスキャンする。Detective はセキュリティ問題の原因調査、Security Hub は検出結果の集約と評価に使う。Trusted Advisor はベストプラクティスに基づく推奨であり、脆弱性のスキャンは行わない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.4 セキュリティのためのコンポーネントとリソースの特定"
+  },
+  {
+    "question_number": 32,
+    "question": "ある企業は、GuardDuty や Inspector などの複数のセキュリティサービスの検出結果を一か所に集約し、ベストプラクティスへの準拠状況も確認したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon CloudWatch",
+      "AWS Security Hub",
+      "Amazon Detective",
+      "AWS Config"
+    ],
+    "correct_answer": "AWS Security Hub",
+    "correct_answer_index": 1,
+    "explanation": "AWS Security Hub は、GuardDuty、Inspector、Macie などの検出結果を集約し、セキュリティのベストプラクティスや業界標準に基づくチェックで準拠状況を確認できる。Detective は検出結果の根本原因の調査に使う。Config はリソース設定の記録と評価、CloudWatch はメトリクスとログの監視であり、セキュリティの検出結果の集約を主目的としない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.4 セキュリティのためのコンポーネントとリソースの特定"
+  },
+  {
+    "question_number": 33,
+    "question": "ある企業は、VPC やデータベースなどの AWS リソースをテンプレートで定義し、同じ構成を複数の環境に繰り返しデプロイしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS CodeArtifact",
+      "AWS CloudFormation",
+      "AWS Systems Manager",
+      "AWS Elastic Beanstalk"
+    ],
+    "correct_answer": "AWS CloudFormation",
+    "correct_answer_index": 1,
+    "explanation": "AWS CloudFormation は、リソースをテンプレート（JSON または YAML）で定義し、インフラストラクチャをコードとして繰り返しプロビジョニングできるサービスである。Elastic Beanstalk はアプリケーションのデプロイと環境管理を簡素化するが、任意のリソース構成の定義が主目的ではない。Systems Manager は運用管理、CodeArtifact はパッケージ管理に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.1 AWS でのデプロイと運用の方法の定義"
+  },
+  {
+    "question_number": 34,
+    "question": "ある開発者は、AWS のサービスをスクリプトから操作し、定型作業をコマンドで自動化したい。利用する手段として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Command Line Interface（AWS CLI）",
+      "AWS マネジメントコンソールのダッシュボード",
+      "AWS Health Dashboard のイベント通知",
+      "AWS Artifact のコンプライアンスレポート"
+    ],
+    "correct_answer": "AWS Command Line Interface（AWS CLI）",
+    "correct_answer_index": 0,
+    "explanation": "AWS CLI は、コマンドラインから AWS のサービスを操作でき、シェルスクリプトなどに組み込んで定型作業を自動化できる。マネジメントコンソールはウェブブラウザでの対話的な操作が中心で、スクリプトによる自動化には向かない。Artifact はコンプライアンスレポートの入手、Health Dashboard は AWS のサービスの状態確認に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.1 AWS でのデプロイと運用の方法の定義"
+  },
+  {
+    "question_number": 35,
+    "question": "ある企業は、データセンター単位の障害が起きてもアプリケーションを継続させたい。同じリージョン内で取るべき構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "1つのアベイラビリティーゾーン内で大きなインスタンスタイプにする",
+      "複数のエッジロケーションに EC2 インスタンスを分散して配置する",
+      "複数のアベイラビリティーゾーンに EC2 インスタンスを分散配置する",
+      "1つのアベイラビリティーゾーン内で EC2 インスタンスを複数台にする"
+    ],
+    "correct_answer": "複数のアベイラビリティーゾーンに EC2 インスタンスを分散配置する",
+    "correct_answer_index": 2,
+    "explanation": "アベイラビリティーゾーン（AZ）は、リージョン内で電源やネットワークが独立した1つ以上のデータセンター群である。複数の AZ に分散すれば、1つの AZ の障害があっても稼働を継続できる。同じ AZ 内での台数増加やサイズ変更では AZ 障害に耐えられない。エッジロケーションは CloudFront などの配信用で、EC2 を配置する場所ではない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.2 AWS グローバルインフラストラクチャの定義"
+  },
+  {
+    "question_number": 36,
+    "question": "ある企業は、ある国の法令によりデータをその国の中に保存する必要がある。AWS でこの要件に対応する際に考慮すべきこととして、最も適切なものを一つ選べ。",
+    "choices": [
+      "データを保存するエッジロケーションを選び、所在地を管理する",
+      "データを保存するアベイラビリティーゾーンの数を増やして管理する",
+      "データを保存する場所は AWS が自動で決めるため、管理は不要とする",
+      "データを保存するリージョンを選択し、データの所在地を管理する"
+    ],
+    "correct_answer": "データを保存するリージョンを選択し、データの所在地を管理する",
+    "correct_answer_index": 3,
+    "explanation": "AWS では、利用者がリージョンを選択してデータを保存し、利用者が明示的に移さない限りデータは選択したリージョンに留まる。そのため、データの所在地に関する要件はリージョンの選択で対応する。エッジロケーションはコンテンツ配信用のキャッシュ拠点であり、AZ の数を増やしても所在国の要件には関係しない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.2 AWS グローバルインフラストラクチャの定義"
+  },
+  {
+    "question_number": 37,
+    "question": "ある企業は、世界中のユーザーに静的コンテンツを低レイテンシーで配信したい。AWS のグローバルインフラストラクチャのうち、キャッシュを利用して配信を高速化する拠点として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon CloudFront のエッジロケーション",
+      "リージョン内のアベイラビリティーゾーン",
+      "オンプレミスに置く AWS Outposts",
+      "大都市の近くにある AWS Local Zones"
+    ],
+    "correct_answer": "Amazon CloudFront のエッジロケーション",
+    "correct_answer_index": 0,
+    "explanation": "エッジロケーションは、Amazon CloudFront などがコンテンツをキャッシュしてユーザーの近くから配信するための拠点で、リージョンよりも多くの場所に存在する。アベイラビリティーゾーンはリージョン内のデータセンター群である。Outposts はオンプレミスに AWS のインフラを置くサービス、Local Zones は大都市の近くでコンピューティングを提供する拡張である。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.2 AWS グローバルインフラストラクチャの定義"
+  },
+  {
+    "question_number": 38,
+    "question": "ある企業は、S3 にファイルがアップロードされたときだけ短時間の処理を実行したい。サーバーの管理はしたくない。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon EC2 の仮想サーバー",
+      "AWS Batch のバッチジョブ",
+      "Amazon Lightsail の仮想サーバー",
+      "AWS Lambda のサーバーレス関数"
+    ],
+    "correct_answer": "AWS Lambda のサーバーレス関数",
+    "correct_answer_index": 3,
+    "explanation": "AWS Lambda は、イベントに応じてコードを実行するサーバーレスのコンピューティングサービスで、S3 へのアップロードなどをトリガーにでき、サーバーの管理は不要である。EC2 や Lightsail は仮想サーバーを利用者が管理する必要がある。AWS Batch は大規模なバッチジョブの実行に向き、イベントごとの短時間の処理には Lambda のほうが適している。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.3 AWS コンピューティングサービスの特定"
+  },
+  {
+    "question_number": 39,
+    "question": "ある企業は、コンテナ化したアプリケーションを実行したいが、コンテナを動かすサーバーやクラスターの容量を管理したくない。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon ECR にイメージを保存して直接実行する",
+      "AWS Elastic Beanstalk の EC2 環境で実行する",
+      "Amazon EC2 に Docker を導入して手動で実行する",
+      "AWS Fargate で Amazon ECS のタスクを実行する"
+    ],
+    "correct_answer": "AWS Fargate で Amazon ECS のタスクを実行する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Fargate は、Amazon ECS や Amazon EKS で使えるサーバーレスのコンテナ実行環境で、サーバーやクラスターの容量を管理せずにコンテナを動かせる。EC2 に Docker を導入する方法はサーバーの管理が必要になる。ECR はコンテナイメージのレジストリであり、イメージを実行する機能はない。Elastic Beanstalk の EC2 環境も基盤のインスタンスが存在する。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.3 AWS コンピューティングサービスの特定"
+  },
+  {
+    "question_number": 40,
+    "question": "ある企業のウェブサイトは、時間帯によってアクセス数が大きく変動する。需要に応じて EC2 インスタンスの台数を自動で増減させたい。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon EC2 Auto Scaling",
+      "AWS Compute Optimizer",
+      "Amazon EC2 の専有ホスト",
+      "Elastic Load Balancing"
+    ],
+    "correct_answer": "Amazon EC2 Auto Scaling",
+    "correct_answer_index": 0,
+    "explanation": "Amazon EC2 Auto Scaling は、需要やスケジュールに応じて EC2 インスタンスの台数を自動で増減させる。Elastic Load Balancing は複数のインスタンスにトラフィックを分散するが、台数自体は増減させない（Auto Scaling と組み合わせて使う）。Compute Optimizer はインスタンスサイズの推奨、専有ホストはライセンス要件などのための物理サーバーの確保に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.3 AWS コンピューティングサービスの特定"
+  },
+  {
+    "question_number": 41,
+    "question": "ある企業は、リレーショナルデータベースを使いたいが、バックアップやパッチ適用などの運用作業を減らしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon ElastiCache のクラスター",
+      "Amazon Redshift のクラスター",
+      "Amazon DynamoDB のテーブル",
+      "Amazon RDS のデータベース"
+    ],
+    "correct_answer": "Amazon RDS のデータベース",
+    "correct_answer_index": 3,
+    "explanation": "Amazon RDS は、MySQL や PostgreSQL などのリレーショナルデータベースを提供するマネージドサービスで、バックアップ、パッチ適用、ハードウェアのプロビジョニングなどを自動化できる。DynamoDB は NoSQL のキーバリューおよびドキュメントデータベースである。ElastiCache はインメモリキャッシュ、Redshift は分析用のデータウェアハウスである。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.4 AWS データベースサービスの特定"
+  },
+  {
+    "question_number": 42,
+    "question": "あるゲーム会社は、大量のユーザーのセッション情報をキーで読み書きし、規模にかかわらず一桁ミリ秒の応答性能を得たい。サーバー管理は不要にしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Neptune",
+      "Amazon Aurora",
+      "Amazon DynamoDB",
+      "Amazon DocumentDB"
+    ],
+    "correct_answer": "Amazon DynamoDB",
+    "correct_answer_index": 2,
+    "explanation": "Amazon DynamoDB は、サーバーレスのフルマネージドな NoSQL データベースで、規模にかかわらず一桁ミリ秒のパフォーマンスを提供し、キーによる大量の読み書きに適している。Aurora はリレーショナルデータベース、Neptune はグラフデータベース、DocumentDB は MongoDB 互換のドキュメントデータベースであり、キーバリュー型の要件には DynamoDB が最も適している。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.4 AWS データベースサービスの特定"
+  },
+  {
+    "question_number": 43,
+    "question": "ある企業は、オンプレミスの Oracle データベースを、停止時間を最小限にしながら Amazon Aurora PostgreSQL へ移行したい。移行に使うサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Transfer Family の SFTP サーバー",
+      "AWS DataSync のファイル転送タスク",
+      "AWS Database Migration Service",
+      "AWS Application Migration Service"
+    ],
+    "correct_answer": "AWS Database Migration Service",
+    "correct_answer_index": 2,
+    "explanation": "AWS Database Migration Service（AWS DMS）は、移行中もソースデータベースを稼働させたままデータを移行でき、異なるエンジン間の移行にも対応する。スキーマの変換には AWS SCT などを併用する。Application Migration Service はサーバー全体のリホスト、DataSync はファイルの転送、Transfer Family は SFTP などによるファイル転送に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.4 AWS データベースサービスの特定"
+  },
+  {
+    "question_number": 44,
+    "question": "ある企業は、VPC 内のウェブサーバーはインターネットから到達できるようにし、データベースはインターネットから直接到達できないようにしたい。構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ウェブサーバーをプライベートサブネット、データベースをパブリックサブネットに置く",
+      "ウェブサーバーとデータベースを同じパブリックサブネットに置き、ACL で制御する",
+      "ウェブサーバーとデータベースを別々のリージョンに置き、インターネット経由で接続する",
+      "ウェブサーバーをパブリックサブネット、データベースをプライベートサブネットに置く"
+    ],
+    "correct_answer": "ウェブサーバーをパブリックサブネット、データベースをプライベートサブネットに置く",
+    "correct_answer_index": 3,
+    "explanation": "インターネットゲートウェイへのルートを持つパブリックサブネットにウェブサーバーを、そのルートを持たないプライベートサブネットにデータベースを配置するのが基本的な構成である。データベースをパブリックサブネットに置くと、直接到達できる経路が生じやすい。リージョンを分けてインターネット経由で接続するのは不要に複雑で、安全性も下がる。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.5 AWS ネットワークサービスの特定"
+  },
+  {
+    "question_number": 45,
+    "question": "ある企業は、オンプレミスのデータセンターと AWS を、インターネットを経由しない専用のネットワーク接続で結び、安定した帯域を確保したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Site-to-Site VPN",
+      "AWS Direct Connect",
+      "AWS Global Accelerator",
+      "Amazon CloudFront"
+    ],
+    "correct_answer": "AWS Direct Connect",
+    "correct_answer_index": 1,
+    "explanation": "AWS Direct Connect は、オンプレミスと AWS をインターネットを経由しない専用線で接続し、安定した帯域と一貫したネットワーク性能を得られる。Site-to-Site VPN はインターネット上に暗号化されたトンネルを張る方式で、短期間で導入できるが専用線ではない。CloudFront はコンテンツ配信、Global Accelerator はユーザーからアプリケーションへの経路の最適化に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.5 AWS ネットワークサービスの特定"
+  },
+  {
+    "question_number": 46,
+    "question": "ある企業は、独自ドメインの名前解決を AWS で行い、ヘルスチェックの結果に応じて正常なエンドポイントへトラフィックを振り分けたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Elastic Load Balancing",
+      "AWS Transit Gateway",
+      "Amazon Route 53",
+      "Amazon API Gateway"
+    ],
+    "correct_answer": "Amazon Route 53",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Route 53 は、DNS サービスであり、ドメインの登録、名前解決、ヘルスチェックに基づくフェイルオーバーなどのルーティングポリシーを提供する。API Gateway は API の作成と公開、Elastic Load Balancing はリージョン内でターゲット間に負荷を分散する。Transit Gateway は複数の VPC とオンプレミスを接続するハブであり、DNS の名前解決は行わない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.5 AWS ネットワークサービスの特定"
+  },
+  {
+    "question_number": 47,
+    "question": "ある企業は、法令で長期保存が求められるが、ほとんど参照しないアーカイブデータを最小限のコストで保存したい。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon S3 Standard クラス",
+      "Amazon S3 Glacier Deep Archive クラス",
+      "Amazon EFS の標準ストレージクラス",
+      "Amazon EBS の汎用 SSD ボリューム"
+    ],
+    "correct_answer": "Amazon S3 Glacier Deep Archive クラス",
+    "correct_answer_index": 1,
+    "explanation": "S3 Glacier Deep Archive は、S3 のストレージクラスの中で最も低コストで、めったにアクセスしない長期保存データ向けである。取り出しには時間がかかるが、アーカイブ用途には適している。S3 Standard は頻繁にアクセスするデータ向けで割高になる。EBS は EC2 に接続するブロックストレージ、EFS は共有ファイルシステムで、長期アーカイブには向かない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.6 AWS ストレージサービスの特定"
+  },
+  {
+    "question_number": 48,
+    "question": "ある企業は、複数の Linux の EC2 インスタンスから同時にマウントして共有できるファイルシステムが必要である。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Elastic File System（Amazon EFS）",
+      "Amazon Elastic Block Store（Amazon EBS）",
+      "Amazon EC2 のインスタンスストアボリューム",
+      "Amazon S3 Glacier Flexible Retrieval"
+    ],
+    "correct_answer": "Amazon Elastic File System（Amazon EFS）",
+    "correct_answer_index": 0,
+    "explanation": "Amazon EFS は、複数の Linux の EC2 インスタンスから同時にマウントできるフルマネージドの共有ファイルシステムで、容量は自動で伸縮する。EBS は通常1つのインスタンスに接続して使うブロックストレージである。インスタンスストアはインスタンスに紐づく一時的なストレージで、停止すると失われる。S3 Glacier はアーカイブ用のオブジェクトストレージである。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.6 AWS ストレージサービスの特定"
+  },
+  {
+    "question_number": 49,
+    "question": "ある企業は、S3 のデータのアクセス頻度が予測できないため、取り出し料金を気にせず、アクセスパターンに応じて自動でコストを最適化したい。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon S3 Glacier Instant Retrieval ストレージクラス",
+      "Amazon S3 Standard-IA ストレージクラス",
+      "Amazon S3 One Zone-IA ストレージクラス",
+      "Amazon S3 Intelligent-Tiering ストレージクラス"
+    ],
+    "correct_answer": "Amazon S3 Intelligent-Tiering ストレージクラス",
+    "correct_answer_index": 3,
+    "explanation": "S3 Intelligent-Tiering は、アクセスパターンを監視し、アクセス頻度に応じてオブジェクトを自動で適切な階層へ移動させるストレージクラスで、取り出し料金はかからない。アクセス頻度が不明または変化するデータに適している。Standard-IA や One Zone-IA、Glacier Instant Retrieval は低頻度アクセス向けで、取り出し料金が発生する。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.6 AWS ストレージサービスの特定"
+  },
+  {
+    "question_number": 50,
+    "question": "ある企業は、機械学習の専門知識がなくても、画像や動画に写っている物体や顔を検出する機能をアプリケーションに組み込みたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Comprehend",
+      "Amazon Rekognition",
+      "Amazon Polly",
+      "Amazon Transcribe"
+    ],
+    "correct_answer": "Amazon Rekognition",
+    "correct_answer_index": 1,
+    "explanation": "Amazon Rekognition は、事前学習済みのモデルを使って、画像や動画から物体、人物、テキスト、顔などを検出・分析するサービスである。Comprehend はテキストから感情やエンティティを抽出する自然言語処理、Transcribe は音声をテキストに変換する音声認識、Polly はテキストを音声に変換する音声合成のサービスである。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.7 AWS の AI/ML サービスと分析サービスの特定"
+  },
+  {
+    "question_number": 51,
+    "question": "ある企業は、S3 に保存したログデータに対して、サーバーを用意せずに標準 SQL でアドホックに分析したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Redshift",
+      "Amazon Kinesis",
+      "Amazon EMR",
+      "Amazon Athena"
+    ],
+    "correct_answer": "Amazon Athena",
+    "correct_answer_index": 3,
+    "explanation": "Amazon Athena は、S3 に保存されたデータに対して標準 SQL でクエリを実行できるサーバーレスの分析サービスで、インフラの管理は不要で、スキャンしたデータ量に応じて課金される。Redshift はデータウェアハウスで、データのロードやクラスターの管理が伴う。EMR は Spark などのビッグデータ処理基盤、Kinesis はストリーミングデータの収集と処理に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.7 AWS の AI/ML サービスと分析サービスの特定"
+  },
+  {
+    "question_number": 52,
+    "question": "ある企業は、注文処理システムのコンポーネント間で、メッセージを一時的に保持して非同期にやり取りさせ、処理側が停止してもメッセージを失わないようにしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Step Functions のワークフロー",
+      "Amazon SNS のトピック",
+      "Amazon SQS の標準キュー",
+      "Amazon SES のメール送信"
+    ],
+    "correct_answer": "Amazon SQS の標準キュー",
+    "correct_answer_index": 2,
+    "explanation": "Amazon SQS は、フルマネージドのメッセージキューで、メッセージをキューに保持し、受信側が処理できるときに取り出せるため、コンポーネントを疎結合にできる。SNS は複数の購読者へのプッシュ型の通知（発行・購読）に使い、メッセージを保持して後から取り出す用途には SQS が適する。SES はメール送信、Step Functions は複数ステップの処理の調整に使う。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.8 その他の対象カテゴリのサービスの特定"
+  },
+  {
+    "question_number": 53,
+    "question": "ある企業は、今後3年間ほぼ一定の負荷で稼働し続ける EC2 のワークロードについて、オンデマンドよりコストを下げたい。購入オプションとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "中断の可能性がある EC2 スポットインスタンスを利用する",
+      "EC2 専有ホストを使い、物理サーバーを専有して利用する",
+      "1年または3年の利用を約束する Savings Plans を購入する",
+      "EC2 オンデマンドインスタンスを使い、時間単位で支払う"
+    ],
+    "correct_answer": "1年または3年の利用を約束する Savings Plans を購入する",
+    "correct_answer_index": 2,
+    "explanation": "長期間一定の負荷で稼働するワークロードには、1年または3年の一定の利用量を約束することで割引を受けられる Savings Plans（またはリザーブドインスタンス）が適している。スポットインスタンスは大幅に安いが中断される可能性があり、常時稼働が必要な処理には向かない。オンデマンドは柔軟だが割引がない。専有ホストは主にライセンスやコンプライアンス要件のために使う。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.1 AWS の料金モデルの比較"
+  },
+  {
+    "question_number": 54,
+    "question": "ある研究機関は、中断されても再実行できる大量のバッチ計算を、できるだけ低いコストで処理したい。EC2 の購入オプションとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "スポットインスタンス",
+      "専有インスタンス",
+      "オンデマンドキャパシティ予約",
+      "オンデマンドインスタンス"
+    ],
+    "correct_answer": "スポットインスタンス",
+    "correct_answer_index": 0,
+    "explanation": "スポットインスタンスは、AWS の未使用の EC2 キャパシティをオンデマンドより大幅に安く利用できる購入オプションである。AWS がキャパシティを必要とすると中断されることがあるため、中断に耐えられるバッチ処理などに適している。オンデマンドや専有インスタンスは中断されないが割高であり、キャパシティ予約は容量の確保が目的で割引の仕組みではない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.1 AWS の料金モデルの比較"
+  },
+  {
+    "question_number": 55,
+    "question": "AWS のデータ転送料金に関する一般的な説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "インターネットから AWS へのインバウンドのデータ転送は、通常は無料である",
+      "すべてのデータ転送は方向に関係なく、同じ単価で一律に課金される",
+      "同じリージョン内のデータ転送は、どの経路であっても常に有料である",
+      "AWS からインターネットへのアウトバウンドのデータ転送は、常に無料である"
+    ],
+    "correct_answer": "インターネットから AWS へのインバウンドのデータ転送は、通常は無料である",
+    "correct_answer_index": 0,
+    "explanation": "AWS では一般に、インターネットから AWS へのインバウンドのデータ転送は無料で、AWS からインターネットへのアウトバウンドのデータ転送には料金がかかる。アウトバウンドが常に無料という説明や、方向に関係なく一律という説明は誤りである。リージョン内の転送も、経路や AZ をまたぐかどうかによって料金の有無が異なり、常に有料ではない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.1 AWS の料金モデルの比較"
+  },
+  {
+    "question_number": 56,
+    "question": "ある企業は、AWS の月額費用が設定した金額を超えそうになったときに、担当者へ通知を送りたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Trusted Advisor の推奨事項",
+      "AWS Cost Explorer のコスト分析",
+      "AWS Pricing Calculator の見積もり",
+      "AWS Budgets の予算アラート"
+    ],
+    "correct_answer": "AWS Budgets の予算アラート",
+    "correct_answer_index": 3,
+    "explanation": "AWS Budgets は、コストや使用量の予算を設定し、実績値や予測値がしきい値を超えたときにメールなどで通知できる。Cost Explorer は過去のコストの可視化と分析、将来の予測に使うが、予算超過の通知が主機能ではない。料金見積りツール（AWS Pricing Calculator）は利用前の見積もり、Trusted Advisor はベストプラクティスに基づく推奨に使う。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.2 請求、予算、コスト管理のためのリソースの理解"
+  },
+  {
+    "question_number": 57,
+    "question": "ある企業は、AWS を使い始める前に、想定する構成の月額費用を見積もって社内の稟議に添付したい。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Billing Conductor",
+      "AWS Pricing Calculator",
+      "AWS Cost and Usage Report",
+      "AWS Cost Explorer"
+    ],
+    "correct_answer": "AWS Pricing Calculator",
+    "correct_answer_index": 1,
+    "explanation": "AWS Pricing Calculator は、利用予定の AWS サービスと構成を入力して費用を見積もるツールで、AWS の利用開始前でも使える。Cost Explorer やコストと使用状況レポート（CUR）は、実際に発生した利用実績を分析するためのもので、利用前の見積もりには使えない。Billing Conductor は請求データのグループ化やカスタム料金の設定に使う。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.2 請求、予算、コスト管理のためのリソースの理解"
+  },
+  {
+    "question_number": 58,
+    "question": "ある企業は、複数の AWS アカウントの請求を一つにまとめ、合算した使用量に基づくボリューム割引を受けたい。利用するものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Budgets のアカウント別の予算アラートと通知設定",
+      "AWS Organizations の一括請求（コンソリデーティッドビリング）",
+      "AWS Cost Explorer のアカウント別のコスト分析レポート",
+      "AWS Resource Groups のタグによるリソースのグループ化"
+    ],
+    "correct_answer": "AWS Organizations の一括請求（コンソリデーティッドビリング）",
+    "correct_answer_index": 1,
+    "explanation": "AWS Organizations の一括請求を使うと、組織内の複数アカウントの請求を管理アカウントでまとめて支払え、使用量を合算して料金の階層やボリューム割引が適用される。Cost Explorer や Budgets はコストの分析や通知に使うが、請求自体を統合する機能ではない。Resource Groups はリソースの整理に使い、請求の統合には関係しない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.2 請求、予算、コスト管理のためのリソースの理解"
+  },
+  {
+    "question_number": 59,
+    "question": "ある企業は、本番環境で重大な障害が起きたときに迅速な技術支援を受けたいうえ、テクニカルアカウントマネージャー（TAM）による継続的な支援も求めている。選ぶべきサポートプランとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS デベロッパーサポート",
+      "AWS エンタープライズサポート",
+      "AWS ベーシックサポート",
+      "AWS ビジネスサポート"
+    ],
+    "correct_answer": "AWS エンタープライズサポート",
+    "correct_answer_index": 1,
+    "explanation": "テクニカルアカウントマネージャー（TAM）が割り当てられるのはエンタープライズサポート（およびエンタープライズ On-Ramp）で、ビジネスクリティカルなワークロードへの迅速な対応も受けられる。ビジネスサポートやデベロッパーサポートには担当の TAM は含まれない。ベーシックサポートでは技術的なケースの起票自体ができない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.3 技術リソースと AWS サポートオプションの特定"
+  },
+  {
+    "question_number": 60,
+    "question": "ある企業は、AWS の専門家と協力して大規模な移行プロジェクトを進めたいが、社内には十分なスキルがない。支援を受ける方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS パートナーネットワーク（APN）のパートナーや AWS Professional Services に依頼する",
+      "AWS Trusted Advisor の推奨事項を確認し、その内容だけで移行計画を作成する",
+      "AWS re:Post に質問を投稿し、コミュニティの回答だけでプロジェクトを進める",
+      "AWS Health Dashboard の通知を確認し、その内容だけで移行作業を実施する"
+    ],
+    "correct_answer": "AWS パートナーネットワーク（APN）のパートナーや AWS Professional Services に依頼する",
+    "correct_answer_index": 0,
+    "explanation": "大規模な移行など専門的な支援が必要な場合は、AWS パートナーネットワーク（APN）のコンサルティングパートナーや AWS Professional Services に依頼できる。re:Post はコミュニティによる Q&A で、プロジェクト全体の支援は期待できない。Trusted Advisor はベストプラクティスの推奨、Health Dashboard は AWS のサービスの状態とイベントの通知を提供するもので、移行の実行支援ではない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.3 技術リソースと AWS サポートオプションの特定"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "クラウドの概念": "cat-d1",
+    "セキュリティとコンプライアンス": "cat-d2",
+    "クラウドテクノロジーとサービス": "cat-d3",
+    "請求、料金、およびサポート": "cat-d4"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>

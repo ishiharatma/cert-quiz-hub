@@ -1,0 +1,1844 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Security - Specialty (SCS-C03) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #b0213a;
+    --accent-dark: #7a1428;
+    --accent-tint: #fdecef;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #fdeee3; color: #a04000; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fdf6dc; color: #8a6d00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #116466; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>AWS Certified Security - Specialty (SCS-C03) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/aws-scs-c03/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="検出">第1分野：検出</option>
+          <option value="インシデント対応">第2分野：インシデント対応</option>
+          <option value="インフラストラクチャのセキュリティ">第3分野：インフラストラクチャのセキュリティ</option>
+          <option value="アイデンティティとアクセス管理">第4分野：アイデンティティとアクセス管理</option>
+          <option value="データ保護">第5分野：データ保護</option>
+          <option value="セキュリティの基盤とガバナンス">第6分野：セキュリティの基盤とガバナンス</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  AWS Certified Security - Specialty (SCS-C03) の学習用・非公式の想定問題集です。AWS 公式の試験問題・練習問題を転載したものではありません。内容の正確性には配慮していますが、AWS 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "ある企業は AWS Organizations で 40 以上のアカウントを運用しており、今後もアカウントが増える予定である。すべての既存アカウントと新規アカウントで Amazon GuardDuty を確実に有効化し、結果を一元的に確認したい。運用負荷を最小にする方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "GuardDuty の委任管理者アカウントを指定し、組織メンバーの自動有効化を設定する",
+      "各アカウントで GuardDuty を個別に有効化し、結果を S3 に手動で集約する",
+      "管理アカウントで CloudTrail を有効化し、GuardDuty の代わりに分析させる",
+      "AWS Config ルールで GuardDuty の有効化状態を検出し、通知だけを行う"
+    ],
+    "correct_answer": "GuardDuty の委任管理者アカウントを指定し、組織メンバーの自動有効化を設定する",
+    "correct_answer_index": 0,
+    "explanation": "GuardDuty は Organizations と統合でき、委任管理者アカウントから組織メンバーを一括管理し、新規アカウントの自動有効化も設定できる。結果も委任管理者で一元的に確認できる。個別有効化は新規アカウントで漏れが生じやすい。Config ルールは状態を検出するだけで有効化はしないため、要件を満たさない。",
+    "major_category": "検出",
+    "category": "1.1 監視とアラートの設計と実装"
+  },
+  {
+    "question_number": 2,
+    "question": "セキュリティチームは、ルートユーザーで AWS マネジメントコンソールにサインインされた場合に、ほぼリアルタイムで担当者へ通知を受けたい。追加の開発を最小にする仕組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudTrail ログを Athena で毎日クエリし、結果をメールで送信する",
+      "EventBridge ルールでルートユーザーのサインインイベントを検知し SNS で通知する",
+      "IAM 認証情報レポートを毎時生成し、最終サインイン日時を比較する",
+      "Trusted Advisor のチェック結果を週次で確認し、担当者に共有する"
+    ],
+    "correct_answer": "EventBridge ルールでルートユーザーのサインインイベントを検知し SNS で通知する",
+    "correct_answer_index": 1,
+    "explanation": "コンソールへのサインインは CloudTrail に ConsoleLogin イベントとして記録され、EventBridge ルールで userIdentity の type が Root のイベントに一致させて SNS に送れば、ほぼリアルタイムに通知できる。Athena の日次クエリや認証情報レポートの比較はバッチ処理であり即時性がない。Trusted Advisor の週次確認も通知の要件を満たさない。",
+    "major_category": "検出",
+    "category": "1.1 監視とアラートの設計と実装"
+  },
+  {
+    "question_number": 3,
+    "question": "ある企業は複数リージョンで AWS Security Hub を有効化しているが、担当者はリージョンを切り替えて結果を確認しており非効率である。1 つのリージョンですべてのリージョンの結果を確認できるようにする方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各リージョンの Security Hub 結果を Lambda で定期的にコピーする",
+      "GuardDuty の結果エクスポート機能で全リージョンの結果を集約する",
+      "Security Hub の集約リージョンを設定し、他リージョンの結果を連携させる",
+      "AWS Config アグリゲーターに Security Hub の結果を取り込ませる"
+    ],
+    "correct_answer": "Security Hub の集約リージョンを設定し、他リージョンの結果を連携させる",
+    "correct_answer_index": 2,
+    "explanation": "Security Hub にはクロスリージョン集約機能があり、集約リージョンを指定すると、連携したリージョンの結果や更新が集約リージョンに反映される。Lambda による独自コピーは開発・運用の負荷が大きい。GuardDuty のエクスポートは GuardDuty の結果のみが対象である。Config アグリゲーターはリソース設定と評価結果を集約する機能で、Security Hub の結果を集約するものではない。",
+    "major_category": "検出",
+    "category": "1.1 監視とアラートの設計と実装"
+  },
+  {
+    "question_number": 4,
+    "question": "監査部門から「CloudTrail のログファイルが S3 に配信された後に変更・削除されていないことを証明できるようにすること」を求められた。この要件を満たす設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 バケットのバージョニングだけを有効化し、変更履歴を目視で確認する",
+      "CloudTrail Insights を有効化し、ログファイルの異常な変更を検知させる",
+      "Amazon Macie でログバケットをスキャンし、改ざんを検出させる",
+      "ログファイルの整合性検証を有効化し、ダイジェストファイルで検証する"
+    ],
+    "correct_answer": "ログファイルの整合性検証を有効化し、ダイジェストファイルで検証する",
+    "correct_answer_index": 3,
+    "explanation": "CloudTrail のログファイルの整合性検証を有効化すると、ハッシュと署名を含むダイジェストファイルが配信され、ログファイルが配信後に変更・削除されたかを検証できる。CloudTrail Insights は API 呼び出し量やエラー率の異常を検知する機能でファイルの改ざんは対象外である。Macie は機密データの検出が目的であり、改ざんの証明には使えない。",
+    "major_category": "検出",
+    "category": "1.2 ログ記録ソリューションの設計と実装"
+  },
+  {
+    "question_number": 5,
+    "question": "ある企業は、機密データを保存した S3 バケットに対して、誰がいつどのオブジェクトを GetObject したかを CloudTrail で追跡したい。現在の証跡は既定の設定のままである。必要な対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "証跡で S3 のデータイベントを有効化し、オブジェクト単位の操作を記録する",
+      "証跡で管理イベントの読み取りを有効化し、GetObject を記録する",
+      "S3 バケットのイベント通知を設定し、GetObject を CloudTrail に送る",
+      "CloudTrail Insights を有効化し、オブジェクト単位の操作を記録する"
+    ],
+    "correct_answer": "証跡で S3 のデータイベントを有効化し、オブジェクト単位の操作を記録する",
+    "correct_answer_index": 0,
+    "explanation": "CloudTrail の証跡は既定では管理イベントのみを記録し、GetObject のような S3 のオブジェクトレベル操作はデータイベントとして別途有効化する必要がある。管理イベントの読み取りを有効化してもデータイベントは記録されない。S3 イベント通知は CloudTrail へ記録を送る仕組みではない。Insights は異常な API 活動の検出機能である。",
+    "major_category": "検出",
+    "category": "1.2 ログ記録ソリューションの設計と実装"
+  },
+  {
+    "question_number": 6,
+    "question": "運用チームは、特定の EC2 インスタンスへの接続がセキュリティグループやネットワーク ACL によって拒否されているかどうかを確認したい。調査に使う情報源として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudTrail のネットワーク関連イベントを抽出して確認する",
+      "VPC フローログを有効化し、REJECT のレコードを確認する",
+      "Route 53 Resolver クエリログを有効化して接続結果を確認する",
+      "AWS Config の設定履歴でセキュリティグループの変更を確認する"
+    ],
+    "correct_answer": "VPC フローログを有効化し、REJECT のレコードを確認する",
+    "correct_answer_index": 1,
+    "explanation": "VPC フローログはネットワークインターフェイスを通過する IP トラフィックの情報を記録し、各レコードに ACCEPT または REJECT のアクションが含まれるため、拒否された通信を確認できる。CloudTrail は API 呼び出しの記録であり、パケットの許可・拒否は記録しない。Resolver クエリログは DNS クエリの記録である。Config は設定変更の履歴であり、実際の通信結果はわからない。",
+    "major_category": "検出",
+    "category": "1.2 ログ記録ソリューションの設計と実装"
+  },
+  {
+    "question_number": 7,
+    "question": "ある企業は、組織内の全アカウントの CloudTrail、VPC フローログ、Security Hub の結果などを共通の形式で長期保管し、SQL で横断分析したい。独自のログ変換処理は作りたくない。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudWatch Logs に全ログを集約し、保持期間を無期限に設定する",
+      "各アカウントの S3 にログを保存し、アカウントごとに Athena で分析する",
+      "Amazon Security Lake を使い、OCSF 形式で S3 に集約して分析する",
+      "Security Hub の結果だけを保存し、ログの代わりとして分析に使う"
+    ],
+    "correct_answer": "Amazon Security Lake を使い、OCSF 形式で S3 に集約して分析する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Security Lake は AWS のログやセキュリティ結果を OCSF（Open Cybersecurity Schema Framework）形式に正規化し、自社アカウントの S3 に集約する。Athena などで横断的に分析でき、独自の変換処理が不要である。アカウントごとの分析では横断分析にならない。Security Hub の結果だけではフローログなどの生ログの代わりにならない。",
+    "major_category": "検出",
+    "category": "1.2 ログ記録ソリューションの設計と実装"
+  },
+  {
+    "question_number": 8,
+    "question": "CloudTrail の証跡は以前は正常にログを S3 バケットへ配信していたが、担当者がバケットポリシーを書き換えた直後から配信が失敗するようになった。最も可能性の高い原因として、最も適切なものを一つ選べ。",
+    "choices": [
+      "証跡の IAM ロールに s3:PutObject を付与していないことが原因である",
+      "S3 バケットのバージョニングが無効化されたことが原因である",
+      "CloudTrail Insights が無効化されたことが原因である",
+      "バケットポリシーで CloudTrail サービスの書き込み許可が消えたことが原因である"
+    ],
+    "correct_answer": "バケットポリシーで CloudTrail サービスの書き込み許可が消えたことが原因である",
+    "correct_answer_index": 3,
+    "explanation": "CloudTrail は S3 バケットへの配信に IAM ロールではなくバケットポリシーを使い、cloudtrail.amazonaws.com に s3:PutObject などを許可する記述が必要である。書き換えでこの許可が消えると配信が失敗する。証跡の IAM ロールは CloudWatch Logs への配信で使うもので S3 配信には関係しない。バージョニングや Insights の有無は配信可否に影響しない。",
+    "major_category": "検出",
+    "category": "1.3 監視・ログ記録・アラートのトラブルシューティング"
+  },
+  {
+    "question_number": 9,
+    "question": "GuardDuty の結果を EventBridge ルールで SNS トピックに送信しているが、SNS トピックをカスタマー管理キーで暗号化した後から通知が届かなくなった。原因として、最も適切なものを一つ選べ。",
+    "choices": [
+      "KMS キーポリシーで EventBridge に暗号化に必要な操作を許可していない",
+      "SNS トピックのサブスクリプションが FIFO 形式に設定されていない",
+      "EventBridge ルールが管理アカウントでのみ作成可能な仕様になっている",
+      "SNS トピックの暗号化に AWS 管理キーを使う必要がある仕様になっている"
+    ],
+    "correct_answer": "KMS キーポリシーで EventBridge に暗号化に必要な操作を許可していない",
+    "correct_answer_index": 0,
+    "explanation": "暗号化された SNS トピックに EventBridge から発行するには、KMS キーのキーポリシーで events.amazonaws.com に kms:GenerateDataKey や kms:Decrypt を許可する必要がある。AWS 管理キー（aws/sns）はキーポリシーを編集できないため、むしろこの用途にはカスタマー管理キーを使う。FIFO 設定や管理アカウントの制約は原因ではない。",
+    "major_category": "検出",
+    "category": "1.3 監視・ログ記録・アラートのトラブルシューティング"
+  },
+  {
+    "question_number": 10,
+    "question": "セキュリティチームは、S3 バケット、KMS キー、IAM ロールなどが組織外のプリンシパルからアクセス可能な状態になっていないかを継続的に把握したい。この目的に使うサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Inspector で各リソースのポリシーをスキャンさせる",
+      "IAM Access Analyzer で外部アクセスの分析を有効化する",
+      "Amazon Macie で各リソースのポリシーを分類させる",
+      "GuardDuty で各リソースのポリシーの変更を監視させる"
+    ],
+    "correct_answer": "IAM Access Analyzer で外部アクセスの分析を有効化する",
+    "correct_answer_index": 1,
+    "explanation": "IAM Access Analyzer の外部アクセス分析は、リソースベースのポリシーを論理的に分析し、信頼ゾーン（アカウントまたは組織）の外部からアクセス可能なリソースを結果として報告する。Inspector はソフトウェアの脆弱性やネットワーク到達性の評価が目的である。Macie は S3 の機密データ検出が中心で、各種リソースのポリシー分析は行わない。",
+    "major_category": "検出",
+    "category": "1.1 監視とアラートの設計と実装"
+  },
+  {
+    "question_number": 11,
+    "question": "GuardDuty が、ある EC2 インスタンスから既知の悪意ある IP アドレスへの通信を検出した。セキュリティチームは証拠を保全しつつ被害拡大を防ぎたい。最初に行う対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "インスタンスを直ちに終了し、同じ AMI から新しいインスタンスを起動する",
+      "インスタンスを再起動し、OS のログを確認してから通常運用に戻す",
+      "EBS スナップショットを取得し、通信を遮断するセキュリティグループに変更する",
+      "インスタンスのパブリック IP を解放し、そのまま調査を後日に延期する"
+    ],
+    "correct_answer": "EBS スナップショットを取得し、通信を遮断するセキュリティグループに変更する",
+    "correct_answer_index": 2,
+    "explanation": "侵害が疑われるインスタンスは、調査のために EBS スナップショットで証拠を保全し、インバウンド・アウトバウンドを許可しない隔離用セキュリティグループに変更して封じ込めるのが基本である。終了するとメモリやディスクの証拠が失われる。再起動もメモリ上の痕跡を失い、原因不明のまま運用に戻すことになる。調査の延期は被害拡大を招く。",
+    "major_category": "インシデント対応",
+    "category": "2.2 セキュリティイベントへの対応"
+  },
+  {
+    "question_number": 12,
+    "question": "開発者が IAM ユーザーのアクセスキーを誤ってパブリックな Git リポジトリに公開してしまった。セキュリティチームが取るべき対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM ユーザーを削除し、CloudTrail の調査は行わずに新ユーザーを作成する",
+      "リポジトリを非公開にし、公開されたアクセスキーはそのまま使い続ける",
+      "アクセスキーの最終使用日時を確認し、使用されていなければ何もしない",
+      "アクセスキーを無効化し、そのキーで実行された操作を CloudTrail で調べる"
+    ],
+    "correct_answer": "アクセスキーを無効化し、そのキーで実行された操作を CloudTrail で調べる",
+    "correct_answer_index": 3,
+    "explanation": "漏えいしたアクセスキーは直ちに無効化して悪用を止め、CloudTrail でそのアクセスキー ID による操作を調べて、不正に作成されたリソースや変更がないかを確認する。リポジトリを非公開にしても、すでに第三者に取得されている可能性がある。最終使用日時の確認だけでは今後の悪用を防げない。調査をせずに削除すると被害範囲を把握できない。",
+    "major_category": "インシデント対応",
+    "category": "2.2 セキュリティイベントへの対応"
+  },
+  {
+    "question_number": 13,
+    "question": "EC2 インスタンスに割り当てた IAM ロールの一時認証情報が窃取され、外部から使われている疑いがある。発行済みの一時認証情報をすぐに使えなくする対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ロールのアクティブなセッションを取り消し、発行済みの一時認証情報を無効にする",
+      "ロールの信頼ポリシーを削除し、発行済みの一時認証情報を自動失効させる",
+      "ロールの最大セッション時間を短縮し、発行済みの一時認証情報を失効させる",
+      "ロールにアタッチされたポリシーの説明文を変更し、利用者に注意を促す"
+    ],
+    "correct_answer": "ロールのアクティブなセッションを取り消し、発行済みの一時認証情報を無効にする",
+    "correct_answer_index": 0,
+    "explanation": "IAM コンソールのアクティブセッションの取り消しは、指定時刻より前に発行されたトークンを aws:TokenIssueTime 条件で拒否するポリシーをロールに追加し、発行済みの一時認証情報を無効にする。信頼ポリシーの変更は新たな引き受けを防ぐだけで、発行済みの認証情報は有効期限まで使える。最大セッション時間の変更も発行済みのセッションには影響しない。",
+    "major_category": "インシデント対応",
+    "category": "2.2 セキュリティイベントへの対応"
+  },
+  {
+    "question_number": 14,
+    "question": "セキュリティチームは、GuardDuty が特定の種類の結果を出したときに、該当インスタンスの隔離を人手を介さず即座に実行したい。この自動対応の構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "GuardDuty の結果を毎週 CSV に出力し、担当者が手動で対応する",
+      "GuardDuty の結果を EventBridge で受け、Lambda で自動対応させる",
+      "GuardDuty の結果を CloudTrail に記録させ、Insights で対応させる",
+      "GuardDuty の結果を Inspector に転送し、Inspector で自動対応させる"
+    ],
+    "correct_answer": "GuardDuty の結果を EventBridge で受け、Lambda で自動対応させる",
+    "correct_answer_index": 1,
+    "explanation": "GuardDuty の結果は EventBridge にイベントとして発行されるため、結果タイプなどでフィルタするルールを作り、Lambda や Systems Manager Automation をターゲットにすれば、隔離などの対応を自動化できる。週次の手動対応は即時性がない。CloudTrail Insights は API 活動の異常検知機能で対応を実行しない。Inspector は脆弱性評価のサービスで自動対応の仕組みではない。",
+    "major_category": "インシデント対応",
+    "category": "2.1 インシデント対応計画の設計とテスト"
+  },
+  {
+    "question_number": 15,
+    "question": "ある企業のインシデント対応計画では、インシデント発生時に調査担当者が全アカウントへ迅速にアクセスできることが求められている。この要件を満たす準備として、最も適切なものを一つ選べ。",
+    "choices": [
+      "インシデント発生時に初めて調査用の IAM ユーザーを各アカウントに作成する",
+      "調査担当者全員に管理アカウントのルートユーザー認証情報を共有しておく",
+      "調査用ロールを事前に全アカウントへ展開し、定期的な演習で動作を確認する",
+      "調査用ロールの設計は文書化だけ行い、展開と演習はインシデント後に行う"
+    ],
+    "correct_answer": "調査用ロールを事前に全アカウントへ展開し、定期的な演習で動作を確認する",
+    "correct_answer_index": 2,
+    "explanation": "インシデント対応では、調査用の IAM ロールなどのアクセス手段を事前に全アカウントへ展開し、演習（ゲームデーやシミュレーション）で実際に使えるか確認しておくことが推奨される。発生後に作成すると初動が遅れ、作成作業自体が誤りの原因にもなる。ルートユーザー認証情報の共有は最小権限と追跡性に反する。文書化だけでは機能するか検証できない。",
+    "major_category": "インシデント対応",
+    "category": "2.1 インシデント対応計画の設計とテスト"
+  },
+  {
+    "question_number": 16,
+    "question": "GuardDuty が IAM ロールによる異常な API 呼び出しを検出した。調査担当者は、そのロールや関連する IP アドレスが過去にどのような挙動をしていたかを、関係性とともに時系列で把握したい。使うサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Inspector で関連するリソースの脆弱性一覧を確認する",
+      "AWS Config で関連するリソースの設定変更の履歴だけを確認する",
+      "Amazon Macie で関連するリソースの機密データの有無を確認する",
+      "Amazon Detective で関連するエンティティの挙動を時系列で確認する"
+    ],
+    "correct_answer": "Amazon Detective で関連するエンティティの挙動を時系列で確認する",
+    "correct_answer_index": 3,
+    "explanation": "Amazon Detective は CloudTrail、VPC フローログ、GuardDuty の結果などから行動グラフを自動作成し、IAM ロールや IP アドレスなどのエンティティの関係と挙動を時系列で可視化して調査を支援する。Inspector は脆弱性評価、Macie は機密データ検出のサービスである。Config の設定履歴だけでは API 呼び出しの挙動や関係性を把握できない。",
+    "major_category": "インシデント対応",
+    "category": "2.2 セキュリティイベントへの対応"
+  },
+  {
+    "question_number": 17,
+    "question": "侵害が疑われる EC2 インスタンスの EBS スナップショットを、フォレンジック専用アカウントで分析したい。スナップショットは AWS 管理キー（aws/ebs）で暗号化されている。共有する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "カスタマー管理キーで再暗号化したコピーを作成し、キーとともに共有する",
+      "AWS 管理キーのキーポリシーを編集し、フォレンジックアカウントに許可する",
+      "スナップショットの暗号化を解除してから、フォレンジックアカウントに共有する",
+      "スナップショットをそのまま共有し、フォレンジックアカウントで復号させる"
+    ],
+    "correct_answer": "カスタマー管理キーで再暗号化したコピーを作成し、キーとともに共有する",
+    "correct_answer_index": 0,
+    "explanation": "AWS 管理キーで暗号化されたスナップショットは他アカウントと共有できない。カスタマー管理キーで暗号化したコピーを作成し、スナップショットを共有したうえで、キーポリシーでフォレンジックアカウントにキーの使用を許可する。AWS 管理キーのキーポリシーは編集できない。暗号化済みスナップショットを直接復号して未暗号化にする操作はできない。",
+    "major_category": "インシデント対応",
+    "category": "2.2 セキュリティイベントへの対応"
+  },
+  {
+    "question_number": 18,
+    "question": "ある企業は、インシデント発生時の封じ込め手順を誰が実施しても同じ結果になるようにし、実行履歴も残したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "手順を Wiki に記載し、担当者が毎回コンソールから手作業で実施する",
+      "手順を Systems Manager Automation ランブックとして定義し実行させる",
+      "手順を CloudTrail の証跡に登録し、イベント発生時に実行させる",
+      "手順を AWS Config の適合パックとして定義し、監査だけを行わせる"
+    ],
+    "correct_answer": "手順を Systems Manager Automation ランブックとして定義し実行させる",
+    "correct_answer_index": 1,
+    "explanation": "Systems Manager Automation のランブックは、手順をコードとして定義し、パラメータを与えて一貫した操作を実行でき、実行履歴も記録される。EventBridge と組み合わせれば自動実行も可能である。Wiki と手作業ではばらつきやミスが生じる。CloudTrail は記録のサービスで手順を実行する機能はない。適合パックは準拠状況の評価の仕組みであり、封じ込め手順の実行には向かない。",
+    "major_category": "インシデント対応",
+    "category": "2.1 インシデント対応計画の設計とテスト"
+  },
+  {
+    "question_number": 19,
+    "question": "Application Load Balancer の背後で稼働するウェブアプリケーションが、SQL インジェクションやクロスサイトスクリプティングの攻撃を受けている。アプリケーションを改修せずに攻撃を遮断する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ALB のセキュリティグループで SQL インジェクションを含む通信を拒否する",
+      "ネットワーク ACL で SQL インジェクションを含む通信を拒否する",
+      "ALB に AWS WAF を関連付け、マネージドルールで攻撃を検査・遮断する",
+      "AWS Shield Standard の設定で SQL インジェクションを遮断する"
+    ],
+    "correct_answer": "ALB に AWS WAF を関連付け、マネージドルールで攻撃を検査・遮断する",
+    "correct_answer_index": 2,
+    "explanation": "AWS WAF の Web ACL を ALB に関連付けると、HTTP リクエストの内容を検査でき、SQL インジェクションやクロスサイトスクリプティングに対応したマネージドルールグループで攻撃を遮断できる。セキュリティグループとネットワーク ACL は IP アドレスやポートで制御するもので、リクエストの中身は検査できない。Shield Standard は DDoS 対策でアプリケーション層の攻撃パターンは対象外である。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.1 ネットワークエッジサービスのセキュリティ制御"
+  },
+  {
+    "question_number": 20,
+    "question": "S3 バケットの静的コンテンツを CloudFront 経由で配信している。利用者が S3 に直接アクセスすることを防ぎ、CloudFront 経由のアクセスだけを許可したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 バケットを公開設定にし、CloudFront の IP 範囲だけを許可する",
+      "S3 の静的ウェブサイトホスティングを有効化し、Referer で制限する",
+      "CloudFront の署名付き URL だけを使い、S3 バケットは公開のままにする",
+      "オリジンアクセスコントロールを使い、バケットポリシーで CloudFront に限定する"
+    ],
+    "correct_answer": "オリジンアクセスコントロールを使い、バケットポリシーで CloudFront に限定する",
+    "correct_answer_index": 3,
+    "explanation": "オリジンアクセスコントロール（OAC）を設定すると CloudFront が署名付きリクエストで S3 にアクセスし、バケットポリシーで cloudfront.amazonaws.com を、配信の ARN を条件に許可することで直接アクセスを防げる。バケットを公開すると直接アクセスが可能になる。Referer ヘッダーは偽装が容易である。署名付き URL は利用者の制限であり、S3 への直接アクセスは防げない。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.1 ネットワークエッジサービスのセキュリティ制御"
+  },
+  {
+    "question_number": 21,
+    "question": "大規模なイベントを控えた企業が、高度な DDoS 攻撃への備えとして、攻撃時に AWS の専門チームの支援を受けられ、攻撃によるスケーリング費用の保護も受けたいと考えている。対策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Shield Advanced を契約し、保護対象リソースを登録する",
+      "AWS Shield Standard を有効化し、保護対象リソースを登録する",
+      "AWS WAF のレートベースルールだけを設定し、SRT に依頼する",
+      "Amazon GuardDuty を有効化し、DDoS コスト保護を申請する"
+    ],
+    "correct_answer": "AWS Shield Advanced を契約し、保護対象リソースを登録する",
+    "correct_answer_index": 0,
+    "explanation": "AWS Shield Advanced は、保護対象として登録したリソースに対して高度な DDoS 検知と緩和を提供し、Shield Response Team（SRT）による支援や、DDoS 攻撃に起因するスケーリング費用の保護を受けられる。Shield Standard は全利用者に自動で適用され、登録は不要で SRT やコスト保護もない。WAF 単体や GuardDuty ではこれらの支援は受けられない。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.1 ネットワークエッジサービスのセキュリティ制御"
+  },
+  {
+    "question_number": 22,
+    "question": "ある企業は、インバウンドポートを一切開けずに数百台の EC2 インスタンスへ OS パッチを定期的に適用し、適用状況も把握したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "踏み台サーバーを用意し、SSH で各インスタンスにパッチを適用する",
+      "Systems Manager の Patch Manager で、パッチ適用を自動化する",
+      "AWS Config の修復アクションで、OS パッチを直接適用させる",
+      "Amazon Inspector の設定で、検出した脆弱性を自動で修正させる"
+    ],
+    "correct_answer": "Systems Manager の Patch Manager で、パッチ適用を自動化する",
+    "correct_answer_index": 1,
+    "explanation": "Systems Manager Patch Manager は、SSM エージェントがアウトバウンド通信で Systems Manager と連携するため、インバウンドポートを開けずにパッチベースラインに基づく適用を自動化でき、コンプライアンス状況も確認できる。踏み台と SSH ではインバウンドポートが必要になる。Inspector は脆弱性を検出するが自動では修正しない。Config 自体は OS パッチを直接適用する機能ではない。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.2 コンピューティングワークロードのセキュリティ制御"
+  },
+  {
+    "question_number": 23,
+    "question": "コンテナを利用する開発チームは、Amazon ECR に保存したコンテナイメージに既知の脆弱性（CVE）が含まれていないかを継続的に把握したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon GuardDuty でコンテナイメージの既知の脆弱性を継続的に検出する",
+      "Amazon Macie でコンテナイメージの既知の脆弱性を継続的に検出する",
+      "Amazon Inspector でコンテナイメージの既知の脆弱性を継続的に検出する",
+      "AWS Config でコンテナイメージの既知の脆弱性を継続的に検出する"
+    ],
+    "correct_answer": "Amazon Inspector でコンテナイメージの既知の脆弱性を継続的に検出する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Inspector は ECR のコンテナイメージ、EC2 インスタンス、Lambda 関数を対象に、ソフトウェアの既知の脆弱性を継続的にスキャンして結果を報告する。GuardDuty はログやランタイムの挙動から脅威を検知するサービスでイメージの脆弱性評価は行わない。Macie は機密データ検出、Config はリソース設定の評価が目的である。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.2 コンピューティングワークロードのセキュリティ制御"
+  },
+  {
+    "question_number": 24,
+    "question": "EC2 上のウェブアプリケーションにサーバーサイドリクエストフォージェリ（SSRF）の脆弱性があった場合に、インスタンスメタデータから IAM ロールの認証情報が盗まれるリスクを下げたい。対策として、最も適切なものを一つ選べ。",
+    "choices": [
+      "インスタンスメタデータサービスを無効化し、IAM ロールの利用もやめる",
+      "セキュリティグループで 169.254.169.254 への通信を拒否する",
+      "インスタンスプロファイルを削除し、アクセスキーを OS に保存する",
+      "メタデータオプションでトークンを必須にし、IMDSv2 のみを許可する"
+    ],
+    "correct_answer": "メタデータオプションでトークンを必須にし、IMDSv2 のみを許可する",
+    "correct_answer_index": 3,
+    "explanation": "IMDSv2 はセッショントークンを PUT リクエストで取得してから使う方式で、SSRF による単純な GET リクエストでは認証情報を取得しにくくなる。メタデータオプションで HttpTokens を required にすると IMDSv2 のみになる。セキュリティグループはメタデータサービスへの通信を制御できない。アクセスキーを OS に保存すると長期認証情報の漏えいリスクが増す。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.2 コンピューティングワークロードのセキュリティ制御"
+  },
+  {
+    "question_number": 25,
+    "question": "AWS Fargate 上の Amazon ECS タスクで動くアプリケーションが S3 バケットからファイルを読み込む必要がある。アプリケーションに S3 の権限を与える方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "タスクロールに S3 の権限を付与し、アプリケーションに使わせる",
+      "タスク実行ロールに S3 の権限を付与し、アプリケーションに使わせる",
+      "コンテナインスタンスのロールに権限を付与し、全タスクで共有させる",
+      "環境変数にアクセスキーを設定し、アプリケーションに使わせる"
+    ],
+    "correct_answer": "タスクロールに S3 の権限を付与し、アプリケーションに使わせる",
+    "correct_answer_index": 0,
+    "explanation": "ECS では、コンテナ内のアプリケーションが AWS API を呼ぶための権限はタスクロールで付与する。タスク実行ロールはイメージの取得やログ送信など ECS エージェントが使うためのロールであり、アプリケーションの権限には使わない。Fargate にはユーザーが管理するコンテナインスタンスがない。環境変数のアクセスキーは長期認証情報であり避けるべきである。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.2 コンピューティングワークロードのセキュリティ制御"
+  },
+  {
+    "question_number": 26,
+    "question": "プライベートサブネットの EC2 インスタンスが S3 にアクセスする必要があるが、セキュリティ方針によりインターネットへの経路は持たせられない。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "NAT ゲートウェイを経由させ、S3 のパブリックエンドポイントに接続する",
+      "S3 のゲートウェイエンドポイントを作成し、ルートテーブルに関連付ける",
+      "インターネットゲートウェイを追加し、S3 のパブリックエンドポイントに接続する",
+      "Transit Gateway を作成し、S3 のパブリックエンドポイントに接続する"
+    ],
+    "correct_answer": "S3 のゲートウェイエンドポイントを作成し、ルートテーブルに関連付ける",
+    "correct_answer_index": 1,
+    "explanation": "S3 のゲートウェイ VPC エンドポイントをサブネットのルートテーブルに関連付けると、インターネットへの経路を持たずに S3 へアクセスできる。エンドポイントポリシーでアクセス先のバケットを制限することも可能である。NAT ゲートウェイやインターネットゲートウェイを使う構成はインターネットへの経路を持つため方針に反する。Transit Gateway だけでは S3 へ到達できない。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.3 ネットワークセキュリティ制御の設計とトラブルシューティング"
+  },
+  {
+    "question_number": 27,
+    "question": "パブリックサブネットのウェブサーバーに対し、セキュリティグループとネットワーク ACL の両方でインバウンドの TCP 443 を許可した。ネットワーク ACL のアウトバウンドは TCP 443 のみ許可している。利用者からの接続がタイムアウトする原因として、最も適切なものを一つ選べ。",
+    "choices": [
+      "セキュリティグループのアウトバウンドでエフェメラルポートを許可していない",
+      "セキュリティグループのインバウンドで 443 番の戻り通信を許可していない",
+      "ネットワーク ACL のアウトバウンドでエフェメラルポートを許可していない",
+      "ネットワーク ACL のインバウンドで 443 番の戻り通信を許可していない"
+    ],
+    "correct_answer": "ネットワーク ACL のアウトバウンドでエフェメラルポートを許可していない",
+    "correct_answer_index": 2,
+    "explanation": "ネットワーク ACL はステートレスであり、サーバーからクライアントへの応答は送信先がクライアントのエフェメラルポート（一時ポート）になるため、アウトバウンドでその範囲を許可する必要がある。セキュリティグループはステートフルで、許可された通信の応答は自動的に許可されるため原因ではない。インバウンドの 443 は既に許可されている。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.3 ネットワークセキュリティ制御の設計とトラブルシューティング"
+  },
+  {
+    "question_number": 28,
+    "question": "ある企業は、多数の VPC からインターネットへのアウトバウンド通信を一元的に検査し、許可したドメイン名への通信だけを通したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各 VPC のセキュリティグループで、許可するドメイン名を指定する",
+      "各 VPC のネットワーク ACL で、許可するドメイン名を指定する",
+      "各 VPC のプライベートホストゾーンに、許可するドメインを登録する",
+      "検査用 VPC に Network Firewall を置き、ドメインリストで通信を制御する"
+    ],
+    "correct_answer": "検査用 VPC に Network Firewall を置き、ドメインリストで通信を制御する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Network Firewall はステートフルなドメインリストルールで HTTP の Host ヘッダーや TLS の SNI を基にドメイン単位の制御ができ、Transit Gateway と組み合わせた検査用 VPC で多数の VPC の通信を一元的に検査できる。セキュリティグループとネットワーク ACL は IP アドレスやポートで制御し、ドメイン名は指定できない。プライベートホストゾーンは名前解決の仕組みであり通信制御ではない。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.3 ネットワークセキュリティ制御の設計とトラブルシューティング"
+  },
+  {
+    "question_number": 29,
+    "question": "ある企業は、組織内の全アカウントで共通のセキュリティグループのルールを適用し、過度に許可されたルールを検出・是正したい。新しいアカウントにも自動で適用したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Firewall Manager のセキュリティグループポリシーで組織全体に適用する",
+      "各アカウントの管理者が手作業で同じセキュリティグループを作成する",
+      "AWS WAF の Web ACL で組織全体のセキュリティグループを管理する",
+      "GuardDuty の抑制ルールで組織全体のセキュリティグループを管理する"
+    ],
+    "correct_answer": "Firewall Manager のセキュリティグループポリシーで組織全体に適用する",
+    "correct_answer_index": 0,
+    "explanation": "AWS Firewall Manager は Organizations と連携し、セキュリティグループポリシーで共通のセキュリティグループの適用や、過度に許可されたルールの監査・是正を組織全体で行え、新しいアカウントにも自動的に適用される。手作業ではばらつきと漏れが生じる。WAF の Web ACL は HTTP リクエストの制御であり、GuardDuty の抑制ルールは結果の抑制機能である。",
+    "major_category": "インフラストラクチャのセキュリティ",
+    "category": "3.3 ネットワークセキュリティ制御の設計とトラブルシューティング"
+  },
+  {
+    "question_number": 30,
+    "question": "ある企業は従業員の ID を外部の ID プロバイダーで管理している。従業員が既存の ID で複数の AWS アカウントにシングルサインオンし、職務に応じた権限を使えるようにしたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントに IAM ユーザーを作成し、IdP と同じパスワードを設定する",
+      "IAM Identity Center に外部 IdP を接続し、許可セットで権限を割り当てる",
+      "管理アカウントに IAM ユーザーを集約し、アクセスキーを各人に配布する",
+      "Amazon Cognito ユーザープールで従業員を管理し、各アカウントに連携する"
+    ],
+    "correct_answer": "IAM Identity Center に外部 IdP を接続し、許可セットで権限を割り当てる",
+    "correct_answer_index": 1,
+    "explanation": "IAM Identity Center は外部 ID プロバイダーを SAML 2.0 で接続でき、SCIM によるユーザーとグループの自動プロビジョニングにも対応する。許可セットをアカウントとグループに割り当てることで、組織内の複数アカウントへのシングルサインオンを実現できる。IAM ユーザーの作成やアクセスキーの配布は長期認証情報の管理負荷とリスクが大きい。Cognito は主にアプリの利用者向けである。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.1 認証戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 31,
+    "question": "モバイルアプリの利用者がサインインした後、利用者ごとに自分専用の S3 プレフィックスへ写真をアップロードできるようにしたい。AWS の認証情報をアプリに埋め込みたくない。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "アプリに IAM ユーザーのアクセスキーを埋め込み、全利用者で共有する",
+      "IAM Identity Center に利用者を登録し、許可セットを割り当てる",
+      "Cognito ユーザープールで認証し、ID プールで一時認証情報を発行する",
+      "利用者ごとに IAM ユーザーを作成し、アクセスキーを配布させる"
+    ],
+    "correct_answer": "Cognito ユーザープールで認証し、ID プールで一時認証情報を発行する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Cognito ユーザープールで利用者を認証し、ID プール（フェデレーティッドアイデンティティ）でトークンを一時的な AWS 認証情報に交換すると、アプリに長期認証情報を埋め込まずに済む。IAM ポリシーの変数で ID ごとのプレフィックスに制限することもできる。IAM Identity Center は従業員向けのアクセス管理である。アクセスキーの埋め込みや配布は漏えいのリスクが大きい。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.1 認証戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 32,
+    "question": "オンプレミスのサーバーで動くバッチ処理が AWS の API を呼び出している。現在は IAM ユーザーのアクセスキーを保存しているが、長期認証情報をやめたい。サーバーには社内 CA が発行した X.509 証明書がある。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM ユーザーのアクセスキーをサーバーに保存し、90 日ごとに更新する",
+      "Systems Manager Parameter Store にアクセスキーを保存して取得させる",
+      "IAM Identity Center の許可セットをサーバーに直接割り当てる",
+      "IAM Roles Anywhere で X.509 証明書を使い一時認証情報を取得させる"
+    ],
+    "correct_answer": "IAM Roles Anywhere で X.509 証明書を使い一時認証情報を取得させる",
+    "correct_answer_index": 3,
+    "explanation": "IAM Roles Anywhere は、トラストアンカーとして登録した CA が発行した X.509 証明書を使い、AWS 外のワークロードが IAM ロールの一時認証情報を取得できる仕組みである。アクセスキーの定期更新や Parameter Store への保存は、長期認証情報を使い続ける点で要件を満たさない。IAM Identity Center の許可セットは人の利用者向けである。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.1 認証戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 33,
+    "question": "セキュリティ方針により、IAM ユーザーが EC2 インスタンスを終了する操作は、多要素認証（MFA）でサインインしている場合にだけ許可したい。IAM ポリシーの書き方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ポリシーの条件で aws:MultiFactorAuthPresent が true の場合だけ許可する",
+      "ポリシーの条件で aws:SecureTransport が true の場合だけ許可する",
+      "ポリシーの条件で aws:PrincipalIsAWSService が true の場合だけ許可する",
+      "ポリシーの条件で aws:ViaAWSService が true の場合だけ許可する"
+    ],
+    "correct_answer": "ポリシーの条件で aws:MultiFactorAuthPresent が true の場合だけ許可する",
+    "correct_answer_index": 0,
+    "explanation": "aws:MultiFactorAuthPresent は、リクエストに使われた認証情報が MFA を使って取得されたかを示す条件キーで、true の場合だけ許可すれば MFA 必須にできる。aws:SecureTransport は TLS 通信かどうか、aws:PrincipalIsAWSService はサービスプリンシパルによる呼び出しか、aws:ViaAWSService は AWS サービス経由の呼び出しかを示すキーであり、MFA の判定には使えない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.1 認証戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 34,
+    "question": "ある企業は、データ所在地の規制に対応するため、組織内の全アカウントで許可したリージョン以外でのリソース操作を防ぎたい。グローバルサービスの操作は例外にする。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントの IAM ユーザーに、リージョンを制限するポリシーを付与する",
+      "SCP で aws:RequestedRegion を条件に、許可外リージョンの操作を拒否する",
+      "AWS Config ルールで、許可外リージョンのリソース作成を拒否する",
+      "IAM Access Analyzer で、許可外リージョンの操作を拒否させる"
+    ],
+    "correct_answer": "SCP で aws:RequestedRegion を条件に、許可外リージョンの操作を拒否する",
+    "correct_answer_index": 1,
+    "explanation": "サービスコントロールポリシー（SCP）で aws:RequestedRegion 条件キーを使い、許可リスト外のリージョンへのリクエストを拒否すると、組織全体の権限の上限を設定できる。グローバルサービスは NotAction などで例外にする。IAM ユーザー単位のポリシーは漏れが生じやすい。Config ルールは評価・検出の仕組みで操作そのものを拒否しない。Access Analyzer も拒否の仕組みではない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 35,
+    "question": "組織のルートに特定の操作を拒否する SCP をアタッチしたが、管理アカウントの管理者はその操作を実行できてしまった。理由として、最も適切なものを一つ選べ。",
+    "choices": [
+      "SCP はルートユーザーには適用されないため、管理者が操作できた",
+      "SCP は IAM ロールには適用されないため、管理者が操作できた",
+      "SCP は管理アカウントには適用されないため、管理者が操作できた",
+      "SCP はグローバルサービスには適用されないため、管理者が操作できた"
+    ],
+    "correct_answer": "SCP は管理アカウントには適用されないため、管理者が操作できた",
+    "correct_answer_index": 2,
+    "explanation": "SCP は組織の管理アカウントのユーザーやロールには影響しない。そのため管理アカウントでのワークロード運用は避け、利用を最小限にすることが推奨される。メンバーアカウントでは SCP は IAM ユーザーとロールに加えてルートユーザーにも適用される。グローバルサービスの操作も SCP の対象であり、適用外になるわけではない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 36,
+    "question": "開発者に、自分たちのアプリケーション用の IAM ロールを作成させたいが、開発者自身より強い権限を持つロールを作って権限昇格することは防ぎたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "開発者に AdministratorAccess を付与し、作成後のロールを監査する",
+      "開発者に IAM のフルアクセスを付与し、CloudTrail で作成を監視する",
+      "開発者にロール作成を禁止し、全ロールをセキュリティ部門が作成する",
+      "ロール作成時に特定のアクセス許可の境界の設定を条件として必須にする"
+    ],
+    "correct_answer": "ロール作成時に特定のアクセス許可の境界の設定を条件として必須にする",
+    "correct_answer_index": 3,
+    "explanation": "アクセス許可の境界は、IAM エンティティが持てる権限の上限を設定する仕組みである。iam:PermissionsBoundary 条件キーで特定の境界ポリシーの設定を必須にすれば、開発者は境界を超える権限のロールを作れず、権限の委任と昇格防止を両立できる。事後の監査や監視では昇格を防げない。全ロールを集中作成すると開発の速度を損なう。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 37,
+    "question": "ある企業は、外部の SaaS ベンダーに自社アカウントの IAM ロールを引き受けさせて監視を委託する。ベンダーが他の顧客の依頼で誤って自社のロールを使う「混乱した代理」問題を防ぎたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "信頼ポリシーで sts:ExternalId を条件に指定し、混乱した代理を防ぐ",
+      "信頼ポリシーで aws:SourceIp を条件に指定し、混乱した代理を防ぐ",
+      "信頼ポリシーで Principal に全員を指定し、アクセス元を広く許可する",
+      "ベンダーに IAM ユーザーのアクセスキーを発行し、ロールは使わせない"
+    ],
+    "correct_answer": "信頼ポリシーで sts:ExternalId を条件に指定し、混乱した代理を防ぐ",
+    "correct_answer_index": 0,
+    "explanation": "第三者にロールを引き受けさせる場合、ベンダーが顧客ごとに一意に払い出す外部 ID を信頼ポリシーの sts:ExternalId 条件で要求すると、他の顧客の依頼で誤ってロールが使われる混乱した代理問題を防げる。送信元 IP の制限は同じベンダー基盤からの誤用を区別できない。Principal を全員にすると誰でも引き受け可能になる。アクセスキーの発行は長期認証情報のリスクがある。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 38,
+    "question": "同一アカウント内で、IAM ユーザーのアイデンティティベースポリシーは s3:* を許可している。一方、対象バケットのバケットポリシーはこのユーザーの s3:DeleteObject を明示的に拒否している。このユーザーがオブジェクトを削除した場合の結果として、最も適切なものを一つ選べ。",
+    "choices": [
+      "アイデンティティベースポリシーの許可が優先され、削除が成功する",
+      "バケットポリシーの明示的な拒否が優先され、削除が拒否される",
+      "後から作成されたポリシーが優先され、作成順で結果が決まる",
+      "同一アカウントのため、バケットポリシーは評価されずに削除が成功する"
+    ],
+    "correct_answer": "バケットポリシーの明示的な拒否が優先され、削除が拒否される",
+    "correct_answer_index": 1,
+    "explanation": "IAM のポリシー評価では、適用されるいずれかのポリシーに明示的な拒否があれば、他のポリシーの許可にかかわらずリクエストは拒否される。同一アカウントでもバケットポリシーは評価対象である。したがって削除は拒否される。ポリシーの作成順で結果が変わることはなく、許可が拒否より優先されることもない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 39,
+    "question": "ある企業ではプロジェクトが頻繁に追加される。利用者は、自分と同じプロジェクトのタグが付いたリソースだけを操作できるようにしたい。プロジェクト追加のたびにポリシーを修正したくない。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "プロジェクトごとに IAM ポリシーを作成し、リソース ARN を個別に列挙する",
+      "プロジェクトごとに AWS アカウントを分け、SCP でリソースを列挙する",
+      "aws:PrincipalTag と aws:ResourceTag の一致を条件にしたポリシーを使う",
+      "aws:SourceVpc と aws:ResourceTag の一致を条件にしたポリシーを使う"
+    ],
+    "correct_answer": "aws:PrincipalTag と aws:ResourceTag の一致を条件にしたポリシーを使う",
+    "correct_answer_index": 2,
+    "explanation": "属性ベースのアクセス制御（ABAC）では、プリンシパルのタグとリソースのタグが一致することを条件にしたポリシーを使う。新しいプロジェクトでもタグを付けるだけでよく、ポリシーの修正が不要になる。ARN を列挙する方式はプロジェクト追加のたびに更新が必要である。aws:SourceVpc は呼び出し元の VPC を示すキーであり、利用者のプロジェクトとは関係がない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 40,
+    "question": "S3 バケットへのアクセスを、自社の AWS Organizations の組織に属するアカウントのプリンシパルだけに許可したい。アカウントは今後も増える予定である。バケットポリシーの書き方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "バケットポリシーの条件で aws:SourceAccount に全アカウント ID を列挙する",
+      "バケットポリシーの条件で aws:SourceIp に社内の IP 範囲を指定する",
+      "バケットポリシーの条件で aws:SecureTransport を true に指定する",
+      "バケットポリシーの条件で aws:PrincipalOrgID に組織 ID を指定する"
+    ],
+    "correct_answer": "バケットポリシーの条件で aws:PrincipalOrgID に組織 ID を指定する",
+    "correct_answer_index": 3,
+    "explanation": "aws:PrincipalOrgID 条件キーは、リクエストしたプリンシパルが属する組織の ID と比較するため、組織 ID を指定すれば組織内の全アカウントのプリンシパルに限定でき、アカウント追加時もポリシー変更が不要である。アカウント ID の列挙は追加のたびに更新が必要で、aws:SourceAccount は主にサービスプリンシパル経由の呼び出し元を示すキーである。IP や TLS の条件では組織に限定できない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 41,
+    "question": "ある IAM ロールには広い権限が付与されているが、実際にどの操作が使われているか不明である。過去の利用実績に基づき、最小権限のポリシーを作成したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM Access Analyzer で CloudTrail の履歴からポリシーを生成する",
+      "Amazon GuardDuty で CloudTrail の履歴からポリシーを生成する",
+      "AWS Config で設定履歴から必要最小限のポリシーを生成する",
+      "Trusted Advisor でアクセス履歴から必要最小限のポリシーを生成する"
+    ],
+    "correct_answer": "IAM Access Analyzer で CloudTrail の履歴からポリシーを生成する",
+    "correct_answer_index": 0,
+    "explanation": "IAM Access Analyzer のポリシー生成機能は、指定期間の CloudTrail ログに記録されたアクセス実績を基に、実際に使われたアクションとサービスに絞ったポリシーのテンプレートを生成する。GuardDuty は脅威検知、Config はリソース設定の記録と評価、Trusted Advisor はベストプラクティスの確認が目的であり、ポリシーを生成する機能はない。",
+    "major_category": "アイデンティティとアクセス管理",
+    "category": "4.2 認可戦略の設計・実装・トラブルシューティング"
+  },
+  {
+    "question_number": 42,
+    "question": "ある S3 バケットについて、暗号化されていない HTTP によるリクエストをすべて拒否し、TLS を使ったリクエストだけを受け付けたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 のデフォルト暗号化を有効化し、HTTP 通信を自動的に拒否させる",
+      "バケットポリシーで aws:SecureTransport が false の要求を拒否する",
+      "S3 のバージョニングを有効化し、HTTP 通信を自動的に拒否させる",
+      "S3 ブロックパブリックアクセスを有効化し、HTTP 通信を拒否させる"
+    ],
+    "correct_answer": "バケットポリシーで aws:SecureTransport が false の要求を拒否する",
+    "correct_answer_index": 1,
+    "explanation": "バケットポリシーで aws:SecureTransport 条件キーが false のリクエストを明示的に拒否すると、TLS を使わないリクエストを拒否できる。デフォルト暗号化は保管時の暗号化であり、通信経路の暗号化は強制しない。バージョニングはオブジェクトの履歴管理、ブロックパブリックアクセスは公開設定を防ぐ機能であり、いずれも HTTP 通信の拒否とは関係がない。",
+    "major_category": "データ保護",
+    "category": "5.1 転送中データの保護"
+  },
+  {
+    "question_number": 43,
+    "question": "インターネットに公開する Application Load Balancer で HTTPS を使いたい。証明書の更新作業を自動化し、期限切れによる障害を防ぎたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "自己署名証明書を作成し、ALB にインポートして毎年手動で更新する",
+      "ACM のプライベート証明書を発行し、インターネット利用者に配布する",
+      "ACM でパブリック証明書を DNS 検証で発行し、ALB に関連付ける",
+      "外部 CA の証明書を ACM にインポートし、ACM に自動更新させる"
+    ],
+    "correct_answer": "ACM でパブリック証明書を DNS 検証で発行し、ALB に関連付ける",
+    "correct_answer_index": 2,
+    "explanation": "AWS Certificate Manager（ACM）が発行したパブリック証明書は、DNS 検証の CNAME レコードが維持されていれば自動的に更新され、ALB などの統合サービスにも自動的に反映される。ACM にインポートした証明書は自動更新されないため、利用者が更新する必要がある。自己署名証明書はブラウザに信頼されない。プライベート証明書は公開サイトの利用者向けではない。",
+    "major_category": "データ保護",
+    "category": "5.1 転送中データの保護"
+  },
+  {
+    "question_number": 44,
+    "question": "ある企業はオンプレミスと VPC を AWS Direct Connect で接続している。規制により、この接続を通る通信を暗号化する必要がある。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Direct Connect は標準で暗号化されるため、追加の対策は不要とする",
+      "Direct Connect の仮想インターフェイスを増やし、通信を暗号化させる",
+      "VPC フローログを有効化し、Direct Connect の通信を暗号化させる",
+      "Direct Connect 上に Site-to-Site VPN を構成し、IPsec で暗号化する"
+    ],
+    "correct_answer": "Direct Connect 上に Site-to-Site VPN を構成し、IPsec で暗号化する",
+    "correct_answer_index": 3,
+    "explanation": "Direct Connect の通信は既定では暗号化されない。暗号化が必要な場合は、Direct Connect 上で AWS Site-to-Site VPN を構成して IPsec で暗号化する方法がある（対応する接続では MACsec も選択肢になる）。仮想インターフェイスを増やしても暗号化はされない。VPC フローログは通信のメタデータを記録するだけで暗号化の機能はない。",
+    "major_category": "データ保護",
+    "category": "5.1 転送中データの保護"
+  },
+  {
+    "question_number": 45,
+    "question": "ある企業は、特定のリージョンで今後作成されるすべての EBS ボリュームとスナップショットを確実に暗号化したい。個々の作成者の設定に依存したくない。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "リージョン単位の EBS デフォルト暗号化をアカウントで有効化する",
+      "各インスタンスの OS でディスク暗号化ソフトを個別に導入させる",
+      "AWS Config ルールで未暗号化のボリュームを自動的に暗号化させる",
+      "S3 のデフォルト暗号化を有効化し、EBS にも同じ設定を継承させる"
+    ],
+    "correct_answer": "リージョン単位の EBS デフォルト暗号化をアカウントで有効化する",
+    "correct_answer_index": 0,
+    "explanation": "EBS のデフォルト暗号化はアカウントのリージョンごとの設定で、有効化すると以後作成される EBS ボリュームとスナップショットのコピーが自動的に暗号化される。OS ごとの導入は作成者に依存し漏れが生じる。既存の未暗号化ボリュームはその場で暗号化できないため、Config ルールで自動的に暗号化することはできない。S3 の設定は EBS に継承されない。",
+    "major_category": "データ保護",
+    "category": "5.2 保管中データの保護"
+  },
+  {
+    "question_number": 46,
+    "question": "暗号化されていない Amazon RDS for MySQL の DB インスタンスを暗号化する必要がある。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "DB インスタンスの設定を変更し、稼働中のまま暗号化を有効化する",
+      "スナップショットを暗号化してコピーし、そこから DB を復元する",
+      "暗号化したリードレプリカを作成し、それを昇格させて切り替える",
+      "DB パラメータグループで暗号化を有効化し、再起動して反映する"
+    ],
+    "correct_answer": "スナップショットを暗号化してコピーし、そこから DB を復元する",
+    "correct_answer_index": 1,
+    "explanation": "RDS では作成後に既存の DB インスタンスの暗号化を有効にできない。スナップショットを取得し、KMS キーを指定して暗号化したコピーを作成し、そこから新しい DB インスタンスを復元して切り替える。未暗号化の DB インスタンスから暗号化されたリードレプリカは作成できない。パラメータグループは DB エンジンの設定であり、ストレージの暗号化は制御しない。",
+    "major_category": "データ保護",
+    "category": "5.2 保管中データの保護"
+  },
+  {
+    "question_number": 47,
+    "question": "金融規制により、取引記録を一定期間、誰も（ルートユーザーを含め）削除や上書きができない状態で保管する必要がある。S3 での実現方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Object Lock のガバナンスモードで保持期間を設定する",
+      "S3 のバージョニングと MFA Delete だけを有効化する",
+      "Object Lock のコンプライアンスモードで保持期間を設定する",
+      "S3 ライフサイクルルールで Glacier に移行して保管する"
+    ],
+    "correct_answer": "Object Lock のコンプライアンスモードで保持期間を設定する",
+    "correct_answer_index": 2,
+    "explanation": "S3 Object Lock のコンプライアンスモードでは、保持期間中はルートユーザーを含むどのユーザーもオブジェクトバージョンを上書き・削除できず、保持期間の短縮やモードの変更もできない。ガバナンスモードは特別な権限を持つユーザーが保護を解除できるため要件を満たさない。MFA Delete は削除に MFA を要求するだけで、権限者による削除は可能である。",
+    "major_category": "データ保護",
+    "category": "5.2 保管中データの保護"
+  },
+  {
+    "question_number": 48,
+    "question": "アカウント A のカスタマー管理キーを使って、アカウント B のアプリケーションがデータを復号する必要がある。必要な設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "アカウント B の IAM ポリシーだけで、キーの使用を許可する",
+      "アカウント A の IAM ポリシーだけで、キーの使用を許可する",
+      "AWS 管理キーをアカウント B と共有し、キーの使用を許可する",
+      "キーポリシーとアカウント B の IAM ポリシーの両方で使用を許可する"
+    ],
+    "correct_answer": "キーポリシーとアカウント B の IAM ポリシーの両方で使用を許可する",
+    "correct_answer_index": 3,
+    "explanation": "KMS キーの他アカウントからの利用には、キーを所有するアカウント A のキーポリシーでアカウント B（またはそのプリンシパル）を許可し、さらにアカウント B 側の IAM ポリシーでそのキーの使用を許可する、両方の設定が必要である。どちらか一方だけでは利用できない。AWS 管理キーはキーポリシーを変更できず、他アカウントと共有することはできない。",
+    "major_category": "データ保護",
+    "category": "5.2 保管中データの保護"
+  },
+  {
+    "question_number": 49,
+    "question": "アプリケーションが Amazon RDS のデータベース認証情報をソースコードに直接記載している。認証情報をコードから分離し、定期的なパスワード変更も自動化したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Secrets Manager に保存し、ローテーション機能で自動更新する",
+      "Lambda の環境変数に保存し、デプロイのたびに手動で更新する",
+      "S3 のテキストファイルに保存し、アプリケーションに読み込ませる",
+      "AMI に認証情報を埋め込み、起動時に設定ファイルを読み込ませる"
+    ],
+    "correct_answer": "Secrets Manager に保存し、ローテーション機能で自動更新する",
+    "correct_answer_index": 0,
+    "explanation": "AWS Secrets Manager はシークレットを暗号化して保存し、アプリケーションは実行時に API で取得できる。RDS などに対するローテーション機能でパスワードの定期変更も自動化できる。環境変数や手動更新では自動化の要件を満たさない。S3 のテキストファイルや AMI への埋め込みは、認証情報の拡散や更新漏れのリスクが大きい。",
+    "major_category": "データ保護",
+    "category": "5.3 機密データ・認証情報・シークレット・鍵の保護"
+  },
+  {
+    "question_number": 50,
+    "question": "ある企業は数百の S3 バケットを持っており、どのバケットに個人情報やクレジットカード番号などの機密データが含まれているかを把握したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Inspector で S3 バケット内の個人情報を自動的に検出する",
+      "Amazon Macie で S3 バケット内の個人情報を自動的に検出する",
+      "Amazon Detective で S3 バケット内の個人情報を自動的に検出する",
+      "AWS Config で S3 バケット内の個人情報を自動的に検出する"
+    ],
+    "correct_answer": "Amazon Macie で S3 バケット内の個人情報を自動的に検出する",
+    "correct_answer_index": 1,
+    "explanation": "Amazon Macie は機械学習とパターンマッチングを使い、S3 オブジェクト内の個人情報や財務情報などの機密データを検出するサービスで、自動化された機密データ検出や検出ジョブで多数のバケットを評価できる。Inspector はソフトウェアの脆弱性評価、Detective はセキュリティ調査、Config はリソース設定の評価が目的であり、オブジェクトの内容は検査しない。",
+    "major_category": "データ保護",
+    "category": "5.3 機密データ・認証情報・シークレット・鍵の保護"
+  },
+  {
+    "question_number": 51,
+    "question": "規制により、暗号鍵をシングルテナントのハードウェアセキュリティモジュール（HSM）で保管し、HSM 上の鍵とユーザーを自社だけで管理する必要がある。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS 管理キーを使い、鍵の管理をすべて AWS に任せる",
+      "KMS のカスタマー管理キーを標準のキーストアで作成する",
+      "AWS CloudHSM クラスターを作成し、専有 HSM で鍵を管理する",
+      "Secrets Manager に鍵素材を保存し、アプリで暗号化を行う"
+    ],
+    "correct_answer": "AWS CloudHSM クラスターを作成し、専有 HSM で鍵を管理する",
+    "correct_answer_index": 2,
+    "explanation": "AWS CloudHSM は、利用者専用のシングルテナント HSM をクラスターとして提供し、HSM 上の鍵や HSM ユーザーを利用者自身が管理する。KMS の標準キーストアは AWS が管理するマルチテナントの HSM を使うため、シングルテナントの要件を満たさない。AWS 管理キーは利用者が管理できない。Secrets Manager は HSM ではない。",
+    "major_category": "データ保護",
+    "category": "5.3 機密データ・認証情報・シークレット・鍵の保護"
+  },
+  {
+    "question_number": 52,
+    "question": "担当者が誤って、本番データの暗号化に使っている KMS のカスタマー管理キーの削除をスケジュールしてしまった。直後に気づいた場合の対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "削除は即時に実行されるため、同じキー ID で再作成して復旧する",
+      "削除予定のキーは復旧できないため、データの再暗号化を準備する",
+      "AWS サポートに依頼し、削除済みキーの鍵素材を復元してもらう",
+      "待機期間中であれば削除を取り消し、キーを再度有効化して利用する"
+    ],
+    "correct_answer": "待機期間中であれば削除を取り消し、キーを再度有効化して利用する",
+    "correct_answer_index": 3,
+    "explanation": "KMS キーの削除はすぐには実行されず、7〜30 日の待機期間が設けられる。待機期間中であれば削除を取り消すことができ、取り消し後のキーは無効状態になるため、有効化すれば再び利用できる。待機期間が過ぎて削除されたキーは復元できず、同じキー ID で再作成することもできない。そのため、削除の前にキーの使用状況を確認することが重要である。",
+    "major_category": "データ保護",
+    "category": "5.3 機密データ・認証情報・シークレット・鍵の保護"
+  },
+  {
+    "question_number": 53,
+    "question": "ある企業は、新しいマルチアカウント環境を、ログアーカイブ用やセキュリティ監査用のアカウントを含むベストプラクティスに沿って素早く構築し、予防的・検出的なガードレールを継続的に適用したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Control Tower でランディングゾーンを構築し、コントロールを適用する",
+      "各部署が個別にアカウントを作成し、後から一括で組織に招待する",
+      "単一のアカウントに全環境を集約し、タグだけで環境を分離して管理する",
+      "AWS Config アグリゲーターでアカウントを作成し、OU を管理する"
+    ],
+    "correct_answer": "AWS Control Tower でランディングゾーンを構築し、コントロールを適用する",
+    "correct_answer_index": 0,
+    "explanation": "AWS Control Tower は Organizations を基盤に、ログアーカイブ用と監査用の共有アカウントを含むランディングゾーンを構築し、予防的・検出的・プロアクティブなコントロールを OU 単位で適用できる。Account Factory によるアカウント作成も標準化される。単一アカウントとタグによる分離では、権限やセキュリティの境界として不十分である。Config アグリゲーターにアカウント作成機能はない。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.1 AWS アカウントの一元的なデプロイと管理"
+  },
+  {
+    "question_number": 54,
+    "question": "ある企業は Organizations の管理アカウントで GuardDuty や Security Hub などを運用している。AWS のマルチアカウントのベストプラクティスに沿った改善として、最も適切なものを一つ選べ。",
+    "choices": [
+      "管理アカウントでセキュリティサービスを運用し続け、権限を集中させる",
+      "セキュリティ用アカウントを委任管理者にし、管理アカウントの利用を抑える",
+      "各メンバーアカウントでセキュリティサービスを運用し、結果は共有しない",
+      "ログアーカイブ用アカウントでワークロードも稼働させ、運用を簡素化する"
+    ],
+    "correct_answer": "セキュリティ用アカウントを委任管理者にし、管理アカウントの利用を抑える",
+    "correct_answer_index": 1,
+    "explanation": "管理アカウントは SCP の影響を受けず強い権限を持つため、利用を最小限にすることが推奨される。多くのセキュリティサービスは委任管理者に対応しており、専用のセキュリティツール用アカウントを委任管理者に指定して組織全体を一元管理するのがよい。各アカウント個別の運用では一元的な把握ができない。ログアーカイブ用アカウントでのワークロード稼働は分離の原則に反する。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.1 AWS アカウントの一元的なデプロイと管理"
+  },
+  {
+    "question_number": 55,
+    "question": "ある企業は、組織内のすべてのアカウントに監査用 IAM ロールと共通の設定を展開したい。今後作成される新しいアカウントにも自動的に展開したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントで CloudFormation スタックを手動で作成し、新規分は後で追加する",
+      "AWS CLI のスクリプトを管理者の端末から定期的に全アカウントへ実行する",
+      "サービスマネージド型の StackSets で、OU への自動デプロイを有効化する",
+      "Service Catalog の製品を各アカウントの利用者が任意に起動して使う"
+    ],
+    "correct_answer": "サービスマネージド型の StackSets で、OU への自動デプロイを有効化する",
+    "correct_answer_index": 2,
+    "explanation": "サービスマネージド型のアクセス許可を使う CloudFormation StackSets は Organizations と統合され、対象 OU を指定して自動デプロイを有効化すると、その OU に追加された新しいアカウントにも自動的にスタックが展開される。手動作成やスクリプトでは漏れが生じやすい。Service Catalog は利用者の任意の起動に依存するため、全アカウントへの確実な展開にならない。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.2 安全で一貫したデプロイ戦略"
+  },
+  {
+    "question_number": 56,
+    "question": "ある企業はインフラを CloudFormation テンプレートで管理し、CI/CD パイプラインでデプロイしている。暗号化されていない S3 バケットなどの方針違反のリソースを、デプロイ前に止めたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "デプロイ後に AWS Config ルールで検出し、違反は四半期ごとに是正する",
+      "テンプレートのレビューを担当者の目視だけで行い、承認後にデプロイする",
+      "デプロイ後に Security Hub の結果を確認し、違反は手動で削除する",
+      "パイプラインで CloudFormation Guard を実行し、違反時はデプロイを止める"
+    ],
+    "correct_answer": "パイプラインで CloudFormation Guard を実行し、違反時はデプロイを止める",
+    "correct_answer_index": 3,
+    "explanation": "AWS CloudFormation Guard は、ポリシーをルールとして記述し、テンプレートがルールに準拠しているかを検証するツールで、パイプラインに組み込めばデプロイ前に違反を検出して止められる。Config ルールや Security Hub はデプロイ後の検出であり、違反リソースが一時的に作られてしまう。目視だけのレビューは見落としが生じやすく、一貫性に欠ける。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.2 安全で一貫したデプロイ戦略"
+  },
+  {
+    "question_number": 57,
+    "question": "ある企業は、各チームが使う EC2 の AMI を、社内のセキュリティ基準に沿って強化した共通のイメージに統一したい。OS の更新に合わせて定期的に再作成もしたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "EC2 Image Builder で強化済み AMI を作成し、組織内に配布する",
+      "各チームが Marketplace から任意の AMI を選び、個別に強化する",
+      "起動後に各インスタンスで管理者が手作業で強化設定を適用する",
+      "Amazon Inspector で AMI を作成し、組織内に強化設定を配布する"
+    ],
+    "correct_answer": "EC2 Image Builder で強化済み AMI を作成し、組織内に配布する",
+    "correct_answer_index": 0,
+    "explanation": "EC2 Image Builder は、強化設定やテストを含むパイプラインで AMI の作成を自動化し、スケジュールによる定期的な再作成や、他のアカウントへの配布もできる。各チームが個別に強化すると基準にばらつきが生じる。起動後の手作業は漏れやミスが起きやすい。Inspector は脆弱性を評価するサービスで、AMI を作成する機能はない。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.2 安全で一貫したデプロイ戦略"
+  },
+  {
+    "question_number": 58,
+    "question": "ある企業は、業界標準に沿った複数の AWS Config ルールとその修復アクションをまとめて、組織内の全アカウントに展開し、リソース設定の準拠状況を継続的に評価したい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudTrail の証跡で、リソース設定がルールに準拠しているか評価する",
+      "AWS Config の適合パックで、リソース設定の準拠状況を継続評価する",
+      "Amazon Macie のジョブで、リソース設定の準拠状況を継続評価する",
+      "VPC フローログで、リソース設定がルールに準拠しているか評価する"
+    ],
+    "correct_answer": "AWS Config の適合パックで、リソース設定の準拠状況を継続評価する",
+    "correct_answer_index": 1,
+    "explanation": "AWS Config の適合パックは、複数の Config ルールと修復アクションを 1 つの単位にまとめたもので、組織全体への展開にも対応し、リソース設定の準拠状況を継続的に評価できる。CloudTrail は API 呼び出しの記録、VPC フローログは通信の記録であり、設定の準拠評価は行わない。Macie は S3 の機密データ検出が目的である。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.3 AWS リソースのコンプライアンス評価"
+  },
+  {
+    "question_number": 59,
+    "question": "ある企業は、監査に向けて自社の AWS 環境が特定のフレームワークに沿っているかを示す証拠を継続的に収集し、監査用のレポートにまとめたい。手作業での証拠集めを減らしたい。方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Artifact で自社リソースの監査証拠を自動的に収集する",
+      "AWS Trusted Advisor で自社リソースの監査証拠を自動的に収集する",
+      "AWS Audit Manager で自社リソースの監査証拠を自動的に収集する",
+      "Amazon Detective で自社リソースの監査証拠を自動的に収集する"
+    ],
+    "correct_answer": "AWS Audit Manager で自社リソースの監査証拠を自動的に収集する",
+    "correct_answer_index": 2,
+    "explanation": "AWS Audit Manager は、フレームワークに基づく評価を作成すると、Config や CloudTrail などから自社リソースの証拠を継続的・自動的に収集し、監査用のレポートにまとめられる。AWS Artifact は AWS 自身のコンプライアンスレポートや契約を入手するサービスで、自社リソースの証拠は収集しない。Trusted Advisor はベストプラクティスの確認、Detective は調査用である。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.3 AWS リソースのコンプライアンス評価"
+  },
+  {
+    "question_number": 60,
+    "question": "顧客の監査担当者から、AWS 自体のセキュリティ統制を示す第三者監査レポート（SOC レポートなど）の提出を求められた。入手方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Audit Manager で評価を作成し、AWS の SOC レポートを生成する",
+      "AWS Security Hub の標準を有効化し、AWS の SOC レポートを入手する",
+      "AWS Config の適合パックを展開し、AWS の SOC レポートを入手する",
+      "AWS Artifact にアクセスし、AWS が提供する SOC レポートを入手する"
+    ],
+    "correct_answer": "AWS Artifact にアクセスし、AWS が提供する SOC レポートを入手する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Artifact は、SOC レポートや ISO 認証など、AWS 自体のセキュリティとコンプライアンスに関する第三者監査レポートをセルフサービスで入手できるポータルである。Audit Manager は自社リソースの証拠を収集するサービスで、AWS の監査レポートを生成するものではない。Security Hub の標準や Config の適合パックは自社リソースの設定評価に使う。",
+    "major_category": "セキュリティの基盤とガバナンス",
+    "category": "6.3 AWS リソースのコンプライアンス評価"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "検出": "cat-d1",
+    "インシデント対応": "cat-d2",
+    "インフラストラクチャのセキュリティ": "cat-d3",
+    "アイデンティティとアクセス管理": "cat-d4",
+    "データ保護": "cat-d5",
+    "セキュリティの基盤とガバナンス": "cat-d6"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
