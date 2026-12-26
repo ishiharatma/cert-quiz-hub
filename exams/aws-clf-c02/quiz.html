@@ -1650,6 +1650,111 @@
     "explanation": "Amazon Comprehend は自然言語処理サービスで、テキストから感情、主要なフレーズ、エンティティなどを抽出できる。Amazon Polly はテキストを音声に変換するサービス、Rekognition は画像や動画の分析、Textract は文書からテキストや表を抽出するサービスであり、文章の感情分析を主な目的とするものではない。",
     "major_category": "クラウドテクノロジーとサービス",
     "category": "3.7 AWS の AI/ML サービスと分析サービスの特定"
+  },
+  {
+    "question_number": 74,
+    "question": "ある企業は、過去数か月の AWS 利用料金をサービス別にグラフで確認し、傾向を分析したい。この目的に最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS CloudTrail",
+      "AWS Cost Explorer",
+      "AWS Artifact",
+      "Amazon Inspector"
+    ],
+    "correct_answer": "AWS Cost Explorer",
+    "correct_answer_index": 1,
+    "explanation": "AWS Cost Explorer は、過去の AWS の利用料金や使用量をサービス別、期間別などでグラフ表示し、傾向を分析できるツールである。AWS CloudTrail は API 呼び出しの記録、AWS Artifact はコンプライアンスレポートの入手、Amazon Inspector は脆弱性の評価に使うサービスであり、コストの傾向分析を目的とするものではない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.2 請求、予算、コスト管理のためのリソースの理解"
+  },
+  {
+    "question_number": 75,
+    "question": "ある企業は、同じ AWS アカウント内で複数のプロジェクトがリソースを利用しており、プロジェクトごとの費用を請求データ上で区別したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "リージョンを分けて構築する",
+      "IAM ユーザーを分けて作成する",
+      "コスト配分タグを有効化する",
+      "セキュリティグループを分ける"
+    ],
+    "correct_answer": "コスト配分タグを有効化する",
+    "correct_answer_index": 2,
+    "explanation": "リソースにプロジェクト名などのタグを付け、そのタグをコスト配分タグとして有効化すると、請求データやコスト分析でタグごとに費用を集計できる。リージョンや IAM ユーザー、セキュリティグループを分けても、それ自体はプロジェクト単位の費用を区別する仕組みではなく、目的に合わない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.2 請求、予算、コスト管理のためのリソースの理解"
+  },
+  {
+    "question_number": 76,
+    "question": "ある企業は、サードパーティ製のセキュリティソフトウェアを探し、AWS の請求にまとめて支払える形で導入したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Artifact",
+      "AWS Outposts",
+      "AWS Snowball",
+      "AWS Marketplace"
+    ],
+    "correct_answer": "AWS Marketplace",
+    "correct_answer_index": 3,
+    "explanation": "AWS Marketplace は、サードパーティのソフトウェアやサービスを検索、購入、デプロイできるデジタルカタログであり、利用料金を AWS の請求にまとめられる。AWS Artifact はコンプライアンス文書の入手、AWS Outposts はオンプレミスで AWS インフラを使うサービス、AWS Snowball はデータ移行用デバイスであり、ソフトウェアの購入には使わない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.3 技術リソースと AWS サポートオプションの特定"
+  },
+  {
+    "question_number": 77,
+    "question": "ある企業は、自社が利用している AWS サービスに影響するイベントや予定されたメンテナンスの情報を確認したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Health Dashboard",
+      "AWS Trusted Advisor",
+      "Amazon CloudWatch",
+      "AWS Cost Explorer"
+    ],
+    "correct_answer": "AWS Health Dashboard",
+    "correct_answer_index": 0,
+    "explanation": "AWS Health Dashboard は、AWS サービスの稼働状況や、自分のアカウントのリソースに影響するイベント、予定されたメンテナンスなどの情報を提供する。AWS Trusted Advisor はベストプラクティスに基づく推奨事項、Amazon CloudWatch は自分のリソースのメトリクスやログの監視、AWS Cost Explorer はコスト分析に使うものである。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.3 技術リソースと AWS サポートオプションの特定"
+  },
+  {
+    "question_number": 78,
+    "question": "ある開発者は、AWS の技術的な疑問について、コミュニティの専門家や他の利用者から回答を得られる場を利用したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Budgets",
+      "AWS re:Post",
+      "AWS Artifact",
+      "AWS Marketplace"
+    ],
+    "correct_answer": "AWS re:Post",
+    "correct_answer_index": 1,
+    "explanation": "AWS re:Post は、AWS に関する技術的な質問を投稿し、コミュニティの専門家や他の利用者から回答を得られる Q&A サービスである。AWS Budgets は予算の設定と通知、AWS Artifact はコンプライアンスレポートの入手、AWS Marketplace はサードパーティ製品の購入に使うものであり、技術的な質問の場ではない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.3 技術リソースと AWS サポートオプションの特定"
+  },
+  {
+    "question_number": 79,
+    "question": "ある学生は、AWS を学習するために、一定の範囲内で費用をかけずにいくつかのサービスを試したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "リザーブドインスタンスを購入する",
+      "Savings Plans を購入する",
+      "AWS 無料利用枠を活用する",
+      "スポットインスタンスを利用する"
+    ],
+    "correct_answer": "AWS 無料利用枠を活用する",
+    "correct_answer_index": 2,
+    "explanation": "AWS 無料利用枠は、対象のサービスを定められた範囲内で無料で利用できる仕組みであり、学習目的で費用をかけずに試すのに適している。リザーブドインスタンスや Savings Plans は長期の利用を約束して割引を受ける購入方法であり、スポットインスタンスも割安ではあるが費用は発生するため、無料で試す目的には合わない。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.1 AWS の料金モデルの比較"
+  },
+  {
+    "question_number": 80,
+    "question": "ある企業は、AWS 上でのシステム構築を支援してくれる、AWS の認定を受けた外部のコンサルティング企業を探したい。最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Partner Network",
+      "AWS Health Dashboard",
+      "AWS Systems Manager",
+      "AWS Service Catalog"
+    ],
+    "correct_answer": "AWS Partner Network",
+    "correct_answer_index": 0,
+    "explanation": "AWS Partner Network（APN）は、AWS を活用したサービスやソリューションを提供するコンサルティング企業やソフトウェア企業のグローバルなプログラムであり、構築を支援するパートナーを探すのに適している。AWS Health Dashboard はイベント情報の確認、AWS Systems Manager はリソースの運用管理、AWS Service Catalog は承認済み製品の管理に使うものである。",
+    "major_category": "請求、料金、およびサポート",
+    "category": "4.3 技術リソースと AWS サポートオプションの特定"
   }
 ]
 </script>
