@@ -1455,6 +1455,201 @@
     "explanation": "大規模な移行など専門的な支援が必要な場合は、AWS パートナーネットワーク（APN）のコンサルティングパートナーや AWS Professional Services に依頼できる。re:Post はコミュニティによる Q&A で、プロジェクト全体の支援は期待できない。Trusted Advisor はベストプラクティスの推奨、Health Dashboard は AWS のサービスの状態とイベントの通知を提供するもので、移行の実行支援ではない。",
     "major_category": "請求、料金、およびサポート",
     "category": "4.3 技術リソースと AWS サポートオプションの特定"
+  },
+  {
+    "question_number": 61,
+    "question": "ある企業は、自社で調達していたハードウェアの費用を、使った分だけ支払う形に変えたいと考えている。この変化を表す説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "設備投資を変動費に置き換えられる",
+      "変動費を設備投資に置き換えられる",
+      "運用費を固定の年額に置き換えられる",
+      "人件費を設備投資に置き換えられる"
+    ],
+    "correct_answer": "設備投資を変動費に置き換えられる",
+    "correct_answer_index": 0,
+    "explanation": "クラウドの利点の一つは、データセンターやサーバーへの先行投資（設備投資）を、使用した分だけ支払う変動費に置き換えられることである。変動費を設備投資に置き換えるのは逆の説明であり、運用費を固定年額にする、人件費を設備投資にするといった仕組みはクラウドの利点として説明されるものではない。",
+    "major_category": "クラウドの概念",
+    "category": "1.1 AWS クラウドの利点の定義"
+  },
+  {
+    "question_number": 62,
+    "question": "ある企業は、AWS への移行で自社のデータセンターを閉鎖した。これにより直接削減しやすいコストとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "アプリケーションの設計や開発の費用",
+      "施設の電力や空調、ラックの維持費用",
+      "業務部門の利用者向け教育の費用",
+      "ソフトウェアの要件定義にかかる費用"
+    ],
+    "correct_answer": "施設の電力や空調、ラックの維持費用",
+    "correct_answer_index": 1,
+    "explanation": "データセンターを閉鎖すると、施設の電力、空調、物理的なセキュリティ、ラックの維持などの費用は AWS 側が負担する形になり、直接削減しやすい。一方、アプリケーションの設計開発、利用者教育、要件定義は移行後も利用者側で必要となる作業であり、データセンター閉鎖によって直接なくなるコストではない。",
+    "major_category": "クラウドの概念",
+    "category": "1.4 クラウドエコノミクスの概念"
+  },
+  {
+    "question_number": 63,
+    "question": "ある企業は、季節イベントで一時的にアクセスが急増するウェブサイトを運用している。必要なときだけリソースを増やし、終われば減らせる性質を表すクラウドの特性として、最も適切なものを一つ選べ。",
+    "choices": [
+      "耐久性",
+      "可搬性",
+      "伸縮性",
+      "機密性"
+    ],
+    "correct_answer": "伸縮性",
+    "correct_answer_index": 2,
+    "explanation": "伸縮性（エラスティシティ）は、需要に応じてリソースを自動または迅速に増減できる性質であり、一時的なアクセス急増に対応する場面に合う。耐久性はデータが失われにくい性質、可搬性は別の環境へ移しやすい性質、機密性は許可された者だけが情報にアクセスできる性質であり、需要に応じたリソース増減を表すものではない。",
+    "major_category": "クラウドの概念",
+    "category": "1.1 AWS クラウドの利点の定義"
+  },
+  {
+    "question_number": 64,
+    "question": "ある企業は Amazon S3 にデータを保存している。責任共有モデルにおいて利用者の責任となるものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "ストレージを構成する物理ディスクの交換",
+      "データを保管する施設の物理的な警備",
+      "ストレージ基盤のハードウェアの保守",
+      "バケットポリシーやアクセス権限の設定"
+    ],
+    "correct_answer": "バケットポリシーやアクセス権限の設定",
+    "correct_answer_index": 3,
+    "explanation": "責任共有モデルでは、S3 のようなサービスでも、どのデータを保存し、誰にアクセスを許可するかというバケットポリシーやアクセス権限の設定は利用者の責任となる。物理ディスクの交換、施設の警備、ハードウェアの保守はいずれもクラウドそのもののセキュリティであり、AWS が責任を負う範囲である。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.1 AWS 責任共有モデルの理解"
+  },
+  {
+    "question_number": 65,
+    "question": "ある企業は、AWS アカウント内で行われたリソースの設定変更の履歴を記録し、過去のある時点での構成を確認できるようにしたい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Config",
+      "AWS Artifact",
+      "AWS Shield",
+      "Amazon Macie"
+    ],
+    "correct_answer": "AWS Config",
+    "correct_answer_index": 0,
+    "explanation": "AWS Config は、AWS リソースの構成を継続的に記録し、設定変更の履歴や過去のある時点の構成を確認できるサービスである。AWS Artifact はコンプライアンスレポートの入手、AWS Shield は DDoS 攻撃からの保護、Amazon Macie は S3 内の機密データの検出を行うサービスであり、構成変更の履歴管理を目的としたものではない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 66,
+    "question": "ある企業は、複数の IAM ユーザーに同じ権限をまとめて付与し、人事異動の際にも管理を簡単にしたい。IAM の機能として、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM ロール",
+      "IAM グループ",
+      "アクセスキー",
+      "パスワードポリシー"
+    ],
+    "correct_answer": "IAM グループ",
+    "correct_answer_index": 1,
+    "explanation": "IAM グループにポリシーを付与し、ユーザーをグループに追加・削除することで、複数ユーザーの権限を一括で管理できる。異動時はグループの所属を変えるだけでよい。IAM ロールは一時的な認証情報で権限を引き受ける仕組み、アクセスキーやパスワードポリシーは認証情報に関するものであり、権限の一括付与には当たらない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.3 AWS のアクセス管理機能の特定"
+  },
+  {
+    "question_number": 67,
+    "question": "ある企業は、公開しているウェブサイトを DDoS 攻撃から保護したいと考えている。追加料金なしですべての AWS 利用者に自動的に適用される保護として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Shield Advanced",
+      "AWS Firewall Manager",
+      "AWS Shield Standard",
+      "Amazon GuardDuty"
+    ],
+    "correct_answer": "AWS Shield Standard",
+    "correct_answer_index": 2,
+    "explanation": "AWS Shield Standard は、すべての AWS 利用者に追加料金なしで自動的に適用され、一般的なネットワーク層やトランスポート層の DDoS 攻撃から保護する。Shield Advanced は有料で高度な保護や支援を提供するもの、Firewall Manager は複数アカウントのルールを一元管理するもの、GuardDuty は脅威検出サービスである。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.4 セキュリティのためのコンポーネントとリソースの特定"
+  },
+  {
+    "question_number": 68,
+    "question": "ある企業は、AWS Organizations で管理する全アカウントに対し、特定のリージョン以外ではリソースを作成できないよう上限となる権限を設定したい。利用する機能として、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM のアクセス許可境界",
+      "S3 のバケットポリシー",
+      "セキュリティグループのルール",
+      "サービスコントロールポリシー"
+    ],
+    "correct_answer": "サービスコントロールポリシー",
+    "correct_answer_index": 3,
+    "explanation": "サービスコントロールポリシー（SCP）は、AWS Organizations の組織やOU、アカウントに対して、利用できる操作の上限を一元的に設定する機能である。アクセス許可境界は個々の IAM エンティティに対する上限、バケットポリシーは S3 バケット単位の制御、セキュリティグループは通信の制御であり、組織全体の制限には適さない。",
+    "major_category": "セキュリティとコンプライアンス",
+    "category": "2.2 セキュリティ、ガバナンス、コンプライアンスの概念"
+  },
+  {
+    "question_number": 69,
+    "question": "ある開発者は、ウェブアプリケーションのコードをアップロードするだけで、容量のプロビジョニングや負荷分散、スケーリングを自動で設定してほしいと考えている。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Elastic Beanstalk",
+      "AWS CloudTrail",
+      "Amazon CloudWatch",
+      "AWS Systems Manager"
+    ],
+    "correct_answer": "AWS Elastic Beanstalk",
+    "correct_answer_index": 0,
+    "explanation": "AWS Elastic Beanstalk は、アプリケーションのコードをアップロードすると、容量のプロビジョニング、負荷分散、Auto Scaling、監視などを自動で構成するサービスである。CloudTrail は API 操作の記録、CloudWatch はメトリクスやログの監視、Systems Manager はインスタンスの運用管理を行うサービスであり、アプリの自動デプロイ基盤ではない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.1 AWS でのデプロイと運用の方法の定義"
+  },
+  {
+    "question_number": 70,
+    "question": "AWS のグローバルインフラストラクチャにおけるアベイラビリティーゾーンの説明として、最も適切なものを一つ選べ。",
+    "choices": [
+      "複数のリージョンをまとめた地理的な大きな単位",
+      "リージョン内にある独立した1つ以上のデータセンター群",
+      "コンテンツをキャッシュして配信するための拠点",
+      "利用者の拠点に設置されるAWSのハードウェア"
+    ],
+    "correct_answer": "リージョン内にある独立した1つ以上のデータセンター群",
+    "correct_answer_index": 1,
+    "explanation": "アベイラビリティーゾーンは、リージョン内にある1つ以上の独立したデータセンターで構成され、電源やネットワークが冗長化されている。複数リージョンをまとめた単位という概念はなく、コンテンツをキャッシュする拠点はエッジロケーション、利用者の拠点に設置されるハードウェアは AWS Outposts の説明である。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.2 AWS グローバルインフラストラクチャの定義"
+  },
+  {
+    "question_number": 71,
+    "question": "ある企業は、ライセンスの都合で、物理サーバーを自社専用に割り当てた状態で EC2 インスタンスを実行したい。利用するオプションとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "スポットインスタンス",
+      "Savings Plans",
+      "Dedicated Hosts",
+      "オンデマンドインスタンス"
+    ],
+    "correct_answer": "Dedicated Hosts",
+    "correct_answer_index": 2,
+    "explanation": "Dedicated Hosts は、EC2 インスタンス用の物理サーバーを利用者専用に割り当てるオプションで、ソケットやコア単位のライセンスを持ち込む場合などに使われる。スポットインスタンスは空き容量を割引価格で使う購入方法、Savings Plans は利用量の確約による割引、オンデマンドは確約なしの従量課金であり、物理サーバーの専有を保証しない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.3 AWS コンピューティングサービスの特定"
+  },
+  {
+    "question_number": 72,
+    "question": "ある企業は、大量の業務データを集約し、複雑な集計クエリで分析するデータウェアハウスを構築したい。利用するサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon DynamoDB",
+      "Amazon ElastiCache",
+      "Amazon Neptune",
+      "Amazon Redshift"
+    ],
+    "correct_answer": "Amazon Redshift",
+    "correct_answer_index": 3,
+    "explanation": "Amazon Redshift は、大量のデータに対して SQL による複雑な集計・分析を高速に実行できるデータウェアハウスサービスである。DynamoDB はキーと値によるNoSQLデータベース、ElastiCache はインメモリキャッシュ、Neptune は関係性を扱うグラフデータベースであり、いずれも大規模な分析用データウェアハウスを主な用途としていない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.4 AWS データベースサービスの特定"
+  },
+  {
+    "question_number": 73,
+    "question": "ある企業は、顧客からの問い合わせ文から感情や主要なフレーズを自動で抽出したい。機械学習の専門知識なしで使えるサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Comprehend",
+      "Amazon Polly",
+      "Amazon Rekognition",
+      "Amazon Textract"
+    ],
+    "correct_answer": "Amazon Comprehend",
+    "correct_answer_index": 0,
+    "explanation": "Amazon Comprehend は自然言語処理サービスで、テキストから感情、主要なフレーズ、エンティティなどを抽出できる。Amazon Polly はテキストを音声に変換するサービス、Rekognition は画像や動画の分析、Textract は文書からテキストや表を抽出するサービスであり、文章の感情分析を主な目的とするものではない。",
+    "major_category": "クラウドテクノロジーとサービス",
+    "category": "3.7 AWS の AI/ML サービスと分析サービスの特定"
   }
 ]
 </script>
