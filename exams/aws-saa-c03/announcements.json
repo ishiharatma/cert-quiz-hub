@@ -1,0 +1,10 @@
+{
+  "maxDisplay": 5,
+  "expiryDays": 30,
+  "notices": [
+    {
+      "date": "2026/12/27",
+      "content": "AWS Certified Solutions Architect - Associate (SAA-C03) の学習ガイドと60問の想定問題集を公開しました。"
+    }
+  ]
+}

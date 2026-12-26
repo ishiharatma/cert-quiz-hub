@@ -1,0 +1,1842 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Solutions Architect - Professional (SAP-C03) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #1f4e79;
+    --accent-dark: #163a5c;
+    --accent-tint: #e6eef6;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #fdeee3; color: #a04000; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fdf6dc; color: #8a6d00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #116466; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>AWS Certified Solutions Architect - Professional (SAP-C03) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/aws-sap-c03/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="クラウド向けのアーキテクチャ設計と実装">第1分野：クラウド向けのアーキテクチャ設計と実装</option>
+          <option value="セキュリティ、コンプライアンス、ガバナンス">第2分野：セキュリティ、コンプライアンス、ガバナンス</option>
+          <option value="コスト最適化アーキテクチャの設計">第3分野：コスト最適化アーキテクチャの設計</option>
+          <option value="回復性、移行、事業継続">第4分野：回復性、移行、事業継続</option>
+          <option value="運用上の優秀性と自動化">第5分野：運用上の優秀性と自動化</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  AWS Certified Solutions Architect - Professional (SAP-C03) の学習用・非公式の想定問題集です。AWS 公式の試験問題・練習問題を転載したものではありません。内容の正確性には配慮していますが、AWS 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "ある EC サイトでは、注文受付後に在庫引当・決済・配送手配の各サービスへ処理を連携している。現在は注文サービスが各サービスの API を同期で順に呼び出しており、配送サービスの障害時に注文受付自体が失敗している。注文受付の可用性を高めつつ、各サービスが独立して処理できるようにする設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "注文サービスから各サービスの API を並列に同期呼び出しし、タイムアウトを短くする",
+      "注文イベントを SNS トピックに発行し、各サービス専用の SQS キューで購読する",
+      "各サービスの API の前段に ALB を配置し、ヘルスチェックで障害を検知させる",
+      "注文データを共有 RDS に書き込み、各サービスが定期的にテーブルを読み取る"
+    ],
+    "correct_answer": "注文イベントを SNS トピックに発行し、各サービス専用の SQS キューで購読する",
+    "correct_answer_index": 1,
+    "explanation": "SNS と SQS を組み合わせたファンアウトでは、注文サービスはイベントを発行するだけで済み、各サービスは専用キューから自分のペースで処理できる。配送サービスが停止してもメッセージはキューに残るため注文受付は継続できる。並列の同期呼び出しやALBの追加では呼び出し先障害の影響を切り離せず、共有DBのポーリングはサービス間の結合を強め遅延も生じる。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.1 クラウド向けアーキテクチャの設計"
+  },
+  {
+    "question_number": 2,
+    "question": "ある企業は、受注処理を「与信確認→在庫引当→出荷指示」の順に実行し、途中で失敗した場合は完了済みの手順を取り消す補償処理を行う必要がある。各手順は Lambda 関数として実装済みで、処理は最大で数時間かかることがある。実行状態を可視化し、再試行と補償処理を宣言的に定義できる設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "SQS キューを手順ごとに用意し、各 Lambda 関数が次のキューへ送信する",
+      "EventBridge のスケジュールで各 Lambda 関数を一定間隔で順に起動する",
+      "Step Functions の Express ワークフローで各手順と補償処理を同期実行する",
+      "Step Functions の標準ワークフローで各手順と Catch による補償処理を定義する"
+    ],
+    "correct_answer": "Step Functions の標準ワークフローで各手順と Catch による補償処理を定義する",
+    "correct_answer_index": 3,
+    "explanation": "Step Functions の標準ワークフローは最長1年の長時間実行に対応し、実行履歴の可視化や Retry・Catch による再試行と補償処理（Saga パターン）を宣言的に定義できる。Express ワークフローは最長5分の短時間・大量処理向けで数時間の処理には使えない。キューの連鎖やスケジュール起動では全体の状態管理や補償処理を各関数に実装する必要があり、可視化も難しい。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.1 クラウド向けアーキテクチャの設計"
+  },
+  {
+    "question_number": 3,
+    "question": "ある SaaS 事業者は、テナントごとにデータを分離したマルチテナントアプリケーションを Amazon DynamoDB 上で提供している。1 つのテーブルを全テナントで共有しつつ、アプリケーションのコードの不具合があっても他テナントのデータにアクセスできないようにしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "テナント ID をパーティションキーに含め、IAM ポリシーの LeadingKeys 条件で制限する",
+      "テナントごとにグローバルセカンダリインデックスを作成し、参照先を分離する",
+      "テナント ID をソートキーに含め、アプリケーション側のクエリ条件で常に絞り込む",
+      "テナントごとに DynamoDB Streams を有効化し、不正なアクセスを事後に検知する"
+    ],
+    "correct_answer": "テナント ID をパーティションキーに含め、IAM ポリシーの LeadingKeys 条件で制限する",
+    "correct_answer_index": 0,
+    "explanation": "DynamoDB の IAM ポリシーでは dynamodb:LeadingKeys 条件キーを使い、アクセスできるパーティションキー値を制限できる。テナントごとの認証情報にこの制限をかければ、コードに不具合があっても他テナントの項目にはアクセスできない。アプリケーション側の絞り込みだけでは不具合時に防げず、Streams による事後検知やGSIの分割は分離の強制にならない。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.1 クラウド向けアーキテクチャの設計"
+  },
+  {
+    "question_number": 4,
+    "question": "ある企業では、複数の AWS アカウントで稼働するマイクロサービス同士を、VPC の CIDR 重複を気にせずに HTTP/gRPC で接続したい。サービス単位でのアクセス制御ポリシーを適用し、ネットワーク接続の構成を各チームが個別に管理しなくて済むようにしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "VPC ピアリングを全 VPC 間で構成し、ルートテーブルでサービスを制御する",
+      "各サービスの前段に NLB を配置し、PrivateLink のエンドポイントを個別に作成する",
+      "Amazon VPC Lattice のサービスネットワークを RAM で共有し、認証ポリシーを設定する",
+      "Transit Gateway で全 VPC を接続し、セキュリティグループでサービスを制御する"
+    ],
+    "correct_answer": "Amazon VPC Lattice のサービスネットワークを RAM で共有し、認証ポリシーを設定する",
+    "correct_answer_index": 2,
+    "explanation": "VPC Lattice はアプリケーション層のサービス間接続サービスで、CIDR が重複する VPC 間でも接続でき、サービスネットワークを AWS RAM でアカウント間共有できる。IAM ベースの認証ポリシーでサービス単位のアクセス制御も可能である。Transit Gateway や VPC ピアリングは CIDR 重複に対応できず、PrivateLink の個別構成はサービスが増えると管理負荷が大きい。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.1 クラウド向けアーキテクチャの設計"
+  },
+  {
+    "question_number": 5,
+    "question": "ある企業は、社内規程や手順書（S3 に保存された PDF）をもとに従業員の質問に回答する生成 AI アシスタントを構築したい。回答には根拠となる文書を示す必要があり、文書の更新も定期的に反映したい。運用負荷を最小にする設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "基盤モデルを社内文書でファインチューニングし、文書更新のたびに再学習する",
+      "すべての文書をプロンプトに毎回連結して基盤モデルに入力し、回答を生成する",
+      "Bedrock ナレッジベースで S3 をデータソースにし、同期ジョブで取り込みを更新する",
+      "SageMaker AI で独自の埋め込みモデルとベクトル検索基盤を一から構築する"
+    ],
+    "correct_answer": "Bedrock ナレッジベースで S3 をデータソースにし、同期ジョブで取り込みを更新する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Bedrock ナレッジベースは、S3 などのデータソースからの取り込み・チャンク化・埋め込み・ベクトルストアへの格納を管理し、検索拡張生成（RAG）で引用元付きの回答を返せる。データソースの同期で更新も反映できる。ファインチューニングは文書更新への追従や根拠提示に向かず、全文の連結はコンテキスト長とコストの面で非現実的である。独自基盤の構築は運用負荷が大きい。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.2 AI/MLサービスのアーキテクチャへの統合"
+  },
+  {
+    "question_number": 6,
+    "question": "ある企業は、社内のチケット管理システムやデータベースを呼び出して処理を進める AI エージェントを本番運用したい。エージェントの実行環境をセッションごとに分離し、外部ツールへのアクセスに必要な認証情報を安全に扱い、サーバー管理なしでスケールさせたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Bedrock AgentCore のランタイムと Identity を使ってエージェントを実行する",
+      "Lambda 関数にエージェントを実装し、認証情報をコード内に定数として埋め込む",
+      "ECS タスクでエージェントを実行し、全ツール共通の IAM ユーザーキーを渡す",
+      "EC2 上でエージェントを常駐実行し、認証情報をインスタンスの環境変数に置く"
+    ],
+    "correct_answer": "Amazon Bedrock AgentCore のランタイムと Identity を使ってエージェントを実行する",
+    "correct_answer_index": 0,
+    "explanation": "Amazon Bedrock AgentCore は AI エージェントを本番運用するためのサービス群で、Runtime はセッション分離されたサーバーレスな実行環境を提供し、Identity はエージェントが外部ツールにアクセスする際の認証・認可を管理する。環境変数やコードへの認証情報の埋め込み、共通の長期アクセスキーの共有は漏えいリスクが高く、最小権限の原則にも反する。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.2 AI/MLサービスのアーキテクチャへの統合"
+  },
+  {
+    "question_number": 7,
+    "question": "ある企業は、SageMaker AI で学習した不正検知モデルをリアルタイム推論に使う。トラフィックは日中に多く夜間はほぼゼロで、1 回の推論は数百ミリ秒で終わる。夜間のコストを抑えつつ、日中は低いレイテンシーを保ちたい。ただし最初の呼び出し時の多少の遅延は許容される。この要件に合うエンドポイントの選択として、最も適切なものを一つ選べ。",
+    "choices": [
+      "SageMaker AI の非同期推論エンドポイントでキューを経由する",
+      "SageMaker AI のバッチ変換ジョブを夜間に実行する",
+      "大きめのインスタンスでリアルタイム推論エンドポイントを常時稼働する",
+      "SageMaker AI のサーバーレス推論エンドポイントを使う"
+    ],
+    "correct_answer": "SageMaker AI のサーバーレス推論エンドポイントを使う",
+    "correct_answer_index": 3,
+    "explanation": "SageMaker AI のサーバーレス推論は、トラフィックに応じて自動的にスケールし、リクエストがない間はコンピュート料金がかからない。コールドスタートによる初回遅延が許容される断続的なトラフィックに適する。バッチ変換はリアルタイム推論に使えず、常時稼働のエンドポイントは夜間も料金が発生する。非同期推論は大きなペイロードや長時間処理向けである。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.2 AI/MLサービスのアーキテクチャへの統合"
+  },
+  {
+    "question_number": 8,
+    "question": "ある製造業の企業は、オンプレミスのデータセンターと AWS の複数 VPC を接続したい。帯域は 10 Gbps 程度が必要で、通信はインターネットを経由させず、将来 VPC が数十に増えても接続構成をシンプルに保ちたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Direct Connect のプライベート VIF を VPC ごとに作成し、各仮想プライベートゲートウェイに接続する",
+      "Direct Connect のトランジット VIF で Direct Connect ゲートウェイと Transit Gateway を接続する",
+      "Site-to-Site VPN を VPC ごとに構成し、オンプレミスのルーターで経路を集約する",
+      "Direct Connect のパブリック VIF を作成し、各 VPC のパブリックサブネットに接続する"
+    ],
+    "correct_answer": "Direct Connect のトランジット VIF で Direct Connect ゲートウェイと Transit Gateway を接続する",
+    "correct_answer_index": 1,
+    "explanation": "Direct Connect のトランジット VIF を Direct Connect ゲートウェイ経由で Transit Gateway に関連付ければ、1 本の接続から多数の VPC へハブ＆スポーク型で到達でき、VPC が増えても構成が簡潔に保てる。VPC ごとのプライベート VIF は数が増えると管理が煩雑になる。VPN はインターネット経由で帯域も限られ、パブリック VIF は AWS のパブリックエンドポイント向けである。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.3 ハイブリッドクラウド統合パターンの設計"
+  },
+  {
+    "question_number": 9,
+    "question": "ある企業は、オンプレミスの Active Directory 統合 DNS で管理する corp.example.com の名前を、AWS 上の VPC 内のワークロードから解決したい。また、オンプレミスのサーバーから Route 53 のプライベートホストゾーンのレコードを解決したい。この双方向の名前解決を実現する設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "プライベートホストゾーンに corp.example.com のレコードをすべて手動で複製する",
+      "Route 53 Resolver のインバウンドとアウトバウンドのエンドポイント、転送ルールを構成する",
+      "オンプレミスの DNS サーバーで VPC の CIDR の 2 番目のアドレスに直接転送する",
+      "VPC の DHCP オプションセットでオンプレミスの DNS サーバーだけを指定する"
+    ],
+    "correct_answer": "Route 53 Resolver のインバウンドとアウトバウンドのエンドポイント、転送ルールを構成する",
+    "correct_answer_index": 1,
+    "explanation": "Route 53 Resolver のアウトバウンドエンドポイントと転送ルールで VPC からオンプレミス DNS へクエリを転送し、インバウンドエンドポイントでオンプレミスからのクエリを受け付けてプライベートホストゾーンを解決させるのが標準的なハイブリッド DNS 構成である。DHCP でオンプレミス DNS だけを指定するとプライベートホストゾーンが解決できない。VPC の .2 アドレスは VPC 外から直接利用できない。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.3 ハイブリッドクラウド統合パターンの設計"
+  },
+  {
+    "question_number": 10,
+    "question": "ある企業は、オンプレミスの NFS ファイルサーバー上の約 200 TB のデータを Amazon EFS に移し、移行期間中は差分を定期的に同期したい。転送の暗号化、データ整合性の検証、帯域の制御をマネージドで行いたい。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "EC2 インスタンスで rsync を定期実行し、EFS に差分をコピーする",
+      "AWS Storage Gateway のファイルゲートウェイを配置して S3 に書き込む",
+      "AWS Transfer Family の SFTP サーバーを作成してファイルを送信させる",
+      "AWS DataSync のエージェントをオンプレミスに配置して転送タスクを実行する"
+    ],
+    "correct_answer": "AWS DataSync のエージェントをオンプレミスに配置して転送タスクを実行する",
+    "correct_answer_index": 3,
+    "explanation": "AWS DataSync はオンプレミスの NFS や SMB から EFS、FSx、S3 へのデータ転送を管理するサービスで、転送時の暗号化、整合性検証、帯域制限、スケジュール実行による差分同期に対応する。ファイルゲートウェイは S3 へのハイブリッドアクセス用で EFS への移行には向かない。Transfer Family は取引先とのファイル授受向けで、rsync の自前運用は検証や監視を自作する必要がある。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.3 ハイブリッドクラウド統合パターンの設計"
+  },
+  {
+    "question_number": 11,
+    "question": "ある企業は、数十の AWS アカウントの VPC にプライベート IP アドレスを割り当てている。CIDR の重複が頻発しており、組織全体で IP アドレスの割り当てを計画・追跡し、新しい VPC には重複しない CIDR を自動的に払い出したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon VPC IPAM を Organizations と統合し、プールから CIDR を割り当てる",
+      "Transit Gateway のルートテーブルで重複する CIDR の経路を自動で除外する",
+      "AWS Config ルールで VPC の CIDR を記録し、重複を見つけたら手動で修正する",
+      "各アカウントの VPC 作成時に、担当者が共有スプレッドシートで CIDR を管理する"
+    ],
+    "correct_answer": "Amazon VPC IPAM を Organizations と統合し、プールから CIDR を割り当てる",
+    "correct_answer_index": 0,
+    "explanation": "Amazon VPC IPAM は AWS Organizations と統合でき、IP アドレスプールを階層的に定義して各アカウントの VPC に重複のない CIDR を自動的に割り当て、使用状況を監視できる。スプレッドシート管理は人的ミスを防げず、Config による事後検知では重複自体を防げない。Transit Gateway のルートテーブルには重複 CIDR を自動的に解消する機能はない。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.4 ネットワークアーキテクチャの設計"
+  },
+  {
+    "question_number": 12,
+    "question": "ある企業は、全 VPC のインターネット向けとVPC 間の通信を、ステートフルなルールとドメイン名によるフィルタリングで一元的に検査したい。検査用のアプライアンスは自社で運用せず、検査は集約したインスペクション VPC で行いたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各 VPC の NAT ゲートウェイでドメイン名によるフィルタリングを有効化する",
+      "各 VPC のネットワーク ACL にドメイン名ごとの許可ルールを追加して検査する",
+      "Transit Gateway で集約し、Network Firewall で一元的に検査する",
+      "各 VPC のセキュリティグループに送信先のドメイン名ごとのルールを追加する"
+    ],
+    "correct_answer": "Transit Gateway で集約し、Network Firewall で一元的に検査する",
+    "correct_answer_index": 2,
+    "explanation": "AWS Network Firewall はマネージドのステートフルファイアウォールで、ドメインリストによるフィルタリングや IPS ルールに対応する。Transit Gateway で各 VPC の通信をインスペクション VPC に集約すれば一元的に検査できる。ネットワーク ACL とセキュリティグループは IP やポートで制御し、ドメイン名による制御はできない。NAT ゲートウェイにもフィルタリング機能はない。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.4 ネットワークアーキテクチャの設計"
+  },
+  {
+    "question_number": 13,
+    "question": "ある企業は、SaaS として提供している API を、多数の顧客の VPC からインターネットを経由せずに利用させたい。顧客の VPC とは CIDR が重複する可能性があり、顧客側に自社 VPC 全体へのルーティングを許可したくない。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Transit Gateway を顧客と共有し、ルートテーブルで顧客ごとに経路を分ける",
+      "Site-to-Site VPN を顧客ごとに構成し、API への経路だけを広報する",
+      "NLB の前段で VPC エンドポイントサービスを作成し、PrivateLink で公開する",
+      "顧客の VPC と VPC ピアリングを構成し、ルートテーブルで宛先を限定する"
+    ],
+    "correct_answer": "NLB の前段で VPC エンドポイントサービスを作成し、PrivateLink で公開する",
+    "correct_answer_index": 2,
+    "explanation": "AWS PrivateLink で NLB を背後に持つエンドポイントサービスを公開すると、顧客は自 VPC 内のインターフェイスエンドポイント経由で API に接続でき、CIDR の重複も問題にならない。通信はサービス単位に限られ、VPC 全体へのルーティングは不要である。VPC ピアリングや Transit Gateway は CIDR 重複に対応できず、ネットワーク全体の接続となる。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.4 ネットワークアーキテクチャの設計"
+  },
+  {
+    "question_number": 14,
+    "question": "ある企業は、S3 上のデータレイクに対して、複数の部署が Athena と Redshift Spectrum でクエリを実行している。テーブル単位だけでなく列単位や行単位でアクセス権を一元管理し、部署ごとに参照できる範囲を制限したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Lake Formation でデータカタログに対する列・行レベルの権限を付与する",
+      "Glue クローラーを部署ごとに作成し、別々のデータカタログを作成する",
+      "S3 バケットポリシーでプレフィックスごとに部署の IAM ロールを制限する",
+      "部署ごとに S3 バケットを分け、必要な列だけを含むコピーを作成する"
+    ],
+    "correct_answer": "AWS Lake Formation でデータカタログに対する列・行レベルの権限を付与する",
+    "correct_answer_index": 0,
+    "explanation": "AWS Lake Formation は Glue データカタログ上のデータベース・テーブルに対し、列レベル、行レベル、セルレベルのきめ細かな権限を一元的に管理でき、Athena や Redshift Spectrum などの統合サービスで適用される。S3 バケットポリシーはオブジェクト単位の制御で列や行を制限できない。部署別のコピーやカタログの分割はデータの重複と管理負荷を増やす。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.5 データ・ストレージ・データベースアーキテクチャの設計"
+  },
+  {
+    "question_number": 15,
+    "question": "あるグローバル企業は、複数リージョンの利用者が同じユーザープロファイルを読み書きするアプリケーションを運用している。各リージョンでローカルに低レイテンシーで書き込み、リージョン障害時も他リージョンで書き込みを継続したい。データは キーと値で参照される。この要件を満たすデータベース設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Aurora Global Database で 1 つのプライマリリージョンに書き込む",
+      "RDS for MySQL のクロスリージョンリードレプリカを各リージョンに作成する",
+      "ElastiCache のクラスターを各リージョンに作成し、定期的にコピーする",
+      "DynamoDB グローバルテーブルで各リージョンにレプリカを作成する"
+    ],
+    "correct_answer": "DynamoDB グローバルテーブルで各リージョンにレプリカを作成する",
+    "correct_answer_index": 3,
+    "explanation": "DynamoDB グローバルテーブルは複数リージョンにレプリカを持ち、各リージョンで読み書きできるマルチアクティブ構成で、リージョン障害時も他リージョンで書き込みを継続できる。キーと値によるアクセスにも適する。Aurora Global Database は通常プライマリリージョンでのみ書き込み、RDS のリードレプリカは読み取り専用である。ElastiCache の定期コピーは永続的な一貫性を保証しない。",
+    "major_category": "クラウド向けのアーキテクチャ設計と実装",
+    "category": "1.5 データ・ストレージ・データベースアーキテクチャの設計"
+  },
+  {
+    "question_number": 16,
+    "question": "ある企業は、外部 IdP（SAML 2.0 対応）で管理する従業員が、Organizations 配下の数百の AWS アカウントへシングルサインオンできるようにしたい。ユーザーとグループは IdP から自動的に同期し、アカウントごとの権限はグループ単位で一元的に割り当てたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントに IAM の SAML プロバイダーを作成し、IdP 側でロールを個別に設定する",
+      "IAM Identity Center で外部 IdP と SCIM 連携し、許可セットをグループに割り当てる",
+      "各アカウントに IAM ユーザーを作成し、IdP の情報を定期的にスクリプトで同期する",
+      "Amazon Cognito ユーザープールで IdP と連携し、各アカウントのロールを引き受ける"
+    ],
+    "correct_answer": "IAM Identity Center で外部 IdP と SCIM 連携し、許可セットをグループに割り当てる",
+    "correct_answer_index": 1,
+    "explanation": "IAM Identity Center は外部 IdP を ID ソースとして SAML でフェデレーションし、SCIM によるユーザーとグループの自動プロビジョニングに対応する。許可セットをグループとアカウントに割り当てれば、数百アカウントの権限を一元管理できる。各アカウントへの SAML プロバイダー設定は管理が煩雑で、IAM ユーザーは長期認証情報を増やす。Cognito はアプリ利用者向けの認証サービスである。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.1 アイデンティティセキュリティアーキテクチャの設計"
+  },
+  {
+    "question_number": 17,
+    "question": "ある企業は、開発チームが自分でアプリケーション用の IAM ロールを作成できるようにしたい。ただし、作成されたロールが開発チームに許可された範囲を超える権限を持たないよう、権限の上限を強制したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "作成されたロールに付与するインラインポリシーを事後に削除する",
+      "ロール作成時にアクセス許可の境界の付与を条件で必須にする",
+      "開発チームのロールにセッションポリシーを付与して上限を設ける",
+      "開発チームに AdministratorAccess を付与し、作成後に監査する"
+    ],
+    "correct_answer": "ロール作成時にアクセス許可の境界の付与を条件で必須にする",
+    "correct_answer_index": 1,
+    "explanation": "アクセス許可の境界は IAM エンティティが持てる最大の権限を定める仕組みで、iam:CreateRole などに iam:PermissionsBoundary 条件キーを付けて境界の付与を必須にすると、開発チームが作るロールの権限上限を強制できる。管理者権限の付与と事後監査では予防にならない。セッションポリシーは引き受けたセッションの権限を絞るもので、新しく作られるロールの上限にはならない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.1 アイデンティティセキュリティアーキテクチャの設計"
+  },
+  {
+    "question_number": 18,
+    "question": "ある企業は、オンプレミスのサーバーで動くバッチ処理から S3 にデータをアップロードしている。現在は IAM ユーザーのアクセスキーを設定ファイルに保存しているが、長期認証情報をなくしたい。社内には X.509 証明書を発行する認証局がある。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 バケットポリシーで社内のグローバル IP からのアクセスだけを許可する",
+      "アクセスキーを Secrets Manager に保存し、90 日ごとに自動ローテーションする",
+      "オンプレミスサーバーを Systems Manager のハイブリッドノードに登録して S3 を操作する",
+      "IAM Roles Anywhere で社内 CA を信頼アンカーに登録し、一時認証情報を取得する"
+    ],
+    "correct_answer": "IAM Roles Anywhere で社内 CA を信頼アンカーに登録し、一時認証情報を取得する",
+    "correct_answer_index": 3,
+    "explanation": "IAM Roles Anywhere は、信頼アンカーとして登録した認証局が発行した X.509 証明書を使い、AWS 外のワークロードが IAM ロールの一時認証情報を取得できる仕組みで、長期アクセスキーを不要にできる。Secrets Manager でのローテーションでも長期キー自体は残る。IP 制限は認証の代わりにならず、Systems Manager への登録だけではバッチ処理用の認証情報の課題は解決しない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.1 アイデンティティセキュリティアーキテクチャの設計"
+  },
+  {
+    "question_number": 19,
+    "question": "ある企業は、組織外の AWS アカウントや外部プリンシパルに対して、S3 バケット、KMS キー、IAM ロールなどのリソースが意図せず共有されていないかを継続的に把握したい。新しいポリシーを適用する前にも外部アクセスの有無を検証したい。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "IAM Access Analyzer で組織をゾーンオブトラストとする外部アクセスアナライザーを作成する",
+      "Amazon GuardDuty で組織全体の脅威検出を有効化し、検出結果を集約する",
+      "AWS CloudTrail の組織の証跡で全リソースの API 呼び出しを記録する",
+      "Amazon Macie で S3 バケット内の機密データを自動検出する"
+    ],
+    "correct_answer": "IAM Access Analyzer で組織をゾーンオブトラストとする外部アクセスアナライザーを作成する",
+    "correct_answer_index": 0,
+    "explanation": "IAM Access Analyzer の外部アクセスアナライザーは、組織やアカウントを信頼ゾーンとして、その外部から S3 バケット、KMS キー、IAM ロールなどにアクセス可能なリソースポリシーを検出する。ポリシーの検証機能で適用前の確認も行える。GuardDuty は脅威検出、CloudTrail は API の記録、Macie は機密データの検出であり、外部共有の分析を目的としたものではない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.1 アイデンティティセキュリティアーキテクチャの設計"
+  },
+  {
+    "question_number": 20,
+    "question": "ある金融機関は、規制により暗号鍵を FIPS 140 検証済みのシングルテナントの HSM で管理し、鍵の保管機器を自社が専有することを求められている。AWS 側で HSM の可用性やパッチ適用は管理してほしい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS KMS の AWS マネージドキーを使い、キーポリシーで制限する",
+      "AWS Secrets Manager に鍵素材を保存し、アクセスを制限する",
+      "AWS CloudHSM クラスターを複数 AZ に作成し、鍵を管理する",
+      "AWS KMS のカスタマーマネージドキーで自動ローテーションを有効にする"
+    ],
+    "correct_answer": "AWS CloudHSM クラスターを複数 AZ に作成し、鍵を管理する",
+    "correct_answer_index": 2,
+    "explanation": "AWS CloudHSM は顧客専有のシングルテナント HSM を提供し、AWS がハードウェアのプロビジョニングやパッチ適用を行う一方、鍵とユーザーの管理は顧客が単独で行う。専有 HSM を求める規制要件に適する。KMS もFIPS 140 検証済みの HSM を使うがマルチテナントのマネージドサービスであり、専有の要件は満たさない。Secrets Manager は鍵の保管用の HSM ではない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.2 暗号化と鍵管理戦略の実装"
+  },
+  {
+    "question_number": 21,
+    "question": "ある企業は、社内マイクロサービス間の通信を相互 TLS で暗号化し、各サービスのクライアント証明書とサーバー証明書を社内専用の認証局で発行したい。証明書の失効管理も行い、認証局の運用基盤は自社で持ちたくない。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "EC2 上にオープンソースの認証局を構築し、証明書を発行する",
+      "ACM のパブリック証明書を各サービスのドメインに発行して使う",
+      "AWS Private CA でプライベート認証局を作成し、証明書を発行する",
+      "自己署名証明書を各サービスで生成し、信頼ストアに個別登録する"
+    ],
+    "correct_answer": "AWS Private CA でプライベート認証局を作成し、証明書を発行する",
+    "correct_answer_index": 2,
+    "explanation": "AWS Private CA はマネージドのプライベート認証局で、社内用のサーバー証明書やクライアント証明書を発行でき、CRL や OCSP による失効管理にも対応する。ACM のパブリック証明書は公開ドメインの検証が必要で社内のクライアント証明書には向かない。自己署名証明書は失効管理や信頼の管理が煩雑で、EC2 上の自前構築は運用負荷が大きい。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.2 暗号化と鍵管理戦略の実装"
+  },
+  {
+    "question_number": 22,
+    "question": "ある企業は、複数アカウントの S3 バケットを SSE-KMS で暗号化している。セキュリティ部門は、鍵の利用を特定のアカウントのロールと特定の AWS サービス経由のリクエストに限定し、鍵の管理者と利用者を分けたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "キーポリシーで管理者と利用者を分け、kms:ViaService 条件で利用経路を限定する",
+      "AWS マネージドキー aws/s3 を使い、S3 バケットポリシーだけで利用者を制限する",
+      "全アカウントの利用者に kms:* を許可し、CloudTrail で利用状況を監視する",
+      "鍵を利用するロールの IAM ポリシーだけで制御し、キーポリシーは既定のままにする"
+    ],
+    "correct_answer": "キーポリシーで管理者と利用者を分け、kms:ViaService 条件で利用経路を限定する",
+    "correct_answer_index": 0,
+    "explanation": "カスタマーマネージドキーのキーポリシーでは、鍵の管理権限と暗号化・復号の利用権限を別々のプリンシパルに付与でき、kms:ViaService 条件キーで S3 など特定のサービス経由のリクエストに限定できる。AWS マネージドキーはキーポリシーを変更できず、クロスアカウントの制御にも向かない。kms:* の付与は最小権限に反し、監視だけでは予防にならない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.2 暗号化と鍵管理戦略の実装"
+  },
+  {
+    "question_number": 23,
+    "question": "ある企業は、新しい AWS アカウントをセキュリティ基準に沿った状態で迅速に払い出したい。ログアーカイブ用と監査用のアカウントを含むマルチアカウント環境を構築し、予防的・検出的なガードレールを OU 単位で適用したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "単一のアカウント内に VPC を環境ごとに作成し、IAM で環境ごとに権限を分ける",
+      "AWS Service Catalog だけでアカウント作成用の製品を作成し、利用者に公開する",
+      "Organizations で手動で OU を作成し、各アカウントに CloudFormation を手動適用する",
+      "AWS Control Tower でランディングゾーンを構築し、Account Factory で払い出す"
+    ],
+    "correct_answer": "AWS Control Tower でランディングゾーンを構築し、Account Factory で払い出す",
+    "correct_answer_index": 3,
+    "explanation": "AWS Control Tower はベストプラクティスに沿ったランディングゾーンを構築し、ログアーカイブアカウントと監査アカウントを作成する。予防・検出のコントロールを OU 単位で有効化でき、Account Factory で統制されたアカウントを払い出せる。手動での構築は再現性が低く、単一アカウント内の分割では責任境界や影響範囲を分けられない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.3 マルチアカウントのガバナンスとコンプライアンス"
+  },
+  {
+    "question_number": 24,
+    "question": "ある企業は、組織内のすべてのアカウントで、承認済みの 2 つのリージョン以外でのリソース作成を禁止したい。ただし、グローバルサービスの操作と、管理用の特定の IAM ロールは例外にしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントのアクセス許可の境界に承認済みリージョンを記載する",
+      "aws:RequestedRegion 条件と例外を含む SCP を適用する",
+      "全アカウントの IAM ユーザーとロールにリージョン制限ポリシーを個別に付与する",
+      "AWS Config ルールで承認外リージョンのリソースを検出し、通知する"
+    ],
+    "correct_answer": "aws:RequestedRegion 条件と例外を含む SCP を適用する",
+    "correct_answer_index": 1,
+    "explanation": "サービスコントロールポリシー（SCP）は組織内アカウントの IAM プリンシパルが使える権限の上限を設定する。aws:RequestedRegion 条件で承認外リージョンへのリクエストを拒否し、グローバルサービスの NotAction や特定ロールを除外する条件を組み合わせれば、組織全体で一元的に強制できる。個別の IAM ポリシーや境界は付け忘れが起き得て、Config ルールは事後検知にとどまる。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.3 マルチアカウントのガバナンスとコンプライアンス"
+  },
+  {
+    "question_number": 25,
+    "question": "ある企業は、組織内のすべての S3 バケットと KMS キーについて、各アカウントのリソースポリシーの設定にかかわらず、組織外のプリンシパルからのアクセスを一律に拒否したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "組織外のアカウントからのアクセスを拒否するサービスコントロールポリシーを適用する",
+      "aws:PrincipalOrgID 条件で組織外を拒否するリソースコントロールポリシーを適用する",
+      "各アカウントの S3 ブロックパブリックアクセスをアカウントレベルで有効にする",
+      "IAM Access Analyzer の検出結果をもとに各バケットのポリシーを修正する"
+    ],
+    "correct_answer": "aws:PrincipalOrgID 条件で組織外を拒否するリソースコントロールポリシーを適用する",
+    "correct_answer_index": 1,
+    "explanation": "リソースコントロールポリシー（RCP）は組織内アカウントのリソースに対する最大の権限を一元的に設定でき、aws:PrincipalOrgID 条件を使えば、リソースポリシーの内容にかかわらず組織外プリンシパルからのアクセスを拒否できる。SCP は組織内のプリンシパルの権限を制限するもので、外部プリンシパルからのアクセスは制御できない。ブロックパブリックアクセスは特定アカウントへの共有を防げない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.3 マルチアカウントのガバナンスとコンプライアンス"
+  },
+  {
+    "question_number": 26,
+    "question": "ある企業は、組織内の全アカウントのセキュリティ検出結果とコンプライアンスチェックの状況を、委任管理者アカウントで一元的に確認したい。CIS ベンチマークなどの基準に照らした自動チェックを全アカウントで有効化したい。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Trusted Advisor のチェック結果を各アカウントで定期的に確認する",
+      "Amazon Detective を有効化し、各アカウントの調査グラフを作成する",
+      "Amazon Inspector を各アカウントで個別に有効化し、結果を手動で集める",
+      "AWS Security Hub を Organizations と統合し、委任管理者で集約する"
+    ],
+    "correct_answer": "AWS Security Hub を Organizations と統合し、委任管理者で集約する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Security Hub は Organizations と統合して委任管理者アカウントを設定でき、全アカウントの検出結果を集約するとともに、CIS AWS Foundations Benchmark などのセキュリティ標準に基づく自動チェックを一元的に有効化できる。Inspector は脆弱性スキャン、Detective はセキュリティ調査、Trusted Advisor はベストプラクティスの推奨であり、組織全体のコンプライアンス集約には向かない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.3 マルチアカウントのガバナンスとコンプライアンス"
+  },
+  {
+    "question_number": 27,
+    "question": "ある医療系企業は、患者データを特定の 1 つのリージョンの外に保存・複製してはならないという規制に対応する必要がある。誤って他リージョンにバックアップやレプリカが作成されることも組織全体で防ぎたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "SCP で承認リージョン以外への操作を拒否し、クロスリージョン複製を制限する",
+      "CloudTrail で全リージョンの操作を記録し、監査時に違反の有無を確認する",
+      "S3 バケットのデフォルト暗号化を有効にし、暗号化キーをリージョンごとに分ける",
+      "Amazon Macie で機密データを検出し、他リージョンに複製されたら通知する"
+    ],
+    "correct_answer": "SCP で承認リージョン以外への操作を拒否し、クロスリージョン複製を制限する",
+    "correct_answer_index": 0,
+    "explanation": "データ所在地の要件には、SCP で承認リージョン以外でのリソース作成やデータ操作を予防的に拒否するのが有効である。これにより、他リージョンへのバックアップコピーやレプリカの作成も組織全体で防げる。暗号化はデータの所在地を制限しない。Macie や CloudTrail は検出や監査には役立つが、違反を事前に防ぐ予防的統制にはならない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.4 コンプライアンス要件を満たすアーキテクチャの設計"
+  },
+  {
+    "question_number": 28,
+    "question": "ある企業は、監査人から AWS の ISO 認証や SOC レポートの提出を求められた。また、社内の AWS 環境が規制のコントロールにどの程度適合しているかの証拠を継続的に収集し、監査準備の工数を減らしたい。この要件を満たす組み合わせとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Config で設定履歴を取得し、Amazon Inspector で証拠を収集する",
+      "AWS Artifact でレポートを取得し、AWS Trusted Advisor で証拠を収集する",
+      "AWS Artifact でレポートを取得し、AWS Audit Manager で証拠を収集する",
+      "AWS Security Hub でレポートを取得し、CloudTrail で証拠を収集する"
+    ],
+    "correct_answer": "AWS Artifact でレポートを取得し、AWS Audit Manager で証拠を収集する",
+    "correct_answer_index": 2,
+    "explanation": "AWS Artifact は AWS の SOC レポートや ISO 認証などのコンプライアンスレポートをダウンロードできるサービスである。AWS Audit Manager は規制や基準のフレームワークに沿って、Config や CloudTrail などから証拠を継続的・自動的に収集し、監査準備を支援する。Inspector は脆弱性スキャン、Trusted Advisor は推奨事項の提示であり、監査証拠の体系的な収集には向かない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.4 コンプライアンス要件を満たすアーキテクチャの設計"
+  },
+  {
+    "question_number": 29,
+    "question": "ある企業は、Amazon Bedrock を使う顧客向けチャットボットで、有害な内容の生成を抑え、個人情報が応答に含まれた場合はマスキングし、特定の話題には回答させないようにしたい。複数のモデルに同じ統制を一元的に適用したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "応答を Amazon Comprehend で分析し、有害な応答を Lambda 関数で書き換える",
+      "モデル呼び出しのログを CloudWatch Logs に出力し、違反を事後に分析する",
+      "Amazon Bedrock ガードレールでコンテンツフィルター、機密情報、拒否トピックを設定する",
+      "システムプロンプトに禁止事項を列挙し、各モデルの呼び出し時に毎回付与する"
+    ],
+    "correct_answer": "Amazon Bedrock ガードレールでコンテンツフィルター、機密情報、拒否トピックを設定する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Bedrock ガードレールは、有害コンテンツのフィルター、拒否トピック、個人情報などの機密情報のブロックやマスキングを設定でき、複数の基盤モデルやアプリケーションに一貫して適用できる。システムプロンプトでの指示はモデルが従わない可能性があり、統制として確実ではない。自前の分析と書き換えは開発・運用負荷が大きく、ログ分析は事後対応にとどまる。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.5 セキュリティと責任ある AI の統制の設計"
+  },
+  {
+    "question_number": 30,
+    "question": "ある企業は、AI エージェントが返金処理を実行する前に、一定金額を超える場合は担当者の承認を必須にしたい。承認待ちの間は処理を停止し、承認または却下の結果に応じて後続処理を分岐させたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Step Functions のタスクトークンによるコールバックで承認を待ち、結果で分岐する",
+      "返金処理の実行後に SNS で担当者に通知し、問題があれば取り消してもらう",
+      "エージェントのシステムプロンプトに、高額の返金は承認が必要と明記する",
+      "返金処理の Lambda 関数に、一定時間待機してから処理する遅延を追加する"
+    ],
+    "correct_answer": "Step Functions のタスクトークンによるコールバックで承認を待ち、結果で分岐する",
+    "correct_answer_index": 0,
+    "explanation": "Step Functions の .waitForTaskToken を使ったコールバックパターンでは、タスクトークンを担当者への承認依頼に渡し、承認システムが SendTaskSuccess または SendTaskFailure を返すまでワークフローを停止できる。結果に応じた分岐も定義できる。プロンプトでの指示は確実な統制にならず、待機の追加や事後通知では実行前の承認という要件を満たせない。",
+    "major_category": "セキュリティ、コンプライアンス、ガバナンス",
+    "category": "2.5 セキュリティと責任ある AI の統制の設計"
+  },
+  {
+    "question_number": 31,
+    "question": "ある企業は、EC2、Fargate、Lambda を組み合わせたワークロードを運用している。今後 3 年間の利用量はおおむね安定しているが、インスタンスファミリーやリージョン、コンピューティングサービスの構成は今後変える可能性がある。柔軟性を保ちつつ割引を得る購入方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "EC2 Instance Savings Plans を現在のファミリーでコミットする",
+      "スタンダードリザーブドインスタンスを現在のタイプで購入する",
+      "スポットインスタンスとスポットフリートにすべて切り替える",
+      "Compute Savings Plans を一定の時間あたり利用額でコミットする"
+    ],
+    "correct_answer": "Compute Savings Plans を一定の時間あたり利用額でコミットする",
+    "correct_answer_index": 3,
+    "explanation": "Compute Savings Plans は 1 時間あたりの利用額をコミットする購入方法で、インスタンスファミリー、サイズ、リージョン、OS を問わず EC2 に適用され、Fargate と Lambda にも適用される。EC2 Instance Savings Plans やスタンダード RI は割引率が高い一方で、ファミリーやリージョンの変更に対する柔軟性が低い。スポットは中断されるため安定稼働が必要な全ワークロードには向かない。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.1 料金モデルに基づくアーキテクチャの設計"
+  },
+  {
+    "question_number": 32,
+    "question": "ある企業は、毎晩数千件の画像変換ジョブをコンテナで実行している。各ジョブは独立しており、途中で中断されても再実行すれば問題ない。サーバー管理を行わず、コンピューティングコストを大きく下げたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "EC2 のオンデマンドインスタンスを常時稼働させてジョブを順に実行する",
+      "ECS のキャパシティープロバイダーで Fargate Spot を使ってタスクを実行する",
+      "EC2 のリザーブドインスタンスを購入し、夜間だけジョブを実行する",
+      "ECS のキャパシティープロバイダーで Fargate だけを使ってタスクを実行する"
+    ],
+    "correct_answer": "ECS のキャパシティープロバイダーで Fargate Spot を使ってタスクを実行する",
+    "correct_answer_index": 1,
+    "explanation": "Fargate Spot は AWS の余剰キャパシティを使って Fargate タスクを割引価格で実行でき、中断の可能性はあるがサーバー管理は不要である。中断を許容できる独立したバッチ処理に適する。通常の Fargate は中断されないが割引がない。オンデマンドの常時稼働は夜間しか使わない処理に無駄が多く、RI は常時利用を前提とするため夜間のみの利用では割高になる。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.1 料金モデルに基づくアーキテクチャの設計"
+  },
+  {
+    "question_number": 33,
+    "question": "ある企業は、Amazon Bedrock で大量の文書要約を行っている。要約結果はその日のうちに得られればよく、リアルタイム性は不要である。同じ処理をより低コストで実行したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "より大きなモデルに切り替えて 1 回あたりの処理量を増やす",
+      "Amazon Bedrock のバッチ推論ジョブで S3 の入力をまとめて処理する",
+      "オンデマンドの同期呼び出しを並列度を上げて一度に実行する",
+      "プロビジョンドスループットを購入して常時処理能力を確保する"
+    ],
+    "correct_answer": "Amazon Bedrock のバッチ推論ジョブで S3 の入力をまとめて処理する",
+    "correct_answer_index": 1,
+    "explanation": "Amazon Bedrock のバッチ推論は S3 に置いた入力をまとめて非同期に処理する方式で、対応モデルではオンデマンド料金より低い価格で利用できる。即時の応答が不要な大量処理に適する。並列度を上げた同期呼び出しは料金が下がらず、スロットリングも起きやすい。プロビジョンドスループットは継続的な一定の処理量向けで、より大きなモデルは一般に単価が高い。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.1 料金モデルに基づくアーキテクチャの設計"
+  },
+  {
+    "question_number": 34,
+    "question": "ある企業は、プライベートサブネットの EC2 インスタンスから大量のデータを同じリージョンの S3 に書き込んでいる。現在は NAT ゲートウェイを経由しており、データ処理料金が高額になっている。セキュリティを保ったままコストを下げたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "NAT ゲートウェイを AZ ごとに追加し、トラフィックを分散させる",
+      "EC2 インスタンスをパブリックサブネットに移し、パブリック IP を付与する",
+      "S3 Transfer Acceleration を有効にして、エッジ経由で書き込む",
+      "S3 のゲートウェイ VPC エンドポイントを作成し、ルートテーブルに関連付ける"
+    ],
+    "correct_answer": "S3 のゲートウェイ VPC エンドポイントを作成し、ルートテーブルに関連付ける",
+    "correct_answer_index": 3,
+    "explanation": "S3 のゲートウェイ VPC エンドポイントは追加料金なしで利用でき、ルートテーブルに関連付けるとプライベートサブネットから NAT ゲートウェイを経由せずに S3 へアクセスできるため、NAT のデータ処理料金を削減できる。NAT ゲートウェイの追加は料金を増やす。パブリックサブネットへの移動はセキュリティを下げ、Transfer Acceleration は長距離転送の高速化向けで追加料金がかかる。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.2 データ転送とネットワークコストの最適化"
+  },
+  {
+    "question_number": 35,
+    "question": "ある動画配信企業は、S3 をオリジンとして複数リージョンの CloudFront ディストリビューションから配信している。キャッシュミス時のオリジンへのリクエストが多く、オリジンの負荷と転送コストが増えている。オリジンへのリクエストを集約して減らしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudFront Origin Shield をオリジンに近いリージョンで有効にする",
+      "S3 Transfer Acceleration を有効にしてオリジンへの転送を高速化する",
+      "CloudFront の TTL を 0 秒にしてキャッシュの不整合を防ぐ",
+      "S3 クロスリージョンレプリケーションで各リージョンにコピーする"
+    ],
+    "correct_answer": "CloudFront Origin Shield をオリジンに近いリージョンで有効にする",
+    "correct_answer_index": 0,
+    "explanation": "CloudFront Origin Shield はリージョン別エッジキャッシュの前段に追加のキャッシュ層を設ける機能で、各エッジからのキャッシュミスを集約し、オリジンへのリクエスト数を減らせる。オリジンの負荷と転送量の削減に有効である。クロスリージョンレプリケーションはストレージと複製のコストを増やす。Transfer Acceleration はアップロード向けで、TTL 0 はオリジンへのリクエストを増やす。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.2 データ転送とネットワークコストの最適化"
+  },
+  {
+    "question_number": 36,
+    "question": "ある企業は、Organizations 配下の全アカウントのコストを事業部とプロジェクト単位で配賦したい。タグの付け忘れや表記ゆれが多く、配賦の精度が低い。タグのキーと値の表記を組織全体で統一し、準拠しないタグ付けを防ぎたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Budgets で事業部ごとの予算を作成し、超過したら通知させる",
+      "各アカウントの管理者に、タグ付けの社内規程を周知して徹底させる",
+      "Organizations のタグポリシーで許可値を定義し、コスト配分タグを有効化する",
+      "Cost Explorer でタグなしのコストを毎月確認し、担当者に修正を依頼する"
+    ],
+    "correct_answer": "Organizations のタグポリシーで許可値を定義し、コスト配分タグを有効化する",
+    "correct_answer_index": 2,
+    "explanation": "Organizations のタグポリシーはタグのキーの大文字・小文字や許可される値を組織全体で標準化でき、対応するリソースタイプでは準拠しないタグ付け操作を防ぐこともできる。タグをコスト配分タグとして有効化すれば、Cost Explorer や CUR で事業部別の集計ができる。周知や事後の確認だけでは表記ゆれを防げず、Budgets は配賦の精度向上には寄与しない。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.3 コスト配分と可視化の設計"
+  },
+  {
+    "question_number": 37,
+    "question": "ある企業は、共有の Amazon EKS クラスター上で複数チームのワークロードを実行している。EC2 ノードのコストを、各チームの Pod が使った CPU とメモリの量に応じて配分したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "EC2 ノードにチーム名のタグを付け、ノード単位でコストを集計する",
+      "チームごとに AWS Budgets の予算を作成して利用額を通知する",
+      "コストと使用状況レポートで分割コスト配分データを有効にする",
+      "Cost Explorer で EKS のサービス別コストを月次で確認する"
+    ],
+    "correct_answer": "コストと使用状況レポートで分割コスト配分データを有効にする",
+    "correct_answer_index": 2,
+    "explanation": "分割コスト配分データは、Amazon ECS や Amazon EKS で共有のコンピューティングリソースのコストを、タスクや Pod が使った CPU やメモリの量に基づいて分割し、コストと使用状況レポートに出力する機能である。ノード単位のタグでは複数チームの Pod が同居するノードを分けられない。Budgets は予算の通知、Cost Explorer のサービス別表示はクラスター内部の配分を示さない。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.3 コスト配分と可視化の設計"
+  },
+  {
+    "question_number": 38,
+    "question": "ある企業は、S3 に保存しているログデータのアクセスパターンが予測できず、古いデータでも突発的に参照されることがある。取り出し料金を気にせず、アクセス頻度に応じて自動的にストレージコストを最適化したい。この要件を満たすストレージクラスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 Intelligent-Tiering",
+      "S3 Glacier Flexible Retrieval",
+      "S3 1 ゾーン - 低頻度アクセス（One Zone-IA）",
+      "S3 標準 - 低頻度アクセス（Standard-IA）"
+    ],
+    "correct_answer": "S3 Intelligent-Tiering",
+    "correct_answer_index": 0,
+    "explanation": "S3 Intelligent-Tiering はオブジェクトごとのアクセス頻度を監視し、アクセスのない期間に応じて低コストの階層へ自動的に移動する。アクセスされると高頻度アクセス階層に戻り、取り出し料金は発生しない（少額のモニタリング料金はかかる）。標準 - 低頻度アクセスや 1 ゾーン - 低頻度アクセスは取り出し料金があり、Glacier Flexible Retrieval は取り出しに時間がかかる。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.4 ストレージとデータベースのコスト最適化"
+  },
+  {
+    "question_number": 39,
+    "question": "ある企業は、複数の EC2 インスタンスで gp2 の EBS ボリュームを使っている。必要な IOPS とスループットはボリュームサイズとは無関係に一定で、gp2 では IOPS を確保するためにボリュームを過大なサイズで作成している。性能を保ちつつコストを下げたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "gp2 のまま、さらに大きいサイズに拡張して余裕を持たせる",
+      "io2 Block Express に変更し、必要な IOPS をプロビジョニングする",
+      "st1 に変更し、スループットを重視したボリュームにする",
+      "gp3 に変更し、必要なサイズで IOPS とスループットを個別に設定する"
+    ],
+    "correct_answer": "gp3 に変更し、必要なサイズで IOPS とスループットを個別に設定する",
+    "correct_answer_index": 3,
+    "explanation": "gp3 ではボリュームサイズとは独立して IOPS とスループットを設定でき、ベースライン性能も含まれるため、IOPS 確保のためにサイズを大きくする必要がない。一般に gp2 より容量単価も低い。io2 Block Express は高い性能と耐久性が必要な用途向けで高価であり、st1 は大きなシーケンシャル処理向けの HDD でランダム IOPS に向かない。gp2 の拡張はコストを増やす。",
+    "major_category": "コスト最適化アーキテクチャの設計",
+    "category": "3.4 ストレージとデータベースのコスト最適化"
+  },
+  {
+    "question_number": 40,
+    "question": "ある企業は、オンプレミスの数百台のサーバーを AWS に移行する計画を立てている。まずサーバーの構成、使用率、サーバー間の通信依存関係を収集し、移行のウェーブを計画したい。この要件を満たす取り組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "全サーバーを一度に AWS へリホストし、移行後に依存関係を調べる",
+      "検出ツールで構成と依存関係を収集し、Migration Hub で移行計画を立てる",
+      "各サーバーの担当者に聞き取りを行い、移行順序を表計算で決める",
+      "依存関係を考慮せず、OS の種類ごとに移行のウェーブを分ける"
+    ],
+    "correct_answer": "検出ツールで構成と依存関係を収集し、Migration Hub で移行計画を立てる",
+    "correct_answer_index": 1,
+    "explanation": "大規模移行では、検出ツール（Application Discovery Service のエージェントなど）でサーバーの構成、使用率、ネットワーク依存関係を収集し、AWS Migration Hub で可視化してアプリケーション単位のグループと移行ウェーブを計画するのが基本である。一括移行は障害時の影響範囲が大きい。聞き取りだけでは依存関係の漏れが起きやすく、OS 種別での分割は通信の依存を無視するため移行後の障害を招く。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.1 AWS のフレームワークを使った移行戦略の設計"
+  },
+  {
+    "question_number": 41,
+    "question": "ある企業は、オンプレミスの Oracle Database を Amazon Aurora PostgreSQL に移行したい。移行中もオンプレミスで業務を続け、切り替え時のダウンタイムを最小にしたい。スキーマとストアドプロシージャの変換も必要である。この要件を満たす組み合わせとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Oracle のダンプファイルを S3 経由で転送し、Aurora にそのまま取り込む",
+      "DMS のスキーマ変換で変換し、DMS のフルロードと CDC で継続的に複製する",
+      "AWS DataSync でデータファイルを転送し、Aurora のストレージに配置する",
+      "DMS のフルロードだけで移行し、業務を停止してから再度フルロードを行う"
+    ],
+    "correct_answer": "DMS のスキーマ変換で変換し、DMS のフルロードと CDC で継続的に複製する",
+    "correct_answer_index": 1,
+    "explanation": "異種エンジン間の移行では、AWS DMS のスキーマ変換（または AWS SCT）でスキーマやコードオブジェクトを変換し、DMS のフルロードと変更データキャプチャ（CDC）で移行中の更新を継続的に複製することで、切り替え時のダウンタイムを最小化できる。フルロードのみでは停止時間が長い。Oracle のダンプは PostgreSQL に直接取り込めず、DataSync はファイル転送サービスである。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.1 AWS のフレームワークを使った移行戦略の設計"
+  },
+  {
+    "question_number": 42,
+    "question": "ある企業は、モノリシックな受注システムを段階的にマイクロサービスへ移行したい。一度に全面的に書き換えるリスクを避け、機能ごとに新しいサービスへ切り替え、問題があれば元に戻せるようにしたい。この要件を満たす移行手法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "モノリスのデータベースだけを先に Aurora に移し、アプリはそのまま使う",
+      "ビッグバン方式で、全機能を新しいサービスで再実装して一括で切り替える",
+      "モノリスをそのまま EC2 にリホストし、インスタンスサイズを大きくする",
+      "ストラングラーフィグパターンで、機能単位に新サービスへルーティングを切り替える"
+    ],
+    "correct_answer": "ストラングラーフィグパターンで、機能単位に新サービスへルーティングを切り替える",
+    "correct_answer_index": 3,
+    "explanation": "ストラングラーフィグパターンでは、API Gateway や ALB などのルーティング層をモノリスの前に置き、機能ごとに新しいマイクロサービスへトラフィックを順に切り替えていく。段階的に移行でき、問題があればルーティングを戻せる。一括切り替えはリスクが高い。リホストやデータベースのみの移行は、マイクロサービスへの分割という目的を達成しない。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.1 AWS のフレームワークを使った移行戦略の設計"
+  },
+  {
+    "question_number": 43,
+    "question": "ある企業は、基幹システムの災害対策を設計している。要件は RTO 数時間、RPO 1 時間以内で、平常時の DR サイトのコストはできるだけ抑えたい。DR リージョンではデータの複製だけを行い、コンピューティングは障害時に起動すればよい。この要件に合う DR 戦略として、最も適切なものを一つ選べ。",
+    "choices": [
+      "パイロットライト型の DR 戦略",
+      "マルチサイトアクティブ/アクティブ戦略",
+      "ウォームスタンバイ型の DR 戦略",
+      "単一リージョンのマルチ AZ 構成"
+    ],
+    "correct_answer": "パイロットライト型の DR 戦略",
+    "correct_answer_index": 0,
+    "explanation": "パイロットライトは、データベースなどのコアなデータを DR リージョンへ継続的に複製しておき、アプリケーションサーバーなどは障害時に起動・拡張する戦略で、RTO が数十分〜数時間の要件に対してコストを抑えられる。ウォームスタンバイは縮小版の環境を常時稼働させるためコストが高く、マルチサイトはさらに高い。マルチ AZ 構成はリージョン障害に対応しない。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.2 災害対策アーキテクチャの設計"
+  },
+  {
+    "question_number": 44,
+    "question": "ある企業は、オンプレミスの物理サーバーと他クラウドの仮想マシンで稼働する業務システムの DR 先として AWS を使いたい。ブロックレベルで継続的にデータを複製し、秒単位の RPO と分単位の RTO を実現しつつ、平常時は低コストのステージング領域だけを維持したい。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS DataSync のスケジュール転送",
+      "Storage Gateway のボリュームゲートウェイ",
+      "AWS Elastic Disaster Recovery",
+      "AWS Backup のクロスリージョンコピー"
+    ],
+    "correct_answer": "AWS Elastic Disaster Recovery",
+    "correct_answer_index": 2,
+    "explanation": "AWS Elastic Disaster Recovery（AWS DRS）は、オンプレミスや他クラウドのサーバーを AWS の低コストなステージング領域へブロックレベルで継続的に複製し、障害時に復旧用インスタンスを起動する。秒単位の RPO と分単位の RTO を目指せる。AWS Backup のコピーは定期的なバックアップで RPO が長くなる。DataSync はファイル転送、ボリュームゲートウェイはハイブリッドストレージ用途である。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.2 災害対策アーキテクチャの設計"
+  },
+  {
+    "question_number": 45,
+    "question": "ある企業は、2 つのリージョンでアクティブ/スタンバイ構成の Web アプリケーションを運用している。リージョン障害時の切り替えを、障害中のリージョンのコントロールプレーンに依存せず、運用者の判断で確実に実行したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudFormation でスタンバイ側のスタックを新規に作成して切り替える",
+      "Route 53 のフェイルオーバールーティングのレコードを手動で書き換える",
+      "Application Recovery Controller のルーティングコントロールで切り替える",
+      "障害中のリージョンの Lambda 関数から DNS レコードを更新して切り替える"
+    ],
+    "correct_answer": "Application Recovery Controller のルーティングコントロールで切り替える",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Application Recovery Controller のルーティングコントロールは、高可用なデータプレーン API でオン・オフを切り替え、Route 53 ヘルスチェックと連動してトラフィックを移動させる。障害中リージョンのコントロールプレーンに依存しない確実な切り替えができる。Route 53 のレコード変更はコントロールプレーン操作であり、障害中リージョンの Lambda 関数やスタックの新規作成は障害の影響を受けやすい。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.2 災害対策アーキテクチャの設計"
+  },
+  {
+    "question_number": 46,
+    "question": "ある企業は、ランサムウェア対策として、バックアップが管理者アカウントの侵害時にも削除されないようにしたい。数百のアカウントのバックアップ方針を一元的に管理し、保持期間中は誰もバックアップを削除・変更できないようにしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Backup のポリシーを組織に適用し、Vault Lock をコンプライアンスモードにする",
+      "各アカウントで EBS スナップショットを作成し、IAM ポリシーで削除権限を制限する",
+      "Lambda 関数で毎日スナップショットを作成し、別のリージョンへ定期コピーする",
+      "S3 バケットのバージョニングを有効にし、MFA 削除を各アカウントで手動設定する"
+    ],
+    "correct_answer": "AWS Backup のポリシーを組織に適用し、Vault Lock をコンプライアンスモードにする",
+    "correct_answer_index": 0,
+    "explanation": "AWS Backup は Organizations と統合してバックアップポリシーを組織全体に適用できる。Vault Lock をコンプライアンスモードで設定すると、猶予期間後はルートユーザーや AWS を含め誰も保持期間中の復旧ポイントを削除できず、ロック自体も解除できない。IAM の権限制限は管理者権限の侵害で変更され得る。自作のスクリプトや手動の MFA 削除は一元管理と改ざん防止の要件を満たさない。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.3 事業継続とレジリエンス要件を満たす設計"
+  },
+  {
+    "question_number": 47,
+    "question": "ある企業は、マイクロサービス構成のアプリケーションで、AZ 障害や依存先の遅延が発生したときに想定どおり自己回復するかを本番に近い環境で検証したい。実験の範囲を限定し、指標が悪化したら自動的に実験を停止したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Auto Scaling グループの最小数を増やし、障害時に十分な台数を確保する",
+      "AWS Resilience Hub の評価結果だけで、障害時の回復を確認済みとする",
+      "本番環境の EC2 インスタンスを運用者が手動で停止し、影響を観察する",
+      "AWS FIS の実験テンプレートで対象を限定し、CloudWatch アラームを停止条件にする"
+    ],
+    "correct_answer": "AWS FIS の実験テンプレートで対象を限定し、CloudWatch アラームを停止条件にする",
+    "correct_answer_index": 3,
+    "explanation": "AWS Fault Injection Service（FIS）は、インスタンスの停止やネットワーク遅延などの障害を注入するマネージドなカオスエンジニアリングサービスで、実験テンプレートで対象リソースを限定し、CloudWatch アラームを停止条件に設定して指標が悪化したら自動停止できる。手動停止は再現性と安全性に欠ける。台数の追加は検証ではなく、Resilience Hub の評価は実際の障害注入の代わりにはならない。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.3 事業継続とレジリエンス要件を満たす設計"
+  },
+  {
+    "question_number": 48,
+    "question": "ある企業は、規制により金融取引の記録を 7 年間、追記のみで改ざんや削除ができない状態で S3 に保存する必要がある。ルートユーザーを含めて保持期間中は削除できないようにしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 バケットポリシーで全プリンシパルの DeleteObject を拒否する",
+      "S3 オブジェクトロックをコンプライアンスモードで有効にし、保持期間を設定する",
+      "S3 オブジェクトロックをガバナンスモードで有効にし、保持期間を設定する",
+      "S3 バージョニングを有効にし、ライフサイクルで古いバージョンを残す"
+    ],
+    "correct_answer": "S3 オブジェクトロックをコンプライアンスモードで有効にし、保持期間を設定する",
+    "correct_answer_index": 1,
+    "explanation": "S3 オブジェクトロックのコンプライアンスモードでは、保持期間中はルートユーザーを含むどのユーザーもオブジェクトのバージョンを上書き・削除できず、保持モードの変更や期間の短縮もできない。WORM の規制要件に適する。ガバナンスモードは特別な権限を持つユーザーが保護を解除できる。バージョニングだけでは削除を防げず、バケットポリシーは権限のある管理者が変更できる。",
+    "major_category": "回復性、移行、事業継続",
+    "category": "4.3 事業継続とレジリエンス要件を満たす設計"
+  },
+  {
+    "question_number": 49,
+    "question": "ある企業は、組織内の数百アカウントと複数リージョンに、共通のセキュリティ設定（IAM ロールや Config ルール）を CloudFormation で展開したい。新しいアカウントが OU に追加されたときも自動的に展開されるようにしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "セルフマネージド型のアクセス許可で StackSets を作成し、アカウントを手動で追加する",
+      "サービスマネージド型のアクセス許可で StackSets を作成し、自動デプロイを有効にする",
+      "各アカウントで CloudFormation スタックを作成するスクリプトを定期実行する",
+      "管理アカウントの単一スタックで、全アカウントのリソースを直接作成する"
+    ],
+    "correct_answer": "サービスマネージド型のアクセス許可で StackSets を作成し、自動デプロイを有効にする",
+    "correct_answer_index": 1,
+    "explanation": "CloudFormation StackSets のサービスマネージド型のアクセス許可は Organizations と統合され、OU を展開先に指定して自動デプロイを有効にすると、OU に新しく追加されたアカウントにもスタックが自動的に展開される。セルフマネージド型では実行ロールの準備とアカウントの追加を手動で行う必要がある。自作スクリプトは管理負荷が高く、単一スタックではアカウントをまたいだ作成はできない。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.1 Infrastructure as Code の設計"
+  },
+  {
+    "question_number": 50,
+    "question": "ある企業は、CloudFormation でデプロイされるすべてのリソースについて、S3 バケットの暗号化やパブリックアクセスのブロックが設定されていない場合に、作成前にデプロイを失敗させたい。各チームのテンプレートには手を入れずに組織的に適用したい。この要件を満たす仕組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Config ルールで作成後のバケットを検出し、自動修復する",
+      "CloudFormation の変更セットを運用者が目視で確認して承認する",
+      "CloudFormation のドリフト検出でリソース作成後に差分を確認する",
+      "CloudFormation フックでリソース作成前にプロパティを検証する"
+    ],
+    "correct_answer": "CloudFormation フックでリソース作成前にプロパティを検証する",
+    "correct_answer_index": 3,
+    "explanation": "CloudFormation フックは、スタック操作の前にリソースの設定を検査し、ルールに合わない場合に操作を失敗させるか警告を出す仕組みで、テンプレートを変更せずに予防的な統制を適用できる。ドリフト検出はテンプレートと実リソースの差分を確認する機能で、作成前の検証ではない。Config ルールは作成後の検出・修復であり、目視確認は漏れが生じやすい。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.1 Infrastructure as Code の設計"
+  },
+  {
+    "question_number": 51,
+    "question": "ある企業は、アプリケーションのデータベース認証情報をコードや環境変数に書かずに管理したい。認証情報は定期的に自動でローテーションし、アプリケーションは実行時に最新の値を取得したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Secrets Manager にシークレットを保存し、自動ローテーションを有効にする",
+      "CloudFormation テンプレートのパラメータに認証情報を直接記述する",
+      "Parameter Store の標準パラメータに平文で保存し、手動で更新する",
+      "S3 バケットに認証情報ファイルを置き、バケットポリシーで保護する"
+    ],
+    "correct_answer": "Secrets Manager にシークレットを保存し、自動ローテーションを有効にする",
+    "correct_answer_index": 0,
+    "explanation": "AWS Secrets Manager はシークレットを KMS で暗号化して保存し、Lambda 関数を使った自動ローテーションに対応する。RDS などとの統合でローテーションを容易に設定でき、アプリケーションは API で実行時に最新の値を取得できる。平文のパラメータや手動更新はセキュリティと運用の両面で劣る。S3 のファイルやテンプレートへの直接記述は漏えいのリスクが高い。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.1 Infrastructure as Code の設計"
+  },
+  {
+    "question_number": 52,
+    "question": "ある企業は、本番・検証・開発のアカウントを分けており、ツール用アカウントの CodePipeline から各環境へデプロイしたい。ビルドした成果物を一度だけ作成し、検証で承認された同じ成果物を本番へ昇格させたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各環境のアカウントにパイプラインを作成し、それぞれでソースからビルドする",
+      "本番アカウントのパイプラインで、検証と同じソースから再度ビルドする",
+      "ツールアカウントで成果物を作成し、各環境のクロスアカウントロールでデプロイする",
+      "開発者の端末でビルドした成果物を、各環境の S3 バケットに手動で置く"
+    ],
+    "correct_answer": "ツールアカウントで成果物を作成し、各環境のクロスアカウントロールでデプロイする",
+    "correct_answer_index": 2,
+    "explanation": "ツールアカウントの CodePipeline で成果物を一度だけビルドし、KMS キーと成果物バケットのポリシーでクロスアカウントのアクセスを許可したうえで、各環境のアカウントのデプロイ用ロールを引き受けてデプロイすれば、検証済みと同一の成果物を本番に昇格できる。環境ごとの再ビルドは成果物が同一である保証がない。手動での配置は監査性と再現性に欠ける。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.2 CI/CD と DevSecOps パイプラインの設計"
+  },
+  {
+    "question_number": 53,
+    "question": "ある企業は、ECS 上のアプリケーションの新バージョンを本番に展開する際、まず一部のトラフィックだけを新バージョンに流し、エラーが増えたら自動的に元のバージョンへ戻したい。この要件を満たすデプロイ方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "新バージョンのタスク定義に更新し、全タスクを同時に停止して再起動する",
+      "新しい ECS クラスターを手動で作成し、DNS レコードを一括で切り替える",
+      "CodeDeploy の Blue/Green でカナリアと CloudWatch アラームを使う",
+      "ECS のローリング更新で最小ヘルス率を 100% にしてタスクを置き換える"
+    ],
+    "correct_answer": "CodeDeploy の Blue/Green でカナリアと CloudWatch アラームを使う",
+    "correct_answer_index": 2,
+    "explanation": "CodeDeploy の ECS 向け Blue/Green デプロイでは、Canary や Linear の設定でトラフィックの一部を新バージョンに段階的に移し、CloudWatch アラームを設定するとアラーム発生時に自動ロールバックできる。ローリング更新はタスクを順に置き換えるが、トラフィック割合の制御とアラームによる切り戻しには向かない。全タスクの同時再起動や手動の DNS 切り替えはリスクが高い。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.2 CI/CD と DevSecOps パイプラインの設計"
+  },
+  {
+    "question_number": 54,
+    "question": "ある企業は、コンテナイメージを本番環境にデプロイする前に、OS パッケージとプログラミング言語のパッケージの既知の脆弱性を自動的にスキャンし、重大な脆弱性がある場合はパイプラインを停止したい。リポジトリへのプッシュ後も新たな脆弱性を継続的に検出したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ECR の拡張スキャンで Amazon Inspector を使い、検出結果でパイプラインを止める",
+      "AWS Config ルールで ECR リポジトリの設定を確認し、違反を通知する",
+      "ECR の基本スキャンをプッシュ時のみ有効にし、結果を手動で確認する",
+      "Amazon GuardDuty の検出結果を確認し、コンテナイメージを再ビルドする"
+    ],
+    "correct_answer": "ECR の拡張スキャンで Amazon Inspector を使い、検出結果でパイプラインを止める",
+    "correct_answer_index": 0,
+    "explanation": "Amazon ECR の拡張スキャンは Amazon Inspector と統合され、OS パッケージに加えてプログラミング言語のパッケージの脆弱性もスキャンし、新しい脆弱性情報が出たときに継続的に再スキャンする。検出結果の重大度をパイプラインで判定すればデプロイを止められる。基本スキャンは OS パッケージ中心で継続スキャンには対応しない。GuardDuty は脅威検出、Config はリソース設定の評価である。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.2 CI/CD と DevSecOps パイプラインの設計"
+  },
+  {
+    "question_number": 55,
+    "question": "ある企業は、Lambda、ECS、API Gateway を組み合わせたマイクロサービスで、特定のリクエストの遅延がどのサービスで発生しているかを特定したい。サービスをまたいだリクエストの経路と各区間の処理時間を可視化し、ベンダー中立な計装を使いたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各サービスのログを CloudWatch Logs に集約し、時刻で突き合わせて分析する",
+      "CloudWatch の標準メトリクスで各サービスの平均レイテンシーを比較する",
+      "VPC フローログを有効にし、サービス間の通信量と接続先を分析する",
+      "ADOT で計装し、AWS X-Ray でトレースを分析する"
+    ],
+    "correct_answer": "ADOT で計装し、AWS X-Ray でトレースを分析する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Distro for OpenTelemetry（ADOT）は OpenTelemetry の AWS 版ディストリビューションでベンダー中立な計装を提供し、X-Ray などにトレースを送信して、サービスをまたぐリクエストの経路と区間ごとの処理時間を可視化できる。ログの時刻照合は手間がかかり不正確で、平均レイテンシーでは個々のリクエストの遅延箇所が分からない。フローログはネットワークレベルの情報しか持たない。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.3 オブザーバビリティとモニタリングの設計"
+  },
+  {
+    "question_number": 56,
+    "question": "ある企業は、組織内の全アカウントの CloudWatch Logs のアプリケーションログを、中央のログアカウントにほぼリアルタイムで集約したい。集約したログは長期保管用に S3 に保存し、ログの送信元アカウントの管理者が中央のログを削除できないようにしたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントのロググループの保持期間を無期限にし、各自で管理させる",
+      "サブスクリプションフィルターで中央アカウントの Firehose に送り、S3 に保存する",
+      "各アカウントの Lambda 関数でログを定期的に読み取り、メールで送信する",
+      "各アカウントで毎日エクスポートタスクを実行し、ローカルの S3 に保存する"
+    ],
+    "correct_answer": "サブスクリプションフィルターで中央アカウントの Firehose に送り、S3 に保存する",
+    "correct_answer_index": 1,
+    "explanation": "CloudWatch Logs のサブスクリプションフィルターでクロスアカウントの送信先を経由して中央アカウントの Amazon Data Firehose にログを送れば、ほぼリアルタイムで S3 に集約できる。中央アカウントで管理すれば送信元の管理者は削除できない。エクスポートタスクはリアルタイムではなく保存先もローカルである。各自の保持やメール送信は集中管理と改ざん防止の要件を満たさない。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.3 オブザーバビリティとモニタリングの設計"
+  },
+  {
+    "question_number": 57,
+    "question": "ある企業は、EC サイトの購入フローが正常に動作しているかを、実際の利用者のアクセスがない深夜も含めて常時監視したい。ログインから決済画面までの操作を定期的に実行し、失敗したらアラームを発報したい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Route 53 ヘルスチェックでトップページの HTTP 応答を監視する",
+      "CloudWatch Synthetics の Canary でフローを定期実行し、アラームを設定する",
+      "CloudWatch RUM を有効にし、利用者のブラウザでのエラーを収集する",
+      "ALB のアクセスログを S3 に保存し、Athena で 5xx エラーを分析する"
+    ],
+    "correct_answer": "CloudWatch Synthetics の Canary でフローを定期実行し、アラームを設定する",
+    "correct_answer_index": 1,
+    "explanation": "CloudWatch Synthetics の Canary はスクリプトで定義した操作を定期実行するため、利用者がいない時間帯でもログインから決済画面までのフローを継続的に確認でき、失敗時に CloudWatch アラームを発報できる。CloudWatch RUM は実際の利用者のアクセスがないとデータが得られない。アクセスログ分析は事後確認であり、トップページのヘルスチェックでは複数画面にわたるフローを検証できない。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.3 オブザーバビリティとモニタリングの設計"
+  },
+  {
+    "question_number": 58,
+    "question": "ある企業は、EC2 インスタンスの CPU 使用率が日中は高く夜間は低い、毎日繰り返すパターンを持っている。需要の増加に先立って事前に容量を確保し、朝の急増時のスケールアウトの遅れをなくしたい。この要件を満たすスケーリング設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ステップスケーリングだけで、CPU の閾値を段階的に設定する",
+      "ターゲット追跡スケーリングだけで、目標値を低めに設定する",
+      "Auto Scaling グループの最小数を最大数と同じ値に固定する",
+      "予測スケーリングとターゲット追跡スケーリングを組み合わせる"
+    ],
+    "correct_answer": "予測スケーリングとターゲット追跡スケーリングを組み合わせる",
+    "correct_answer_index": 3,
+    "explanation": "予測スケーリングは過去の負荷履歴から日次・週次の周期的なパターンを学習し、需要の増加に先立って容量を事前に確保する。予測から外れた変動にはターゲット追跡スケーリングを組み合わせて対応するのが効果的である。ステップやターゲット追跡だけでは負荷が上がってから反応するため遅れが生じる。最小数の固定は夜間に無駄なコストが発生する。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.4 運用自動化と回復性のあるシステムの設計"
+  },
+  {
+    "question_number": 59,
+    "question": "ある企業は、数千台の EC2 インスタンスに OS のセキュリティパッチを定期的に適用したい。メンテナンスウィンドウ内で、同時に適用する台数とエラー数の上限を設け、問題が起きたら適用を自動的に止めたい。この要件を満たす設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Patch Manager をメンテナンスウィンドウで実行し、同時実行数とエラーしきい値を設定する",
+      "Auto Scaling グループのインスタンスを毎晩すべて終了して置き換える",
+      "Amazon Inspector の検出結果を確認し、運用者が手動で個別に適用する",
+      "各インスタンスの cron で OS の更新コマンドを毎晩一斉に実行する"
+    ],
+    "correct_answer": "Patch Manager をメンテナンスウィンドウで実行し、同時実行数とエラーしきい値を設定する",
+    "correct_answer_index": 0,
+    "explanation": "Systems Manager Patch Manager はパッチベースラインに基づいてパッチを適用でき、メンテナンスウィンドウで実行時間帯を定め、同時実行数（レート制御）とエラーしきい値を設定して、エラーが上限に達したら後続の適用を止められる。cron の一斉実行は影響範囲を制御できない。毎晩の全台置き換えは影響が大きく、手動での個別適用は数千台の規模では現実的でない。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.4 運用自動化と回復性のあるシステムの設計"
+  },
+  {
+    "question_number": 60,
+    "question": "ある企業は、外部の決済 API を呼び出すサービスで、決済 API の障害時にリトライが集中して障害を長引かせる事態を防ぎたい。依存先の障害がサービス全体に波及しないようにする設計として、最も適切なものを一つ選べ。",
+    "choices": [
+      "リトライ間隔を固定の 1 秒にし、全クライアントで同時に再試行する",
+      "失敗した呼び出しをすぐに無制限に再試行し、成功するまで待機させる",
+      "ジッター付きの指数バックオフでリトライし、サーキットブレーカーで呼び出しを止める",
+      "タイムアウトを長く設定し、決済 API の応答を必ず待つようにする"
+    ],
+    "correct_answer": "ジッター付きの指数バックオフでリトライし、サーキットブレーカーで呼び出しを止める",
+    "correct_answer_index": 2,
+    "explanation": "ジッター付きの指数バックオフはリトライ間隔を徐々に延ばしつつランダムにばらつかせ、依存先への負荷集中を防ぐ。サーキットブレーカーは失敗が続いたときに呼び出しを一時的に止め、障害の波及と資源の枯渇を防ぐ。即時の無制限リトライや固定間隔の同時リトライは負荷を増幅させ、長いタイムアウトはスレッドや接続を占有して障害を広げる。",
+    "major_category": "運用上の優秀性と自動化",
+    "category": "5.4 運用自動化と回復性のあるシステムの設計"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "クラウド向けのアーキテクチャ設計と実装": "cat-d1",
+    "セキュリティ、コンプライアンス、ガバナンス": "cat-d2",
+    "コスト最適化アーキテクチャの設計": "cat-d3",
+    "回復性、移行、事業継続": "cat-d4",
+    "運用上の優秀性と自動化": "cat-d5"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>

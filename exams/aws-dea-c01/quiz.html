@@ -1,0 +1,1840 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Data Engineer - Associate (DEA-C01) 想定問題集</title>
+{% include gtag.html %}
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --accent: #0b6e6e;
+    --accent-dark: #085454;
+    --accent-tint: #e3f3f3;
+    --correct: #1a8754;
+    --correct-bg: #e6f7ee;
+    --wrong: #c0392b;
+    --wrong-bg: #fdecea;
+    --border: #e2e5e9;
+    --unanswered: #9aa5b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .header-nav {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .header-nav-link, .header-nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.18s, background-color 0.18s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .header-nav-link:hover, .header-nav-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .header-nav { position: static; justify-content: center; margin-top: 10px; }
+  }
+
+  /* ---- QR Code Modal ---- */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.75rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .qr-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .qr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .qr-modal-close:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .qr-modal-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .qr-modal-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .qr-modal-url {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    word-break: break-all;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #232F3E;
+    color: #AAB7B8;
+    padding: 1.1rem 16px;
+  }
+  .footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 18px; }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #AAB7B8;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: #fff; text-decoration: none; }
+  .footer-copyright { font-size: 0.75rem; color: #5d7278; margin: 0; }
+  .footer-sep { font-size: 0.75rem; color: #5d7278; }
+  @media (max-width: 639px) {
+    .footer-inner { flex-direction: column; gap: 6px; }
+    .footer-sep.desktop-only { display: none; }
+    .footer-copyright { font-size: 0.68rem; }
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .setup-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, button {
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #eceff1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #dde2e6; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #progress-bar-outer {
+    height: 8px;
+    background: #eceff1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  #progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  #progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .cat-tag.cat-d1 { background: #e8f1fb; color: #2b6cb0; }
+  .cat-tag.cat-d2 { background: #fdeee3; color: #a04000; }
+  .cat-tag.cat-d3 { background: #f1e8fb; color: #6b3fa0; }
+  .cat-tag.cat-d4 { background: #e7f1e0; color: #2e6e00; }
+  .cat-tag.cat-d5 { background: #fdf6dc; color: #8a6d00; }
+  .cat-tag.cat-d6 { background: #e3f4f4; color: #116466; }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: #eceff1;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+  .choice.selected { border-color: var(--accent); background: var(--accent-tint); }
+  .choice.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .choice.correct .letter { background: var(--correct); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .choice.wrong .letter { background: var(--wrong); color: #fff; }
+  .explanation {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .explanation .verdict {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .verdict.correct-text { color: var(--correct); }
+  .verdict.wrong-text { color: var(--wrong); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #flag-btn.flagged { background: #ffe4b8; }
+  .hidden { display: none !important; }
+  .result-score {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  .result-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong { border-left: 4px solid var(--wrong); }
+  .review-item.is-correct { border-left: 4px solid var(--correct); }
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .qgrid button {
+    padding: 6px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    background: #eceff1;
+    color: var(--text);
+  }
+  .qgrid button.answered { background: #d7e3fb; }
+  .qgrid button.current { outline: 2px solid var(--accent); }
+  .qgrid button.flagged { background: #ffe4b8; }
+  .disclaimer-panel {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 20px 16px 4px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.15rem; }
+    .result-score { font-size: 1.8rem; }
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-dark); }
+  #scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #scroll-top-btn.visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav" aria-label="外部リンク">
+    <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="GitHubリポジトリ cert-quiz-hub">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="header-nav-link" aria-label="Portfolio">
+      <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:3px;opacity:0.85;">
+      Portfolio
+    </a>
+    <button type="button" id="qrCodeButton" class="header-nav-button" aria-label="このページをQRコードで共有" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2V2zm1 1v2h2V3H3zm-1 7h4v4H2v-4zm1 1v2h2v-2H3zm6-9h4v4H9V2zm1 1v2h2V3h-2zM9 9h1v1H9V9zm1 1h1v1h-1v-1zm-1 1h1v1H9v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm1 1h1v1h-1v-1zm-1 1h1v1h-1v-1zm1 1h1v1h-1v-1zm1-3h1v1h-1V9zm0 3h1v1h-1v-1z"/></svg>
+      QRコード
+    </button>
+  </nav>
+  <h1>AWS Certified Data Engineer - Associate (DEA-C01) 想定問題集</h1>
+  <p id="header-sub">4択形式 ｜ 学習・模擬試験モード</p>
+</header>
+
+<div id="qrCodeModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrCodeModalTitle">
+  <div class="qr-modal-content">
+    <button type="button" id="qrCodeModalClose" class="qr-modal-close" aria-label="閉じる">&times;</button>
+    <p id="qrCodeModalTitle" class="qr-modal-title">このページをQRコードで共有</p>
+    <img src="qr-code-quiz.svg" alt="このページのQRコード" class="qr-modal-image" width="200" height="200">
+    <p class="qr-modal-hint">スマートフォンのカメラで読み取ってください</p>
+    <p class="qr-modal-url">ishiharatma.github.io/cert-quiz-hub/exams/aws-dea-c01/quiz.html</p>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 試験トップに戻る</a>
+
+  <!-- 設定画面 -->
+  <section id="screen-setup" class="panel">
+    <h2 style="margin-top:0;">出題設定</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      出題数と順序を選んで開始してください。「解答直後に解説を表示」モードは学習向け、
+      「最後にまとめて採点」モードは模擬試験向けです。
+    </p>
+    <div class="setup-grid">
+      <div>
+        <label for="opt-category">出題範囲（分野）</label>
+        <select id="opt-category">
+          <option value="all" selected>全て</option>
+          <option value="データの取り込みと変換">第1分野：データの取り込みと変換</option>
+          <option value="データストアの管理">第2分野：データストアの管理</option>
+          <option value="データの運用とサポート">第3分野：データの運用とサポート</option>
+          <option value="データのセキュリティとガバナンス">第4分野：データのセキュリティとガバナンス</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-count">出題数</label>
+        <select id="opt-count"></select>
+      </div>
+      <div>
+        <label for="opt-order">出題順</label>
+        <select id="opt-order">
+          <option value="sequential" selected>番号順</option>
+          <option value="shuffle">シャッフル</option>
+        </select>
+      </div>
+      <div>
+        <label for="opt-mode">解説表示</label>
+        <select id="opt-mode">
+          <option value="immediate" selected>解答直後に表示（学習モード）</option>
+          <option value="end">最後にまとめて表示（試験モード）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="start-btn">開始する</button>
+    </div>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="panel hidden">
+    <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    <div id="progress-label"><span id="progress-text"></span><span id="score-text"></span></div>
+
+    <div class="q-meta" id="q-meta"></div>
+    <p class="q-text" id="q-text"></p>
+    <div id="choices"></div>
+
+    <div id="explanation-box" class="explanation hidden">
+      <div class="verdict" id="verdict-text"></div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-secondary" id="prev-btn">← 前へ</button>
+      <button class="btn-secondary" id="flag-btn">🚩 見直しフラグ</button>
+      <button class="btn-primary" id="next-btn">次へ →</button>
+    </div>
+
+    <details style="margin-top:18px;">
+      <summary style="cursor:pointer; color:var(--muted); font-size:0.85rem;">問題一覧から移動</summary>
+      <div class="qgrid" id="qgrid"></div>
+    </details>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="exit-btn">採点せずに終了する</button>
+      <button class="btn-primary" id="finish-btn">採点して終了する</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2 style="margin-top:0;">結果</h2>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="review-wrong-btn">誤答のみ見直す</button>
+      <button class="btn-secondary" id="review-all-btn">全問見直す</button>
+      <button class="btn-primary" id="retry-btn">もう一度挑戦する</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </section>
+
+</div>
+
+<p class="disclaimer-panel">
+  AWS Certified Data Engineer - Associate (DEA-C01) の学習用・非公式の想定問題集です。AWS 公式の試験問題・練習問題を転載したものではありません。内容の正確性には配慮していますが、AWS 公式の試験ガイド・ドキュメントを必ず併せてご確認ください。
+</p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 issy. cert-quiz-hub</p>
+    <span class="footer-sep desktop-only">|</span>
+    <div class="footer-links">
+      <a href="https://github.com/ishiharatma/cert-quiz-hub" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-sep">|</span>
+      <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <img src="https://ishiharatma.github.io/favicon.ico" width="14" height="14" alt="" loading="lazy" style="border-radius:2px;opacity:0.85;">
+        Portfolio
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="ページトップに戻る" title="ページトップに戻る">↑</button>
+
+<script type="application/json" id="quiz-data-json">
+[
+  {
+    "question_number": 1,
+    "question": "ある企業は IoT デバイスのテレメトリを Amazon Kinesis Data Streams（プロビジョンドモード）に送信している。シャード数は十分なはずだが、一部のシャードだけで ProvisionedThroughputExceededException が多発している。パーティションキーには工場 ID を使っており、特定の工場からの送信量が突出している。データエンジニアが取るべき対応として、最も適切なものを一つ選べ。",
+    "choices": [
+      "シャード数を倍にして、工場 ID のパーティションキーはそのまま維持する",
+      "データ保持期間を延長して、書き込みが失敗したレコードを後から再送する",
+      "カーディナリティの高いキーへ変更し、レコードをシャード間に分散させる",
+      "コンシューマーを拡張ファンアウトに切り替えて、読み取り帯域を増やす"
+    ],
+    "correct_answer": "カーディナリティの高いキーへ変更し、レコードをシャード間に分散させる",
+    "correct_answer_index": 2,
+    "explanation": "書き込み制限はシャード単位で適用されるため、特定キーにレコードが集中するとそのシャードだけが上限に達する（ホットシャード）。デバイス ID など値の種類が多いキーに変えれば、ハッシュによって負荷が全シャードに分散する。キーを変えずにシャードを増やしても同じキーは同じシャードに入るため偏りは解消しない。拡張ファンアウトは読み取り側の機能で、書き込みの制限には効かない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.1 データの取り込みの実行"
+  },
+  {
+    "question_number": 2,
+    "question": "ある企業は Web サイトのクリックストリームを数分以内の遅延で Amazon S3 に蓄積し、Amazon Athena でのクエリコストを抑えるため Apache Parquet 形式で保存したい。運用の手間を最小限にしたい。この要件を満たす構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Data Firehose のレコード形式変換で Parquet に変換して S3 に配信する",
+      "Kinesis Data Streams から Lambda で毎回 Parquet を生成して S3 に書き込む",
+      "Amazon EMR クラスターを常時稼働させ、Spark で Parquet に変換して出力する",
+      "Amazon MSK に送信し、MSK Connect でテキストのまま S3 に定期出力する"
+    ],
+    "correct_answer": "Amazon Data Firehose のレコード形式変換で Parquet に変換して S3 に配信する",
+    "correct_answer_index": 0,
+    "explanation": "Amazon Data Firehose はフルマネージドな配信サービスで、AWS Glue Data Catalog のテーブル定義をスキーマとして使い、JSON レコードを Parquet や ORC に変換して S3 に配信できる。バッファリングにより数分以内の遅延で配信される。Lambda で自前変換する方法や常時稼働の EMR は実装・運用の負担が大きい。テキストのまま出力する案は列指向形式によるコスト削減の要件を満たさない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.1 データの取り込みの実行"
+  },
+  {
+    "question_number": 3,
+    "question": "あるチームは、取引先が S3 バケットの特定プレフィックスに CSV ファイルを置いたら、直ちに検証処理を起動したい。将来はファイル到着イベントを複数のサービスに配信し、オブジェクトのサイズやキーでフィルタリングしたいと考えている。この要件に合う仕組みとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "EventBridge のスケジュールで 5 分ごとに Lambda を起動し、新着を確認する",
+      "AWS Glue クローラーを毎時実行し、新しいファイルの有無を確認して起動する",
+      "S3 インベントリレポートを日次で作成し、差分を見つけて処理を起動する",
+      "S3 のイベントを Amazon EventBridge に送り、ルールで条件を絞って起動する"
+    ],
+    "correct_answer": "S3 のイベントを Amazon EventBridge に送り、ルールで条件を絞って起動する",
+    "correct_answer_index": 3,
+    "explanation": "S3 バケットで EventBridge への通知を有効にすると、オブジェクト作成イベントが EventBridge に送られ、ルールのイベントパターンでキーのプレフィックスやサイズなどを条件にでき、複数のターゲットへ配信できる。定期的に新着を確認する方式やクローラー、日次のインベントリは到着時に即時起動できず、遅延と無駄な実行が生じる。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.1 データの取り込みの実行"
+  },
+  {
+    "question_number": 4,
+    "question": "ある企業はオンプレミスの Oracle データベースから Amazon S3 のデータレイクへ、既存データを一括で移した後も、日中に発生する変更を継続的に反映したい。ソースのデータベースへの負荷は小さくしたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS DataSync でデータファイルを毎晩コピーして、S3 に最新の状態を保存する",
+      "AWS DMS で全ロードと CDC を組み合わせたタスクを作成して継続的に複製する",
+      "AWS Glue の JDBC ジョブで毎時に全テーブルを読み出し、S3 に上書き保存する",
+      "AWS Transfer Family で Oracle からエクスポートしたダンプを S3 に転送する"
+    ],
+    "correct_answer": "AWS DMS で全ロードと CDC を組み合わせたタスクを作成して継続的に複製する",
+    "correct_answer_index": 1,
+    "explanation": "AWS DMS は全ロード（既存データの一括移行）と CDC（変更データキャプチャ）を組み合わせたタスクで、ソースのログから変更を読み取り継続的にターゲットへ反映できる。毎時の全件読み出しはソースへの負荷が大きく、変更の反映も遅れる。DataSync はファイル転送サービスでデータベースの変更を扱わない。ダンプの転送は定期的なスナップショットにとどまる。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.1 データの取り込みの実行"
+  },
+  {
+    "question_number": 5,
+    "question": "あるマーケティング部門は、SaaS の Salesforce から商談データを毎日 Amazon S3 に取り込みたい。開発者がいないため、コードを書かずに設定だけで定期的に転送したい。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Lambda で Salesforce の API を呼び出し、取得結果を S3 に保存する",
+      "Amazon AppFlow のフローを作成し、スケジュール実行で S3 に転送する",
+      "AWS DMS のタスクで Salesforce をソースに指定し、S3 に複製する",
+      "Amazon Data Firehose で Salesforce から直接レコードを受信する"
+    ],
+    "correct_answer": "Amazon AppFlow のフローを作成し、スケジュール実行で S3 に転送する",
+    "correct_answer_index": 1,
+    "explanation": "Amazon AppFlow は Salesforce などの SaaS と AWS サービス間のデータ転送をノーコードで設定できるマネージドサービスで、スケジュール実行やイベント契機の実行に対応する。Lambda で API を呼ぶ方法はコード開発が必要で要件に合わない。DMS はデータベース移行のサービスであり、Salesforce をソースとして扱う用途のものではない。Firehose はプロデューサーからレコードを受け取る側のサービスである。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.1 データの取り込みの実行"
+  },
+  {
+    "question_number": 6,
+    "question": "ある企業は 1 本の Kinesis データストリームを、不正検知、リアルタイム集計、アーカイブの 3 つのアプリケーションが同時に読み取っている。コンシューマーを追加するたびに読み取りの遅延が増え、読み取りスループットの上限に達している。各コンシューマーの遅延を抑える方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "GetRecords の呼び出し間隔を短くして、各コンシューマーの取得頻度を上げる",
+      "ストリームの保持期間を延ばし、各コンシューマーが空き時間に読み取るようにする",
+      "コンシューマーごとに同じ内容の別ストリームを作成し、プロデューサーが複数送信する",
+      "拡張ファンアウトを使い、コンシューマーごとに専用の読み取り帯域を割り当てる"
+    ],
+    "correct_answer": "拡張ファンアウトを使い、コンシューマーごとに専用の読み取り帯域を割り当てる",
+    "correct_answer_index": 3,
+    "explanation": "拡張ファンアウトを登録したコンシューマーは、共有のスループットではなくシャードごとに専用の読み取りスループットを得られ、データはプッシュ型で配信されるため、複数のアプリケーションが同時に読み取っても互いの影響を受けにくい。呼び出し間隔を短くしても共有の上限は変わらず、制限エラーが増える。別ストリームへの重複送信はプロデューサーの実装とコストの負担が増える。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.1 データの取り込みの実行"
+  },
+  {
+    "question_number": 7,
+    "question": "ある AWS Glue ETL ジョブは、S3 に日々追加されるログファイルを毎晩処理している。現在は毎回すべてのファイルを読み直しているため、処理時間とコストが増え続けている。前回の実行以降に追加されたデータだけを処理する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ジョブブックマークを有効にして、処理済みのデータを Glue に追跡させる",
+      "ジョブのワーカー数を増やして、全ファイルの読み込みを並列化させる",
+      "Glue クローラーを毎晩実行して、テーブルのスキーマを最新化させる",
+      "S3 のバージョニングを有効にして、古いバージョンを処理から外させる"
+    ],
+    "correct_answer": "ジョブブックマークを有効にして、処理済みのデータを Glue に追跡させる",
+    "correct_answer_index": 0,
+    "explanation": "AWS Glue のジョブブックマークは、前回のジョブ実行で処理したデータの状態を保持し、次の実行では新しく追加されたデータだけを処理できるようにする機能である。ワーカーを増やしても全件を読む構造は変わらずコストは下がらない。クローラーはスキーマやパーティションをカタログに反映する機能で、処理対象の絞り込みは行わない。バージョニングは同じキーの旧版を保持する機能である。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.2 データの変換と処理"
+  },
+  {
+    "question_number": 8,
+    "question": "ある分析チームは、S3 に保存した CSV 形式の売上データを Amazon Athena で集計している。クエリは毎回数列しか参照しないが、スキャン量が多く料金が高い。クエリのコストと性能を改善する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CSV を gzip で圧縮し、すべてのファイルを 1 つにまとめて配置する",
+      "CSV を JSON 形式に変換し、列名をレコードごとに明示して配置する",
+      "Glue ETL でデータを Parquet に変換し、日付でパーティション分割する",
+      "S3 Intelligent-Tiering に移行し、アクセス頻度に応じて配置する"
+    ],
+    "correct_answer": "Glue ETL でデータを Parquet に変換し、日付でパーティション分割する",
+    "correct_answer_index": 2,
+    "explanation": "Athena はスキャンしたデータ量に応じて課金される。Parquet などの列指向形式なら参照する列だけを読み、圧縮と統計情報により読み取り量が減る。さらにクエリでよく絞り込む日付でパーティション分割すると、不要なデータを読み飛ばせる。gzip 圧縮した CSV は行指向のままで全列を読み、1 ファイルにまとめると並列性も落ちる。ストレージクラスの変更は保存料金の話で、スキャン量は減らない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.2 データの変換と処理"
+  },
+  {
+    "question_number": 9,
+    "question": "ある企業は、オンプレミスの Hadoop クラスターで独自にビルドしたライブラリを含む Spark ジョブを長時間実行している。ジョブのコードをほぼ変更せずに AWS へ移行し、クラスター構成やソフトウェアのバージョンを細かく制御したい。この要件に最も合う移行先として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Lambda の関数で、Spark のコードを分割して並列に実行する",
+      "AWS Glue の Python シェルジョブで、Spark のコードを書き換えて実行する",
+      "Amazon Athena の SQL クエリで、Spark の処理を置き換えて実行する",
+      "Amazon EMR のクラスターで、アプリケーションと構成を指定して実行する"
+    ],
+    "correct_answer": "Amazon EMR のクラスターで、アプリケーションと構成を指定して実行する",
+    "correct_answer_index": 3,
+    "explanation": "Amazon EMR は Hadoop や Spark などのオープンソースフレームワークを AWS 上で実行するサービスで、インスタンスタイプ、アプリケーションのバージョン、構成、ブートストラップアクションなどを細かく制御でき、既存ジョブを大きく変えずに移行しやすい。Lambda は実行時間に上限があり長時間の分散処理には向かない。Python シェルジョブは Spark を実行しない。SQL への置き換えはコードの大幅な書き換えになる。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.2 データの変換と処理"
+  },
+  {
+    "question_number": 10,
+    "question": "あるデータエンジニアは、S3 にアップロードされた大きなファイルを AWS Lambda で変換している。ファイルが大きくなるにつれて処理が 15 分を超えて失敗するようになった。処理はサーバーレスのままにしたい。この問題への対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Lambda のタイムアウト値を 30 分に変更し、処理の完了まで待たせる",
+      "変換処理を AWS Glue のジョブに移し、Lambda からは起動だけを行う",
+      "Lambda のメモリを最大に増やし、処理時間の上限を引き上げる",
+      "Lambda の予約済み同時実行数を増やし、処理を最後まで続けさせる"
+    ],
+    "correct_answer": "変換処理を AWS Glue のジョブに移し、Lambda からは起動だけを行う",
+    "correct_answer_index": 1,
+    "explanation": "Lambda 関数のタイムアウトは最大 15 分で、それを超える処理は実行できない。長時間の大規模な変換は、サーバーレスで Spark などを実行できる AWS Glue のジョブに移すのが適切である。タイムアウトを 15 分より長く設定することはできない。メモリを増やすと CPU も増えて速くなる可能性はあるが、上限そのものは変わらない。同時実行数は並列数に関する設定で、1 回の実行時間には影響しない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.2 データの変換と処理"
+  },
+  {
+    "question_number": 11,
+    "question": "ある AWS Glue ETL ジョブは、プライベートサブネットにある Amazon RDS for PostgreSQL から JDBC でデータを読み取る。Glue の接続を作成したが、ジョブ開始時にネットワーク関連のエラーで失敗する。Glue の接続に指定したセキュリティグループの設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "インターネットからの全 TCP を許可するインバウンドルールを追加して、外部接続を開放する",
+      "RDS のポートへのアウトバウンドだけを残し、インバウンドルールはすべて削除しておく",
+      "同じセキュリティグループからの全 TCP を許可する自己参照のインバウンドルールを追加する",
+      "Glue のサービスプリンシパルを許可するルールを追加して、Glue からの接続を許可する"
+    ],
+    "correct_answer": "同じセキュリティグループからの全 TCP を許可する自己参照のインバウンドルールを追加する",
+    "correct_answer_index": 2,
+    "explanation": "VPC 内のリソースに接続する AWS Glue の接続では、Glue が VPC 内に作るネットワークインターフェース間で通信できるよう、セキュリティグループに自己参照のインバウンドルール（同じグループをソースとする全 TCP の許可）が必要とされる。インターネット全体への開放はセキュリティ上不適切で、問題の解決にもならない。セキュリティグループのルールにはサービスプリンシパルを指定できない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.2 データの変換と処理"
+  },
+  {
+    "question_number": 12,
+    "question": "ある企業は、翌朝のレポートに間に合えばよい夜間の AWS Glue Spark ジョブを多数実行している。開始時刻や実行時間が多少ずれても問題ないため、ジョブの実行コストを下げたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ジョブの実行クラスを Flex に設定して、余剰の計算資源で実行させる",
+      "ジョブのワーカータイプを大きくして、実行時間を短くして終わらせる",
+      "ジョブを Python シェルに書き換えて、単一ノードで実行して終わらせる",
+      "ジョブを Lambda に移して、ファイルごとに並列で実行して終わらせる"
+    ],
+    "correct_answer": "ジョブの実行クラスを Flex に設定して、余剰の計算資源で実行させる",
+    "correct_answer_index": 0,
+    "explanation": "AWS Glue の Flex 実行クラスは、緊急性のないジョブを余剰の計算資源で実行することで、標準の実行クラスより低い料金で実行できる。開始や実行時間が変動してもよい夜間バッチに適している。ワーカータイプを大きくしても単価が上がるため、コスト削減になるとは限らない。Python シェルへの書き換えは大規模データでは処理能力が不足し、Lambda への移行は実行時間の上限という制約がある。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.2 データの変換と処理"
+  },
+  {
+    "question_number": 13,
+    "question": "ある ETL パイプラインは、Lambda による前処理、AWS Glue ジョブによる変換、Lambda による完了通知を順番に実行する。各ステップの失敗時の再試行や分岐を、コードではなく定義で管理し、実行履歴を視覚的に確認したい。この要件に合う方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Step Functions のステートマシンで、各ステップを順に呼び出す",
+      "最初の Lambda 関数の中から、後続の処理を同期的に順に呼び出す",
+      "Amazon SQS のキューを各ステップの間に置き、順に処理をつなぐ",
+      "EventBridge のスケジュールで、各ステップを時刻をずらして呼び出す"
+    ],
+    "correct_answer": "AWS Step Functions のステートマシンで、各ステップを順に呼び出す",
+    "correct_answer_index": 0,
+    "explanation": "AWS Step Functions は、ステートマシンの定義で処理の順序、分岐、Retry や Catch によるエラー処理を宣言的に記述でき、実行ごとの各ステップの状態をコンソールで視覚的に確認できる。Glue ジョブは .sync の統合パターンで完了まで待機できる。Lambda から同期的に呼ぶ方法は実行時間の上限やエラー処理の実装負担がある。時刻をずらす方法は前段の完了を保証できない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.3 データパイプラインのオーケストレーション"
+  },
+  {
+    "question_number": 14,
+    "question": "ある企業は、オンプレミスの Apache Airflow で多数の DAG を運用しており、Python で書いた既存の DAG を大きく書き換えずに AWS へ移行したい。Airflow の基盤の管理負担はなくしたい。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Step Functions に移行し、各 DAG をステートマシンに変換させる",
+      "Amazon EC2 に Airflow を自前で構築し、DAG をそのまま配置させる",
+      "Amazon MWAA の環境を作成し、DAG ファイルを S3 から読み込ませる",
+      "AWS Glue のワークフローに移行し、各 DAG をトリガーに変換させる"
+    ],
+    "correct_answer": "Amazon MWAA の環境を作成し、DAG ファイルを S3 から読み込ませる",
+    "correct_answer_index": 2,
+    "explanation": "Amazon MWAA（Managed Workflows for Apache Airflow）は Airflow のマネージドサービスで、S3 バケットに置いた DAG ファイルを読み込んで実行する。既存の DAG を大きく変えずに移行でき、スケジューラーやワーカーの管理は AWS が行う。Step Functions や Glue のワークフローへの移行は DAG の書き換えが必要になる。EC2 への自前構築は基盤の管理負担が残る。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.3 データパイプラインのオーケストレーション"
+  },
+  {
+    "question_number": 15,
+    "question": "あるデータエンジニアは、AWS Glue のクローラーで新しいデータをカタログに反映した後に、そのテーブルを読む Glue ETL ジョブを実行したい。AWS Glue の機能だけで、クローラーの完了を条件にジョブを起動する依存関係を管理したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Glue のジョブブックマークで、クローラーの実行状態を追跡させて連携する",
+      "Glue のワークフローで、クローラー成功を条件とするトリガーを設定する",
+      "Glue のクローラーのスケジュールで、ジョブの開始時刻も一緒に設定する",
+      "Glue のデータカタログの設定で、テーブル更新時のジョブ実行を指定する"
+    ],
+    "correct_answer": "Glue のワークフローで、クローラー成功を条件とするトリガーを設定する",
+    "correct_answer_index": 1,
+    "explanation": "AWS Glue のワークフローは、クローラー、ジョブ、トリガーを組み合わせて複数のステップからなる ETL を構成でき、条件付きトリガーで「クローラーが成功したらジョブを開始する」といった依存関係を定義できる。ジョブブックマークは処理済みデータの追跡機能で、実行順序は制御しない。クローラーのスケジュールはジョブの起動を設定するものではない。データカタログにテーブル更新時にジョブを起動する設定はない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.3 データパイプラインのオーケストレーション"
+  },
+  {
+    "question_number": 16,
+    "question": "ある企業は、本番の AWS Glue ジョブが失敗したら、運用担当者にすぐメールで知らせたい。ジョブのコードは変更せずに実現したい。この要件を満たす構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudTrail の証跡でジョブの API 呼び出しを記録し、ログを毎日確認する",
+      "Glue のジョブブックマークでジョブの失敗を検知し、SNS トピックに送る",
+      "S3 のイベント通知でジョブの出力の有無を検知し、SQS キューに送る",
+      "EventBridge のルールでジョブの FAILED 状態を検知し、SNS トピックに送る"
+    ],
+    "correct_answer": "EventBridge のルールでジョブの FAILED 状態を検知し、SNS トピックに送る",
+    "correct_answer_index": 3,
+    "explanation": "AWS Glue はジョブの状態変化イベントを Amazon EventBridge に送信するため、状態が FAILED のイベントに一致するルールを作り、ターゲットに Amazon SNS トピックを指定すればメール購読者へ即時通知できる。コード変更も不要である。CloudTrail の確認は事後対応で即時性がない。ジョブブックマークには通知の機能がない。出力ファイルの有無では失敗を正確に判定できない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.3 データパイプラインのオーケストレーション"
+  },
+  {
+    "question_number": 17,
+    "question": "ある AWS Step Functions のステートマシンでは、外部 API を呼び出す Lambda タスクが、相手側の一時的な混雑によりときどき失敗する。一時的なエラーなら時間をおいて自動で再実行し、それでも失敗したら通知用のステップに進めたい。この設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "タスクの TimeoutSeconds を長くして、外部 API の応答をできるだけ待たせる",
+      "Lambda の予約済み同時実行数を増やして、呼び出しの失敗を起こりにくくする",
+      "タスクに BackoffRate 付きの Retry と、通知ステップへの Catch を定義する",
+      "ステートマシンを Express タイプに変更して、失敗時の再実行を自動化させる"
+    ],
+    "correct_answer": "タスクに BackoffRate 付きの Retry と、通知ステップへの Catch を定義する",
+    "correct_answer_index": 2,
+    "explanation": "Step Functions のタスクでは、Retry フィールドで対象エラー、間隔、最大試行回数、BackoffRate（指数バックオフ）を指定して自動再試行でき、再試行を使い切った場合は Catch フィールドで別のステップ（通知など）に遷移できる。タイムアウトを延ばしても相手側の混雑によるエラーは解消しない。同時実行数の増加は外部 API のエラーとは関係がない。ワークフロータイプの変更で再試行が自動化されることはない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.3 データパイプラインのオーケストレーション"
+  },
+  {
+    "question_number": 18,
+    "question": "ある Lambda 関数は、S3 に届いたファイルの内容を Amazon RDS for MySQL に書き込んでいる。大量のファイルが一度に届くと関数が多数同時に実行され、データベースの接続数が上限に達してしまう。データベースを守るための Lambda 側の設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "関数に予約済み同時実行数を設定し、同時に動く実行数の上限を決める",
+      "関数にプロビジョニング済み同時実行数を設定し、実行環境を事前に確保する",
+      "関数のメモリを増やし、1 回の実行あたりの処理時間を短くして終わらせる",
+      "関数のタイムアウトを短くし、接続を早めに切って次の実行に回させる"
+    ],
+    "correct_answer": "関数に予約済み同時実行数を設定し、同時に動く実行数の上限を決める",
+    "correct_answer_index": 0,
+    "explanation": "予約済み同時実行数は、その関数用に同時実行数を確保すると同時に、関数の同時実行数の上限としても働く。上限を決めればデータベースへの同時接続数を抑えられる。RDS Proxy による接続の共有も併用できる。プロビジョニング済み同時実行数はコールドスタートを減らすために実行環境を事前初期化する機能で、上限の制御が目的ではない。メモリやタイムアウトの調整では同時実行数そのものは制御できない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.4 プログラミングの概念の適用"
+  },
+  {
+    "question_number": 19,
+    "question": "あるデータチームは、AWS Glue ジョブのスクリプトや Step Functions の定義をコンソールで直接編集しており、変更の経緯や環境間の差異が分からなくなっている。変更を追跡し、開発環境と本番環境に同じ構成を再現性よく展開したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "コンソールの変更前に設定画面を保存し、変更内容を共有の表計算ファイルに記録する",
+      "本番環境の各リソースを手動でコピーし、開発環境に同じ名前で作成し直して管理する",
+      "AWS Config のルールで変更を検知し、差異が出たら担当者がコンソールで修正する",
+      "AWS CDK でリソースを定義してリポジトリで管理し、CI/CD パイプラインで展開する"
+    ],
+    "correct_answer": "AWS CDK でリソースを定義してリポジトリで管理し、CI/CD パイプラインで展開する",
+    "correct_answer_index": 3,
+    "explanation": "AWS CDK や CloudFormation などの IaC でパイプラインのリソースをコードとして定義し、バージョン管理システムで管理すれば、変更履歴の追跡やレビューができる。CI/CD パイプラインで同じテンプレートを各環境に展開すれば構成の再現性も確保できる。手動の記録やコピーは誤りが入りやすく再現性に欠ける。AWS Config は構成変更の記録や評価には使えるが、展開の仕組みではない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.4 プログラミングの概念の適用"
+  },
+  {
+    "question_number": 20,
+    "question": "ある Lambda 関数は、数 GB の参照用辞書ファイルを読み込んで変換処理を行う。このファイルは複数の関数で共有し、実行のたびにダウンロードする時間を省きたい。また、ファイルは別の処理で随時更新される。この要件に合う方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "関数のエフェメラルストレージを増やし、/tmp に配置したファイルを共有する",
+      "Amazon EFS のファイルシステムを関数にマウントし、共有のパスから読み込む",
+      "関数のデプロイパッケージに辞書ファイルを含め、更新のたびに再デプロイする",
+      "関数の環境変数に辞書ファイルの内容を格納し、実行時に読み出して利用する"
+    ],
+    "correct_answer": "Amazon EFS のファイルシステムを関数にマウントし、共有のパスから読み込む",
+    "correct_answer_index": 1,
+    "explanation": "Lambda 関数には Amazon EFS のファイルシステムをマウントでき、複数の関数や実行環境から同じファイルを共有して読み書きできる。更新されたファイルもすぐ参照できる。/tmp のエフェメラルストレージは実行環境ごとに独立しており、関数間で共有されない。デプロイパッケージには容量の上限があり、更新のたびの再デプロイは運用負担が大きい。環境変数には容量の上限があり大きなデータは格納できない。",
+    "major_category": "データの取り込みと変換",
+    "category": "1.4 プログラミングの概念の適用"
+  },
+  {
+    "question_number": 21,
+    "question": "あるゲーム会社は、数百万人のプレイヤーのセッション情報をプレイヤー ID で保存・取得する。秒間数万件のアクセスがあり、一桁ミリ秒の応答が必要で、トラフィックの変動にも自動で対応したい。この要件に最も適したデータストアとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Redshift のテーブルで、プレイヤー ID をソートキーに保存する",
+      "Amazon DynamoDB のオンデマンドモードで、プレイヤー ID をキーに保存する",
+      "Amazon S3 のオブジェクトで、プレイヤー ID をキー名に含めて保存する",
+      "Amazon Athena のテーブルで、プレイヤー ID ごとに分割して保存する"
+    ],
+    "correct_answer": "Amazon DynamoDB のオンデマンドモードで、プレイヤー ID をキーに保存する",
+    "correct_answer_index": 1,
+    "explanation": "Amazon DynamoDB はキーによるアクセスで大規模でも一桁ミリ秒の応答を提供するキーバリュー型・ドキュメント型のデータベースで、オンデマンドモードならトラフィックの変動に容量計画なしで対応できる。Redshift は分析向けのデータウェアハウスで、大量の小さな読み書きには向かない。S3 や Athena はオブジェクトの保存やクエリには適するが、低レイテンシーの頻繁な個別更新には向かない。",
+    "major_category": "データストアの管理",
+    "category": "2.1 データストアの選択"
+  },
+  {
+    "question_number": 22,
+    "question": "ある企業は、Amazon Redshift に直近 1 年分の売上データを保持し、それより古い 10 年分のデータは S3 に Parquet で保存している。まれに過去分と直近分を結合して分析したいが、過去分を Redshift にロードしたくない。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Redshift の COPY コマンドで分析のたびに過去分をロードし、終了後に削除する",
+      "Redshift のフェデレーテッドクエリで、S3 のデータを直接参照して結合する",
+      "Redshift のマテリアライズドビューに過去分をすべて取り込み、結合に使う",
+      "Redshift Spectrum の外部テーブルを定義し、S3 のデータをそのまま結合する"
+    ],
+    "correct_answer": "Redshift Spectrum の外部テーブルを定義し、S3 のデータをそのまま結合する",
+    "correct_answer_index": 3,
+    "explanation": "Redshift Spectrum を使うと、S3 上のデータを外部テーブルとして定義し、ロードせずに Redshift のテーブルと結合してクエリできる。保存コストの低い S3 に古いデータを置いたまま分析できる。毎回のロードと削除は手間と時間がかかる。フェデレーテッドクエリは RDS や Aurora などの運用データベースを参照する機能で、S3 のデータを対象とするものではない。",
+    "major_category": "データストアの管理",
+    "category": "2.1 データストアの選択"
+  },
+  {
+    "question_number": 23,
+    "question": "ある企業は、Amazon RDS for PostgreSQL の受注データを、夜間バッチで Amazon Redshift に取り込んで分析している。最近、当日の最新の受注状況も Redshift 上のデータと組み合わせて確認したいという要望が出た。ETL を追加せずに実現する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Redshift のフェデレーテッドクエリで、RDS のテーブルを直接参照する",
+      "Redshift Spectrum で、RDS のテーブルを外部テーブルとして参照する",
+      "Redshift のデータ共有で、RDS のデータベースを共有元に追加する",
+      "Redshift の UNLOAD コマンドで、RDS のテーブルを直接参照する"
+    ],
+    "correct_answer": "Redshift のフェデレーテッドクエリで、RDS のテーブルを直接参照する",
+    "correct_answer_index": 0,
+    "explanation": "Redshift のフェデレーテッドクエリを使うと、RDS for PostgreSQL や Aurora PostgreSQL などの運用データベースのテーブルを外部スキーマとして参照し、データを移動せずに Redshift のデータと組み合わせてクエリできる。Redshift Spectrum が対象とするのは S3 上のデータである。データ共有は Redshift 間でデータを共有する機能である。UNLOAD は Redshift から S3 へデータを出力するコマンドである。",
+    "major_category": "データストアの管理",
+    "category": "2.1 データストアの選択"
+  },
+  {
+    "question_number": 24,
+    "question": "ある企業は、S3 上のデータレイクで顧客データを管理している。個人情報の削除要求に応じて特定の行を削除したり、レコードを更新したりする必要があり、更新中も一貫した結果でクエリしたい。Amazon Athena から操作したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CSV のテーブルとして作成し、対象ファイルを手動で書き換えて置き換える",
+      "Parquet のテーブルとして作成し、S3 のバージョニングで旧版を管理する",
+      "Apache Iceberg のテーブルとして作成し、Athena の DELETE や MERGE を使う",
+      "JSON のテーブルとして作成し、Glue クローラーで変更を検知して反映する"
+    ],
+    "correct_answer": "Apache Iceberg のテーブルとして作成し、Athena の DELETE や MERGE を使う",
+    "correct_answer_index": 2,
+    "explanation": "Apache Iceberg はオープンテーブル形式で、ACID トランザクション、行レベルの更新・削除、スナップショットによる一貫した読み取りやタイムトラベルを提供する。Athena は Iceberg テーブルに対して UPDATE、DELETE、MERGE INTO を実行できる。通常の CSV や Parquet のファイルを手動で書き換える方法は、更新中の一貫性を保証できず誤りも起きやすい。クローラーはスキーマの検出機能で、行の更新は行わない。",
+    "major_category": "データストアの管理",
+    "category": "2.1 データストアの選択"
+  },
+  {
+    "question_number": 25,
+    "question": "ある企業は、取引先が日次で送ってくるファイルを受け取っている。取引先は SFTP しか使えないため、SFTP で受け取ったファイルを直接 S3 に保存し、サーバーの運用はしたくない。この要件を満たすサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon EC2 に SFTP サーバーを構築し、定期的に S3 にファイルを同期する",
+      "AWS DataSync のエージェントを取引先に配布し、S3 に定期転送してもらう",
+      "Amazon AppFlow のフローを作成し、取引先の SFTP からファイルを取得する",
+      "AWS Transfer Family の SFTP サーバーを作成し、S3 を保存先に指定する"
+    ],
+    "correct_answer": "AWS Transfer Family の SFTP サーバーを作成し、S3 を保存先に指定する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Transfer Family は SFTP、FTPS、FTP などのプロトコルに対応したフルマネージドのファイル転送サービスで、受け取ったファイルを S3 や EFS に直接保存できる。取引先は既存の SFTP クライアントのまま使える。EC2 に自前で構築するとサーバーの運用が必要になる。DataSync のエージェントを取引先に配布するのは現実的でなく、取引先の SFTP 利用という前提にも合わない。",
+    "major_category": "データストアの管理",
+    "category": "2.1 データストアの選択"
+  },
+  {
+    "question_number": 26,
+    "question": "あるデータチームは、さまざまな部署から S3 に届くデータのスキーマを毎回手動で定義しており、負担が大きい。データの構造を自動で推定し、Amazon Athena からクエリできるようにテーブル定義を登録したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Glue DataBrew のプロファイルジョブで、Data Catalog にテーブルを作成する",
+      "AWS Glue クローラーで S3 を走査し、Data Catalog にテーブルを作成する",
+      "Amazon Macie の検出ジョブで S3 を走査し、Data Catalog にテーブルを作成する",
+      "AWS Lake Formation の設定画面で、S3 の構造を推定してテーブルを作成する"
+    ],
+    "correct_answer": "AWS Glue クローラーで S3 を走査し、Data Catalog にテーブルを作成する",
+    "correct_answer_index": 1,
+    "explanation": "AWS Glue クローラーはデータストアを走査し、分類子を使ってデータ形式とスキーマを推定して、AWS Glue Data Catalog にテーブル定義やパーティションを作成・更新する。Athena はこのカタログを使ってクエリできる。DataBrew のプロファイルジョブはデータの統計や品質を分析する機能である。Macie は機密データを検出するサービスで、カタログのテーブルは作成しない。",
+    "major_category": "データストアの管理",
+    "category": "2.2 データカタログシステムの理解"
+  },
+  {
+    "question_number": 27,
+    "question": "ある Athena のテーブルは S3 上で日付（dt=YYYY-MM-DD）ごとにパーティション分割されている。新しい日付のフォルダーにデータを追加したが、Athena でその日付を指定してもデータが返らない。この原因と対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 の反映に時間がかかるため、数時間待ってから同じクエリを再実行する",
+      "テーブルの形式が古いため、CREATE TABLE AS SELECT でテーブルを作り直す",
+      "新しいパーティションがカタログ未登録のため、MSCK REPAIR TABLE を実行する",
+      "Athena の結果がキャッシュされているため、クエリ結果の保存先を変更する"
+    ],
+    "correct_answer": "新しいパーティションがカタログ未登録のため、MSCK REPAIR TABLE を実行する",
+    "correct_answer_index": 2,
+    "explanation": "Athena はカタログに登録されたパーティションだけをクエリ対象にする。S3 に新しいフォルダーを作っても自動では登録されないため、MSCK REPAIR TABLE や ALTER TABLE ADD PARTITION、Glue クローラーで登録するか、パーティション射影を使う必要がある。待っても登録はされない。テーブルの作り直しは不要である。結果の保存先は過去のクエリ結果の出力先で、この問題とは関係がない。",
+    "major_category": "データストアの管理",
+    "category": "2.2 データカタログシステムの理解"
+  },
+  {
+    "question_number": 28,
+    "question": "あるテーブルは年・月・日・時間でパーティション分割されており、数年分で数十万のパーティションがある。新しいパーティションの登録作業が負担で、クエリ計画時のパーティション取得にも時間がかかっている。パーティションの値は規則的である。Athena での対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "パーティション射影を設定し、値の範囲と形式をテーブルのプロパティに定義する",
+      "Glue クローラーを 1 時間ごとに実行し、新しいパーティションを順次登録させる",
+      "パーティションをやめて全データを 1 つのフォルダーに置き、構成を単純にする",
+      "パーティションごとに別テーブルを作成し、ビューでまとめて参照できるようにする"
+    ],
+    "correct_answer": "パーティション射影を設定し、値の範囲と形式をテーブルのプロパティに定義する",
+    "correct_answer_index": 0,
+    "explanation": "Athena のパーティション射影は、テーブルのプロパティに定義したパーティションの値の範囲や形式からパーティションを計算する機能である。カタログへの登録が不要になり、パーティション数が非常に多いテーブルでもカタログからの取得時間を省ける。クローラーを頻繁に実行しても取得時間の問題は残る。パーティションをやめるとスキャン量が増える。別テーブル化は管理が複雑になる。",
+    "major_category": "データストアの管理",
+    "category": "2.2 データカタログシステムの理解"
+  },
+  {
+    "question_number": 29,
+    "question": "ある企業は、データ利用者が業務用語でデータセットを検索し、データ所有者の承認を得て利用できる仕組みを整えたい。技術的なテーブル定義だけでなく、ビジネス上の説明や用語集も管理したい。この要件に最も合うサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon SageMaker Catalog でアセットを公開し、利用者に購読を申請させる",
+      "AWS Glue Data Catalog のテーブル説明欄に、業務用語の説明を記載させる",
+      "Amazon QuickSight のダッシュボードに、データセットの一覧を掲載させる",
+      "AWS Config のルールでデータセットを登録し、利用者に検索してもらう"
+    ],
+    "correct_answer": "Amazon SageMaker Catalog でアセットを公開し、利用者に購読を申請させる",
+    "correct_answer_index": 0,
+    "explanation": "Amazon SageMaker Catalog は、ビジネス用語集やメタデータを付けたデータアセットを公開し、利用者が検索して購読を申請し、所有者が承認するとアクセスが付与されるビジネスデータカタログの機能を提供する。Glue Data Catalog は技術的なメタデータ中心のカタログで、承認の流れは持たない。QuickSight は可視化のサービスである。AWS Config はリソースの構成を記録するサービスである。",
+    "major_category": "データストアの管理",
+    "category": "2.2 データカタログシステムの理解"
+  },
+  {
+    "question_number": 30,
+    "question": "ある企業は、S3 に保存したログを最初の 30 日間は頻繁に分析し、その後はほとんど参照しない。規則により 7 年間保存した後は削除する必要がある。参照時の取り出しに数時間かかってもよい。コストを最小にする設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "ライフサイクルルールで 30 日後に S3 標準 - IA へ移し、7 年後に手動で削除する",
+      "S3 Intelligent-Tiering に保存し、7 年後に Lambda で対象のログを削除させる",
+      "ライフサイクルルールで 30 日後に Glacier Deep Archive へ移し、7 年後に失効させる",
+      "S3 標準に保存し続け、7 年後にライフサイクルルールで対象を失効させる"
+    ],
+    "correct_answer": "ライフサイクルルールで 30 日後に Glacier Deep Archive へ移し、7 年後に失効させる",
+    "correct_answer_index": 2,
+    "explanation": "S3 ライフサイクルルールでは、経過日数に応じてストレージクラスを移行する移行アクションと、オブジェクトを削除する失効アクションを設定できる。取り出しに数時間かかってよいほとんど参照しないデータには、最も保存料金の低い S3 Glacier Deep Archive が適する。標準 - IA は即時取り出しのクラスで、保存料金は Deep Archive より高い。手動削除や Lambda による削除は運用負担があり漏れも生じうる。",
+    "major_category": "データストアの管理",
+    "category": "2.3 データのライフサイクル管理"
+  },
+  {
+    "question_number": 31,
+    "question": "ある DynamoDB テーブルは Web セッション情報を保存しており、作成から 24 時間を過ぎた項目は不要になる。現在はバッチで期限切れの項目を検索して削除しているが、書き込みキャパシティを消費している。この処理を改善する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "DynamoDB Streams を有効にし、ストリームの保持期間で項目を削除させる",
+      "有効期限の属性に TTL を設定し、期限切れの項目を自動で削除させる",
+      "グローバルセカンダリインデックスを作り、作成日時で検索して削除させる",
+      "ポイントインタイムリカバリを有効にし、24 時間前の状態に復元させる"
+    ],
+    "correct_answer": "有効期限の属性に TTL を設定し、期限切れの項目を自動で削除させる",
+    "correct_answer_index": 1,
+    "explanation": "DynamoDB の TTL（有効期限）は、項目ごとにエポック秒で期限を格納した属性を指定すると、期限を過ぎた項目をバックグラウンドで自動削除する機能で、TTL による削除は書き込みキャパシティを消費しない。Streams の保持期間はストリームのレコードの保存期間で、テーブルの項目は削除しない。GSI を使っても削除処理は残る。ポイントインタイムリカバリは別テーブルへの復元機能である。",
+    "major_category": "データストアの管理",
+    "category": "2.3 データのライフサイクル管理"
+  },
+  {
+    "question_number": 32,
+    "question": "あるデータエンジニアは、Amazon Redshift の集計結果を、他のチームが Athena で利用できるように S3 に出力したい。出力データは列指向形式にし、並列で効率よく書き出したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "COPY コマンドで FORMAT AS PARQUET を指定して S3 に出力する",
+      "SELECT の結果をクライアントで受け取り、CSV として S3 に出力する",
+      "Redshift のスナップショットを作成し、そのまま S3 に出力する",
+      "UNLOAD コマンドで FORMAT AS PARQUET を指定して S3 に出力する"
+    ],
+    "correct_answer": "UNLOAD コマンドで FORMAT AS PARQUET を指定して S3 に出力する",
+    "correct_answer_index": 3,
+    "explanation": "Redshift の UNLOAD コマンドは、クエリ結果を S3 に出力するコマンドで、FORMAT AS PARQUET を指定すると列指向の Parquet 形式で出力でき、デフォルトでは複数ファイルに並列で書き出す。COPY は逆に S3 などから Redshift へデータをロードするコマンドである。クライアント経由の出力は並列性がなく大量データに向かない。スナップショットはバックアップで、Athena から直接読める形式ではない。",
+    "major_category": "データストアの管理",
+    "category": "2.3 データのライフサイクル管理"
+  },
+  {
+    "question_number": 33,
+    "question": "ある金融機関は、取引記録を S3 に保存しており、規制により一定期間、管理者を含めて誰も削除や上書きができないことを保証する必要がある。この要件を満たす設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 のバージョニングを有効にし、削除時には旧バージョンを保持させる",
+      "バケットポリシーで DeleteObject を拒否し、管理者だけは例外にする",
+      "S3 Object Lock をコンプライアンスモードで有効にし、保持期間を設定する",
+      "S3 Object Lock をガバナンスモードで有効にし、保持期間を設定する"
+    ],
+    "correct_answer": "S3 Object Lock をコンプライアンスモードで有効にし、保持期間を設定する",
+    "correct_answer_index": 2,
+    "explanation": "S3 Object Lock は WORM（書き込み 1 回、読み取り複数回）モデルでオブジェクトを保護する。コンプライアンスモードでは保持期間中、ルートユーザーを含む誰もオブジェクトのバージョンを上書き・削除できず、モードの変更や期間の短縮もできない。ガバナンスモードは特別な権限を持つユーザーが保護を解除できるため要件を満たさない。バージョニングやバケットポリシーだけでは権限のある者による削除を防げない。",
+    "major_category": "データストアの管理",
+    "category": "2.3 データのライフサイクル管理"
+  },
+  {
+    "question_number": 34,
+    "question": "ある Amazon Redshift のデータウェアハウスでは、数十億行の売上ファクトテーブルと、数千行の店舗ディメンションテーブルを頻繁に結合している。結合時のノード間のデータ再分散を減らしたい。店舗テーブルの分散スタイルとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "DISTSTYLE ALL にして、テーブル全体のコピーを各ノードに配置する",
+      "DISTSTYLE EVEN にして、行をラウンドロビンで各ノードに配置する",
+      "DISTSTYLE KEY にして、店舗名の値に基づき各ノードに配置する",
+      "インターリーブソートキーにして、店舗 ID の値で各ノードに配置する"
+    ],
+    "correct_answer": "DISTSTYLE ALL にして、テーブル全体のコピーを各ノードに配置する",
+    "correct_answer_index": 0,
+    "explanation": "DISTSTYLE ALL はテーブル全体のコピーを各ノードに配置するため、どのノードでもローカルで結合でき、再分散が不要になる。更新頻度が低く小さいディメンションテーブルに適している。EVEN は結合キーを考慮しないため再分散が起きやすい。結合に使わない店舗名を分散キーにしても効果がない。ソートキーはノード内の並び順の設定で、ノード間の分散方法ではない。",
+    "major_category": "データストアの管理",
+    "category": "2.4 データモデルの設計とスキーマの進化"
+  },
+  {
+    "question_number": 35,
+    "question": "ある DynamoDB テーブルは注文 ID をパーティションキーにしている。新たに「顧客 ID ごとに注文日の新しい順で注文を取得する」画面が追加されることになった。テーブル全体のスキャンを避けて効率よく取得する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "注文 ID をパーティションキー、顧客 ID をソートキーとする LSI を作成する",
+      "フィルター式で顧客 ID を指定し、Scan の結果をアプリ側で並べ替える",
+      "顧客 ID を属性に追加し、Query の条件で注文 ID の範囲を指定して取得する",
+      "顧客 ID をパーティションキー、注文日をソートキーとする GSI を作成する"
+    ],
+    "correct_answer": "顧客 ID をパーティションキー、注文日をソートキーとする GSI を作成する",
+    "correct_answer_index": 3,
+    "explanation": "グローバルセカンダリインデックス（GSI）は、ベーステーブルとは異なるパーティションキーとソートキーを持てるため、顧客 ID をパーティションキー、注文日をソートキーにすれば Query で顧客ごとの注文を日付順に取得できる。GSI は既存テーブルにも追加できる。LSI はベーステーブルと同じパーティションキーを使い、テーブル作成時にしか作れない。Scan とフィルターは全件を読むため効率が悪い。",
+    "major_category": "データストアの管理",
+    "category": "2.4 データモデルの設計とスキーマの進化"
+  },
+  {
+    "question_number": 36,
+    "question": "ある企業は、オンプレミスの Oracle データベースを Amazon Aurora PostgreSQL に移行する。テーブル定義やストアドプロシージャを PostgreSQL 向けに変換し、自動変換できない箇所を把握したい。この作業に使うものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS DMS の全ロードタスクでテーブル定義とプロシージャを自動で変換する",
+      "DMS Schema Conversion でスキーマを変換し、評価レポートで課題を確認する",
+      "AWS Glue クローラーで Oracle を走査し、PostgreSQL 用の定義を作成する",
+      "AWS DataSync で Oracle のデータファイルを転送し、Aurora で読み込ませる"
+    ],
+    "correct_answer": "DMS Schema Conversion でスキーマを変換し、評価レポートで課題を確認する",
+    "correct_answer_index": 1,
+    "explanation": "異なるデータベースエンジン間の移行では、AWS DMS Schema Conversion や AWS SCT を使い、スキーマやコードオブジェクトを変換先のエンジン向けに変換する。評価レポートで自動変換できない項目と必要な作業を確認できる。DMS の移行タスクはデータの移行が中心で、ストアドプロシージャなどのコードは変換しない。クローラーはカタログを作成する機能で、DDL の変換は行わない。",
+    "major_category": "データストアの管理",
+    "category": "2.4 データモデルの設計とスキーマの進化"
+  },
+  {
+    "question_number": 37,
+    "question": "あるデータエンジニアは、Lambda 関数から Amazon Redshift に SQL を実行したい。JDBC ドライバーの同梱や永続的な接続の管理を避け、資格情報は Secrets Manager で管理したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Lambda に JDBC ドライバーを同梱し、関数の外で接続を確立して使い回す",
+      "Redshift Data API を使い、SDK から非同期で SQL を実行して結果を取得する",
+      "Redshift Spectrum を使い、Lambda から外部テーブルとして SQL を実行する",
+      "Amazon Athena のフェデレーテッドクエリを使い、Redshift に SQL を実行する"
+    ],
+    "correct_answer": "Redshift Data API を使い、SDK から非同期で SQL を実行して結果を取得する",
+    "correct_answer_index": 1,
+    "explanation": "Redshift Data API を使うと、AWS SDK から HTTP ベースの API で SQL を実行でき、ドライバーの管理や永続的な接続が不要になる。認証には Secrets Manager のシークレットや一時的な認証情報を利用でき、SQL は非同期に実行して後から結果を取得できる。JDBC を同梱する方法はドライバーと接続の管理が必要になる。Spectrum は S3 のデータを参照する機能で、Lambda からの実行手段ではない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.1 AWS サービスによるデータ処理の自動化"
+  },
+  {
+    "question_number": 38,
+    "question": "ある企業の業務アナリストは、SQL やプログラミングの経験がないが、S3 上のデータの重複削除、欠損値の補完、列の分割などを自分で行い、その手順を定期的に繰り返し実行したい。この要件に最も合うサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon EMR のノートブックで PySpark を書き、手動で毎回実行する",
+      "Amazon Athena で CTAS クエリを作成し、手動で毎回実行する",
+      "AWS Lambda で Python の関数を作成し、定期的に実行する",
+      "AWS Glue DataBrew で変換レシピを作成し、ジョブとして定期実行する"
+    ],
+    "correct_answer": "AWS Glue DataBrew で変換レシピを作成し、ジョブとして定期実行する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Glue DataBrew は視覚的なインターフェイスでデータのクリーニングや正規化を行えるデータ準備サービスで、多数の組み込み変換を使い、コードを書かずに変換手順をレシピとして保存できる。レシピはジョブとしてスケジュール実行できる。EMR のノートブックや Lambda はプログラミングが必要で、Athena の CTAS は SQL の知識が必要なため、アナリストの要件に合わない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.1 AWS サービスによるデータ処理の自動化"
+  },
+  {
+    "question_number": 39,
+    "question": "あるデータチームは、毎日午前 2 時（日本時間）に Step Functions のステートマシンを起動したい。タイムゾーンを指定して確実に定期起動したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "EventBridge Scheduler で cron 式とタイムゾーンを指定してスケジュールを作る",
+      "Lambda 関数を常時実行させ、内部で時刻を判定してステートマシンを起動する",
+      "S3 のイベント通知で毎日のファイル作成を検知し、ステートマシンを起動する",
+      "CloudWatch のアラームで毎日の時刻を判定し、ステートマシンを起動する"
+    ],
+    "correct_answer": "EventBridge Scheduler で cron 式とタイムゾーンを指定してスケジュールを作る",
+    "correct_answer_index": 0,
+    "explanation": "Amazon EventBridge Scheduler は、cron 式や rate 式でスケジュールを定義し、タイムゾーンを指定して Step Functions などのターゲットを起動できる。Lambda は常時実行できず、時刻判定の実装も不要な負担である。S3 のイベント通知はファイル作成を契機とするもので、決まった時刻の起動にはならない。CloudWatch アラームはメトリクスのしきい値を監視する機能で、時刻による起動の仕組みではない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.1 AWS サービスによるデータ処理の自動化"
+  },
+  {
+    "question_number": 40,
+    "question": "ある企業では、S3 に置かれたアクセスログを、アドホックに SQL で調べたいという要望が多い。インフラの準備や常時稼働のクラスターは避け、クエリした分だけ支払いたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Redshift のプロビジョンドクラスターに、ログをロードして SQL を実行する",
+      "Amazon EMR のクラスターを常時起動して、Hive で SQL を実行する",
+      "Amazon Athena で、Data Catalog のテーブルに対して SQL を実行する",
+      "Amazon RDS for MySQL に、ログを取り込んで SQL を実行する"
+    ],
+    "correct_answer": "Amazon Athena で、Data Catalog のテーブルに対して SQL を実行する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Athena はサーバーレスのインタラクティブクエリサービスで、S3 上のデータに対して標準 SQL を直接実行でき、インフラの管理は不要である。料金はクエリがスキャンしたデータ量に基づく。プロビジョンドクラスターや常時起動の EMR は利用がなくても費用が発生し、データのロードも必要になる。RDS は運用データベース向けで、大量ログのアドホック分析には向かない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.1 AWS サービスによるデータ処理の自動化"
+  },
+  {
+    "question_number": 41,
+    "question": "ある企業は、月末の数日間だけ集中的に Amazon Redshift で分析クエリを実行し、それ以外の期間はほとんど使わない。クエリの負荷は予測しにくく、容量の管理もしたくない。この利用形態に最も合う構成として、最も適切なものを一つ選べ。",
+    "choices": [
+      "プロビジョンドクラスターを最大構成で常時稼働させて、月末に備える",
+      "プロビジョンドクラスターのリザーブドノードを購入し、費用を抑える",
+      "Redshift のスナップショットを月末だけ別の AWS リージョンにコピーする",
+      "Redshift Serverless を使い、使用した計算容量に応じて課金させる"
+    ],
+    "correct_answer": "Redshift Serverless を使い、使用した計算容量に応じて課金させる",
+    "correct_answer_index": 3,
+    "explanation": "Redshift Serverless は、クラスターを管理せずに利用でき、ワークロードに応じて容量が自動で調整され、クエリを実行している間の計算容量に対して課金される。断続的で予測しにくい利用に向いている。最大構成での常時稼働は使わない期間も費用がかかる。リザーブドノードは一定期間の継続利用を前提とした割引で、断続的な利用では無駄が出る。スナップショットのコピーは分析の容量とは関係がない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.2 AWS サービスによるデータ分析"
+  },
+  {
+    "question_number": 42,
+    "question": "あるアナリストは、日別売上テーブル（sales_date, amount）から、各日について直近 7 日間（当日を含む）の移動平均を Athena で求めたい。この目的に合う SQL の書き方として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AVG(amount) OVER (ORDER BY sales_date ROWS BETWEEN 7 PRECEDING AND 7 FOLLOWING)",
+      "AVG(amount) OVER (ORDER BY sales_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)",
+      "AVG(amount) を sales_date で GROUP BY し、7 で割った値を移動平均とする",
+      "SUM(amount) OVER (PARTITION BY sales_date) を 7 で割った値を移動平均とする"
+    ],
+    "correct_answer": "AVG(amount) OVER (ORDER BY sales_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)",
+    "correct_answer_index": 1,
+    "explanation": "移動平均はウィンドウ関数で求める。日付順に並べ、ROWS BETWEEN 6 PRECEDING AND CURRENT ROW とすれば、当日と前 6 日の計 7 行が対象となる（各日 1 行の前提）。7 PRECEDING AND 7 FOLLOWING は前後 15 行の平均になる。日付で GROUP BY するとその日だけの平均になり、7 で割っても移動平均にならない。PARTITION BY sales_date は同じ日付内だけを集計する指定である。",
+    "major_category": "データの運用とサポート",
+    "category": "3.2 AWS サービスによるデータ分析"
+  },
+  {
+    "question_number": 43,
+    "question": "ある企業の経営層は、売上データのダッシュボードを Web ブラウザで閲覧したい。多数の閲覧者が同時にアクセスしても、データソースに負荷をかけずに高速に表示させたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon Athena のクエリ結果を CSV で出力し、閲覧者にメールで配布する",
+      "AWS Glue DataBrew のプロジェクトを作成し、閲覧者に画面を共有する",
+      "Amazon QuickSight でデータを SPICE に取り込み、ダッシュボードを共有する",
+      "Amazon Redshift のクエリエディタを開放し、閲覧者に SQL を実行させる"
+    ],
+    "correct_answer": "Amazon QuickSight でデータを SPICE に取り込み、ダッシュボードを共有する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon QuickSight はクラウドベースの BI サービスで、ダッシュボードを作成してブラウザで共有できる。SPICE はインメモリの計算エンジンで、データを取り込んでおけば閲覧時に毎回データソースへクエリを発行せずに高速に表示できる。CSV の配布は対話的な可視化にならない。DataBrew はデータ準備のためのサービスである。クエリエディタの開放は経営層の利用に適さず、データソースの負荷も増える。",
+    "major_category": "データの運用とサポート",
+    "category": "3.2 AWS サービスによるデータ分析"
+  },
+  {
+    "question_number": 44,
+    "question": "ある企業で、本番の AWS Glue Data Catalog から重要なテーブルが削除されていた。誰がいつ削除したのかを調査したい。この調査で確認すべきものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS CloudTrail のイベント履歴で、DeleteTable の API 呼び出しを確認する",
+      "Amazon CloudWatch のメトリクスで、テーブル数の推移のグラフを確認する",
+      "Amazon S3 のサーバーアクセスログで、データファイルの削除を確認する",
+      "AWS Glue のジョブの実行履歴で、直近に失敗したジョブを確認する"
+    ],
+    "correct_answer": "AWS CloudTrail のイベント履歴で、DeleteTable の API 呼び出しを確認する",
+    "correct_answer_index": 0,
+    "explanation": "AWS CloudTrail は AWS アカウントでの API 呼び出しを記録し、呼び出したユーザーやロール、日時、送信元 IP などを確認できる。Glue Data Catalog のテーブル削除は DeleteTable の API 呼び出しとして記録される。CloudWatch のメトリクスでは誰が操作したかは分からない。S3 のアクセスログはデータファイルへのリクエストの記録で、カタログの操作は含まない。ジョブの実行履歴にも操作者は記録されない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.3 データパイプラインの保守と監視"
+  },
+  {
+    "question_number": 45,
+    "question": "あるデータエンジニアは、多数の Lambda 関数のログが CloudWatch Logs に出力されている中から、過去 24 時間に特定のエラーメッセージを出した回数を関数ごとに集計したい。ログを別のサービスへ移さずに素早く調べたい。この方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "CloudWatch Logs Insights で、ロググループを指定してクエリを実行する",
+      "CloudWatch Logs のログを S3 にエクスポートし、Athena でクエリする",
+      "AWS CloudTrail のイベント履歴で、Lambda の Invoke 呼び出しを集計する",
+      "AWS Config の構成履歴で、Lambda 関数の設定変更の回数を集計する"
+    ],
+    "correct_answer": "CloudWatch Logs Insights で、ロググループを指定してクエリを実行する",
+    "correct_answer_index": 0,
+    "explanation": "CloudWatch Logs Insights は、CloudWatch Logs のロググループに対して専用のクエリ言語で検索、フィルタリング、集計を対話的に行える機能で、ログを移動せずに素早く分析できる。S3 へのエクスポートと Athena でも分析できるが、手間と時間がかかり「移さずに素早く」に合わない。CloudTrail は API 呼び出しの記録で、関数が出力したエラーメッセージは含まない。AWS Config は設定の変更を記録する。",
+    "major_category": "データの運用とサポート",
+    "category": "3.3 データパイプラインの保守と監視"
+  },
+  {
+    "question_number": 46,
+    "question": "ある AWS Glue の Spark ジョブは、ほとんどのタスクがすぐ終わるのに、一部のタスクだけ極端に時間がかかり、全体の完了が遅れている。原因を特定するために確認すべきものとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS CloudTrail で Glue の API 呼び出しの回数とエラーの有無を確認する",
+      "Amazon S3 のストレージクラス分析で、入力データの参照頻度を確認する",
+      "Spark UI でステージごとのタスクの所要時間や処理データ量の偏りを確認する",
+      "AWS Trusted Advisor のチェック結果で、サービスクォータの使用率を確認する"
+    ],
+    "correct_answer": "Spark UI でステージごとのタスクの所要時間や処理データ量の偏りを確認する",
+    "correct_answer_index": 2,
+    "explanation": "AWS Glue ジョブでは Spark UI を有効にでき、ステージごとのタスクの所要時間や処理したデータ量の分布を確認できる。一部のタスクだけが遅い場合は、特定のキーへのデータの偏り（スキュー）が疑われ、Spark UI でその偏りを確認できる。CloudTrail は API 呼び出しの記録で、ジョブ内部のタスクの状況は分からない。ストレージクラス分析や Trusted Advisor もタスクの偏りの調査には使えない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.3 データパイプラインの保守と監視"
+  },
+  {
+    "question_number": 47,
+    "question": "ある AWS Glue ETL ジョブは、取り込んだ注文データに顧客 ID の欠損や負の金額が含まれていると、下流の集計を誤らせてしまう。ジョブの中でルールに基づいて品質を評価し、基準を満たさない場合は書き込みを止めたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Glue クローラーの分類子でルールを定義し、データの取り込み時に評価する",
+      "AWS Glue Data Quality の DQDL でルールを定義し、ジョブ内で評価する",
+      "Amazon Macie の検出ジョブでルールを定義し、出力先のデータを評価する",
+      "AWS Config のマネージドルールで条件を定義し、ジョブの出力を評価する"
+    ],
+    "correct_answer": "AWS Glue Data Quality の DQDL でルールを定義し、ジョブ内で評価する",
+    "correct_answer_index": 1,
+    "explanation": "AWS Glue Data Quality では、DQDL（Data Quality Definition Language）で IsComplete や ColumnValues などのルールを定義し、ETL ジョブの中でデータを評価できる。評価結果に応じて処理を止めたり、不合格のレコードを分けたりできる。クローラーの分類子はデータ形式を判別する仕組みである。Macie は機密データの検出、AWS Config はリソースの構成の評価を行うもので、データの値の品質は評価しない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.4 データ品質の確保"
+  },
+  {
+    "question_number": 48,
+    "question": "あるデータチームは、新しく受け取った顧客データセットについて、各列の欠損値の割合、値の分布、重複の状況をまず把握したい。コードを書かずに統計を確認したい。この目的に合う方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "AWS Glue クローラーを実行し、Data Catalog のテーブルのスキーマを確認する",
+      "Amazon S3 インベントリを作成し、オブジェクトのサイズと件数を確認する",
+      "AWS CloudTrail のログを確認し、データセットのアップロード履歴を確認する",
+      "AWS Glue DataBrew のプロファイルジョブを実行し、列ごとの統計を確認する"
+    ],
+    "correct_answer": "AWS Glue DataBrew のプロファイルジョブを実行し、列ごとの統計を確認する",
+    "correct_answer_index": 3,
+    "explanation": "AWS Glue DataBrew のプロファイルジョブは、データセットを分析して列ごとの欠損値の割合、値の分布、重複、相関などの統計を作成し、視覚的に確認できる。データ品質の初期調査に適している。クローラーはスキーマやデータ型を推定するが、値の分布や欠損率は示さない。S3 インベントリはオブジェクトの一覧やサイズの情報である。CloudTrail は API 操作の記録である。",
+    "major_category": "データの運用とサポート",
+    "category": "3.4 データ品質の確保"
+  },
+  {
+    "question_number": 49,
+    "question": "ある Spark ジョブでは、注文テーブルと顧客テーブルを顧客 ID で結合している。一部の大口顧客に注文が集中しているため、特定のタスクだけにデータが偏り、処理が遅くなっている。この偏りを緩和する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "入力ファイルを 1 つにまとめて読み込み、タスクの数を減らして処理させる",
+      "結合キーを注文日に変えて結合し、顧客 ID の偏りの影響を避けて処理させる",
+      "偏ったキーにランダムな接尾辞を付けるソルティングで、データを分散させる",
+      "ジョブのタイムアウトを延長し、偏ったタスクが完了するまで待って処理させる"
+    ],
+    "correct_answer": "偏ったキーにランダムな接尾辞を付けるソルティングで、データを分散させる",
+    "correct_answer_index": 2,
+    "explanation": "データスキューへの代表的な対策がソルティングで、偏ったキーにランダムな接尾辞を付けて複数のパーティションに分散させ、結合相手の側も対応するキーを複製して結合する。これにより一部のタスクへの集中を緩和できる。ファイルを 1 つにまとめると並列性がさらに下がる。結合キーを変えると結合の意味が変わり、正しい結果にならない。タイムアウトの延長は根本的な対策にならない。",
+    "major_category": "データの運用とサポート",
+    "category": "3.4 データ品質の確保"
+  },
+  {
+    "question_number": 50,
+    "question": "ある AWS Glue ジョブは Amazon RDS のデータベースに接続している。現在はユーザー名とパスワードをジョブのスクリプトに直接書いており、パスワードを定期的に自動で変更したいという監査指摘を受けた。この指摘に対応する方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Secrets Manager に資格情報を保存して自動ローテーションを有効にする",
+      "ジョブの引数に資格情報を渡し、変更のたびにジョブの定義を更新する",
+      "S3 バケットに資格情報のファイルを置き、暗号化して定期的に差し替える",
+      "Glue のジョブの環境変数に資格情報を設定し、四半期ごとに更新する"
+    ],
+    "correct_answer": "Secrets Manager に資格情報を保存して自動ローテーションを有効にする",
+    "correct_answer_index": 0,
+    "explanation": "AWS Secrets Manager はデータベースの資格情報などのシークレットを暗号化して保存し、Lambda によるローテーション関数で自動的にパスワードを変更できる。Amazon RDS の資格情報のローテーションにも対応しており、Glue の接続からシークレットを参照できる。ジョブの引数や環境変数、S3 のファイルで管理する方法は資格情報が露出しやすく、手動の更新が必要で自動ローテーションの要件を満たさない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.1 認証メカニズムの適用"
+  },
+  {
+    "question_number": 51,
+    "question": "ある企業では、プライベートサブネットで動く Amazon EMR クラスターが S3 のデータを読み書きしている。インターネットを経由せずに S3 へアクセスし、さらにアクセス先を自社の特定のバケットだけに制限したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "NAT ゲートウェイを作成し、ルートテーブルで S3 へのトラフィックを経由させて制限する",
+      "インターネットゲートウェイを作成し、セキュリティグループで S3 の IP だけを許可する",
+      "S3 Transfer Acceleration を有効にし、バケットポリシーで EMR の IP だけを許可する",
+      "S3 のゲートウェイエンドポイントを作成し、エンドポイントポリシーでバケットを限定する"
+    ],
+    "correct_answer": "S3 のゲートウェイエンドポイントを作成し、エンドポイントポリシーでバケットを限定する",
+    "correct_answer_index": 3,
+    "explanation": "S3 のゲートウェイ VPC エンドポイントを使うと、プライベートサブネットからインターネットを経由せずに S3 へアクセスできる。エンドポイントポリシーでアクセスできるバケットやアクションを限定でき、データの持ち出しの抑止にもなる。NAT ゲートウェイやインターネットゲートウェイはインターネット経由の通信になり、バケットの限定もできない。Transfer Acceleration は長距離転送の高速化機能である。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.1 認証メカニズムの適用"
+  },
+  {
+    "question_number": 52,
+    "question": "ある企業は、S3 のデータレイクに顧客テーブルを持ち、Amazon Athena で分析している。マーケティング部門には氏名やメールアドレスの列を見せず、それ以外の列だけを参照させたい。S3 のファイルを分割せずに実現したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "S3 のバケットポリシーで、マーケティング部門のロールに特定の列を拒否する",
+      "AWS Lake Formation で、マーケティング部門のロールに列レベルの権限を付与する",
+      "IAM ポリシーで、マーケティング部門のロールに Athena の一部の API を拒否する",
+      "KMS のキーポリシーで、マーケティング部門のロールに特定の列の復号を拒否する"
+    ],
+    "correct_answer": "AWS Lake Formation で、マーケティング部門のロールに列レベルの権限を付与する",
+    "correct_answer_index": 1,
+    "explanation": "AWS Lake Formation では、Data Catalog のテーブルに対して列レベルや行レベル、セルレベルのきめ細かな権限を付与でき、Athena などの統合サービスからのクエリにその権限が適用される。S3 のファイルを分割する必要はない。S3 のバケットポリシーはオブジェクト単位の制御で、ファイル内の列は制御できない。IAM の API 制御や KMS のキーポリシーでも列単位の制御はできない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.2 認可メカニズムの適用"
+  },
+  {
+    "question_number": 53,
+    "question": "ある企業のデータレイクには数千のテーブルがあり、部署やデータの機密度に応じて Lake Formation の権限を付与している。テーブルが増えるたびに個別に権限を付与する作業が大きな負担になっている。権限管理の負担を減らす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "テーブルごとに専用の IAM ロールを作成し、利用者にロールの引き受けを許可する",
+      "LF タグをテーブルに付け、タグの条件に基づいてプリンシパルに権限を付与する",
+      "テーブルごとに専用の S3 バケットを作成し、バケットポリシーで権限を付与する",
+      "すべてのテーブルを 1 つのデータベースにまとめ、データベース全体に付与する"
+    ],
+    "correct_answer": "LF タグをテーブルに付け、タグの条件に基づいてプリンシパルに権限を付与する",
+    "correct_answer_index": 1,
+    "explanation": "Lake Formation のタグベースのアクセス制御（LF-TBAC）では、LF タグ（例：機密度=高、部署=営業）をデータベースやテーブル、列に付け、タグの条件に対して権限を付与する。新しいテーブルにタグを付けるだけで既存の権限が適用されるため、大規模な環境でも管理が容易になる。テーブルごとのロールやバケットは数が増えて管理が複雑になる。全体への一括付与は最小権限の原則に反する。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.2 認可メカニズムの適用"
+  },
+  {
+    "question_number": 54,
+    "question": "ある Amazon Redshift のデータウェアハウスでは、分析担当者のグループに sales スキーマの全テーブルの参照だけを許可したい。担当者の入れ替わりが多いため、個々のユーザーに権限を付与する運用は避けたい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "担当者ごとにユーザーを作成し、sales スキーマの全権限をそれぞれのユーザーに付与する",
+      "担当者全員で 1 つのユーザーを共有し、そのユーザーに SELECT 権限を付与する",
+      "担当者を Redshift のスーパーユーザーに設定し、すべてのスキーマを参照可能にする",
+      "ロールを作成して sales スキーマの SELECT 権限を付与し、担当者にロールを付与する"
+    ],
+    "correct_answer": "ロールを作成して sales スキーマの SELECT 権限を付与し、担当者にロールを付与する",
+    "correct_answer_index": 3,
+    "explanation": "Redshift のロールベースのアクセス制御（RBAC）では、ロールに権限をまとめて付与し、そのロールをユーザーに付与・取り消しできる。担当者の入れ替わり時はロールの付け外しだけで済む。参照だけが必要なら SELECT 権限に限るのが最小権限の原則に沿う。個別ユーザーへの全権限付与は過剰で管理も煩雑になる。ユーザーの共有は監査上の追跡ができない。スーパーユーザーは権限が過大である。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.2 認可メカニズムの適用"
+  },
+  {
+    "question_number": 55,
+    "question": "アカウント A の S3 バケットには、アカウント A のカスタマーマネージドキーで SSE-KMS 暗号化されたデータがある。アカウント B の Glue ジョブのロールがこのデータを読み取ると、アクセス拒否になる。バケットポリシーではアカウント B のロールを許可済みである。追加で必要な設定として、最も適切なものを一つ選べ。",
+    "choices": [
+      "アカウント A のキーポリシーとアカウント B のロールの IAM ポリシーで kms:Decrypt を許可する",
+      "アカウント B に新しい KMS キーを作成し、アカウント B のロールに kms:Encrypt を許可する",
+      "アカウント A のバケットのデフォルト暗号化を SSE-S3 に変更し、既存データはそのまま残す",
+      "アカウント B のロールに AmazonS3FullAccess を付け、アカウント A のバケットを参照させる"
+    ],
+    "correct_answer": "アカウント A のキーポリシーとアカウント B のロールの IAM ポリシーで kms:Decrypt を許可する",
+    "correct_answer_index": 0,
+    "explanation": "別アカウントのプリンシパルが KMS で暗号化されたオブジェクトを読むには、S3 の権限に加えて KMS キーの使用権限が必要になる。キーを所有するアカウント A のキーポリシーでアカウント B のロールに kms:Decrypt を許可し、さらにアカウント B 側の IAM ポリシーでもそのキーに対する kms:Decrypt を許可する。別のキーを作っても既存データは復号できない。デフォルト暗号化の変更は既存オブジェクトに影響しない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.3 データの暗号化とマスキング"
+  },
+  {
+    "question_number": 56,
+    "question": "ある企業は、Amazon Redshift の顧客テーブルにあるクレジットカード番号の列を、カスタマーサポートの担当者には下 4 桁だけ表示し、不正対策チームには全桁を表示したい。データのコピーを作らずに実現したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "担当者用にカード番号を加工したテーブルを毎晩作成し、そのテーブルだけを参照させる",
+      "Redshift のクラスターを KMS キーで暗号化し、担当者には復号の権限を与えないでおく",
+      "Redshift の動的データマスキングでマスキングポリシーを作り、ロールごとに適用する",
+      "カード番号の列をハッシュ化して保存し、不正対策チームには元の値を別途で連絡する"
+    ],
+    "correct_answer": "Redshift の動的データマスキングでマスキングポリシーを作り、ロールごとに適用する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Redshift の動的データマスキングでは、列の値をどのように表示するかをマスキングポリシーとして定義し、ユーザーやロールに割り当てられる。クエリ時にポリシーが適用されるため、データのコピーを作らずにロールごとに異なる表示（部分マスクや全桁表示）ができる。加工済みテーブルの作成はデータのコピーになる。クラスターの暗号化は保管時の保護で、クエリ結果の表示は変わらない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.3 データの暗号化とマスキング"
+  },
+  {
+    "question_number": 57,
+    "question": "ある企業は、組織内の数十の AWS アカウントの API 操作の記録を 1 か所に集め、SQL で横断的に検索したい。ログの保存先や検索の仕組みを自前で構築・運用したくない。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "各アカウントの CloudWatch のダッシュボードを作成し、それぞれで確認する",
+      "各アカウントで AWS Config を有効にし、構成履歴を手動でまとめて確認する",
+      "各アカウントの VPC フローログを S3 に集め、Athena の SQL でクエリする",
+      "CloudTrail Lake で組織のイベントデータストアを作成し、SQL でクエリする"
+    ],
+    "correct_answer": "CloudTrail Lake で組織のイベントデータストアを作成し、SQL でクエリする",
+    "correct_answer_index": 3,
+    "explanation": "AWS CloudTrail Lake は CloudTrail のイベントを集約・保存し、SQL で直接クエリできるマネージドな機能で、AWS Organizations の組織全体のイベントを 1 つのイベントデータストアに集められる。自前の基盤は不要である。CloudWatch のダッシュボードはメトリクスの可視化で、アカウントごとの確認では横断検索にならない。AWS Config は構成の記録である。VPC フローログはネットワーク通信の記録で、API 操作は含まない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.4 監査用ログの準備"
+  },
+  {
+    "question_number": 58,
+    "question": "ある企業は、機密データを置いた S3 バケットについて、誰がいつどのオブジェクトを読み取ったかを監査したい。CloudTrail の証跡は作成済みだが、GetObject の記録が見当たらない。この原因と対処として、最も適切なものを一つ選べ。",
+    "choices": [
+      "管理イベントの記録が不足しているため、証跡で読み取り専用の管理イベントを有効にする",
+      "データイベントはデフォルトで記録されないため、証跡で S3 のデータイベントを有効にする",
+      "CloudTrail の反映に数日かかるため、証跡の設定は変えずにしばらく待って確認する",
+      "S3 のバージョニングが無効なため、バケットでバージョニングを有効にして記録させる"
+    ],
+    "correct_answer": "データイベントはデフォルトで記録されないため、証跡で S3 のデータイベントを有効にする",
+    "correct_answer_index": 1,
+    "explanation": "CloudTrail では、リソースの作成や設定変更などの管理イベントはデフォルトで記録されるが、S3 の GetObject や PutObject などオブジェクトレベルの操作はデータイベントに分類され、デフォルトでは記録されない。証跡やイベントデータストアでデータイベントの記録を有効にする必要がある（追加料金が発生する）。管理イベントの設定を変えても GetObject は記録されない。バージョニングはログの記録とは関係がない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.4 監査用ログの準備"
+  },
+  {
+    "question_number": 59,
+    "question": "ある企業のデータレイクには、さまざまな部署がアップロードした大量の S3 オブジェクトがあり、どこに個人情報が含まれているか把握できていない。個人情報を含むオブジェクトを自動で検出し、一覧化したい。この要件に最も合うサービスとして、最も適切なものを一つ選べ。",
+    "choices": [
+      "Amazon GuardDuty で S3 の保護を有効にし、検出結果を確認する",
+      "Amazon Inspector で S3 バケットのスキャンを実行し、結果を確認する",
+      "Amazon Macie で機密データの検出ジョブを実行し、検出結果を確認する",
+      "AWS Config で S3 のマネージドルールを有効にし、評価結果を確認する"
+    ],
+    "correct_answer": "Amazon Macie で機密データの検出ジョブを実行し、検出結果を確認する",
+    "correct_answer_index": 2,
+    "explanation": "Amazon Macie は機械学習とパターンマッチングを使って S3 内の個人情報などの機密データを検出するサービスで、検出ジョブや自動検出によって機密データを含むオブジェクトを特定し、検出結果として報告する。GuardDuty は脅威の検出が目的で、データの中身の個人情報は特定しない。Inspector は EC2 やコンテナイメージなどの脆弱性を評価する。AWS Config は設定の準拠性を評価し、オブジェクトの中身は調べない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.5 データプライバシーとガバナンスの理解"
+  },
+  {
+    "question_number": 60,
+    "question": "ある企業は、データ主権の規制により、データを東京と大阪の AWS リージョン以外に保存してはならない。組織内のどのアカウントでも、それ以外のリージョンでリソースを作成できないよう予防的に制御したい。この要件を満たす方法として、最も適切なものを一つ選べ。",
+    "choices": [
+      "Organizations の SCP で aws:RequestedRegion を条件に他リージョンの操作を拒否する",
+      "各アカウントで AWS Config のルールを有効にし、他リージョンのリソースを検出させる",
+      "各アカウントで CloudTrail の証跡を作成し、他リージョンの操作を後から確認させる",
+      "各 S3 バケットのポリシーで、他リージョンからのアクセスを拒否するよう設定させる"
+    ],
+    "correct_answer": "Organizations の SCP で aws:RequestedRegion を条件に他リージョンの操作を拒否する",
+    "correct_answer_index": 0,
+    "explanation": "AWS Organizations のサービスコントロールポリシー（SCP）は、組織内のアカウントで使える権限の上限を定める予防的な制御で、aws:RequestedRegion 条件キーを使えば許可したリージョン以外への API リクエストを拒否できる。グローバルサービスは除外の設定が必要になる。AWS Config や CloudTrail は事後の検出・確認で予防にはならない。バケットポリシーは既存バケットへのアクセス制御で、他リージョンでの作成を防げない。",
+    "major_category": "データのセキュリティとガバナンス",
+    "category": "4.5 データプライバシーとガバナンスの理解"
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = JSON.parse(document.getElementById("quiz-data-json").textContent);
+
+  var screenSetup = document.getElementById("screen-setup");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var startBtn = document.getElementById("start-btn");
+  var prevBtn = document.getElementById("prev-btn");
+  var nextBtn = document.getElementById("next-btn");
+  var flagBtn = document.getElementById("flag-btn");
+  var finishBtn = document.getElementById("finish-btn");
+  var exitBtn = document.getElementById("exit-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var reviewWrongBtn = document.getElementById("review-wrong-btn");
+  var reviewAllBtn = document.getElementById("review-all-btn");
+
+  (function initHeader() {
+    var total = ALL_QUESTIONS.length;
+    document.getElementById("header-sub").textContent =
+      "全" + total + "問 ｜ 4択形式 ｜ 学習・模擬試験モード";
+  })();
+
+  var CATEGORY_CLASS = {
+    "データの取り込みと変換": "cat-d1",
+    "データストアの管理": "cat-d2",
+    "データの運用とサポート": "cat-d3",
+    "データのセキュリティとガバナンス": "cat-d4"
+  };
+
+  function categoryTagHtml(q) {
+    var cls = CATEGORY_CLASS[q.major_category] || "";
+    return '<span class="cat-tag ' + cls + '">' + q.major_category + " ／ " + q.category + "</span>";
+  }
+
+  function getFilteredIndices() {
+    var cat = document.getElementById("opt-category").value;
+    var indices = [];
+    ALL_QUESTIONS.forEach(function (q, i) {
+      if (cat === "all" || q.major_category === cat) indices.push(i);
+    });
+    return indices;
+  }
+
+  function updateCountOptions() {
+    var total = getFilteredIndices().length;
+
+    var candidates = [10, 25, 50, 100, 150, 200];
+    var opts = candidates.filter(function (n) { return n < total; });
+    opts.push(total);
+
+    var select = document.getElementById("opt-count");
+    select.innerHTML = "";
+    opts.forEach(function (n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = (n === total) ? (n + "問（全問）") : (n + "問");
+      if (n === total) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  updateCountOptions();
+  document.getElementById("opt-category").addEventListener("change", updateCountOptions);
+
+  var state = {
+    order: [],
+    answers: {},      // index -> selectedChoiceIndex
+    flagged: {},       // index -> true
+    mode: "immediate",
+    current: 0
+  };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildQuestionSet() {
+    var count = parseInt(document.getElementById("opt-count").value, 10);
+    var orderOpt = document.getElementById("opt-order").value;
+    state.mode = document.getElementById("opt-mode").value;
+
+    var indices = getFilteredIndices();
+    if (orderOpt === "shuffle") {
+      indices = shuffle(indices);
+    }
+    indices = indices.slice(0, count);
+    if (orderOpt !== "shuffle") {
+      indices.sort(function (a, b) { return a - b; });
+    }
+    state.order = indices;
+    state.answers = {};
+    state.flagged = {};
+    state.current = 0;
+  }
+
+  function currentQuestion() {
+    return ALL_QUESTIONS[state.order[state.current]];
+  }
+
+  function renderQGrid() {
+    var grid = document.getElementById("qgrid");
+    grid.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var btn = document.createElement("button");
+      btn.textContent = (pos + 1);
+      var cls = [];
+      if (pos === state.current) cls.push("current");
+      if (state.answers.hasOwnProperty(pos)) cls.push("answered");
+      if (state.flagged[pos]) cls.push("flagged");
+      btn.className = cls.join(" ");
+      btn.addEventListener("click", function () {
+        state.current = pos;
+        renderQuiz();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgress() {
+    var total = state.order.length;
+    var answeredCount = Object.keys(state.answers).length;
+    document.getElementById("progress-bar-inner").style.width =
+      (answeredCount / total * 100) + "%";
+    document.getElementById("progress-text").textContent =
+      "問 " + (state.current + 1) + " / " + total;
+    var correctSoFar = 0;
+    Object.keys(state.answers).forEach(function (k) {
+      var qIdx = state.order[k];
+      if (state.answers[k] === ALL_QUESTIONS[qIdx].correct_answer_index) correctSoFar++;
+    });
+    document.getElementById("score-text").textContent =
+      "解答済み " + answeredCount + " ／ 正解 " + correctSoFar;
+  }
+
+  function renderQuiz() {
+    var q = currentQuestion();
+    var pos = state.current;
+
+    document.getElementById("q-meta").innerHTML =
+      categoryTagHtml(q) + "問題 " + q.question_number + "（元番号）";
+    document.getElementById("q-text").textContent = q.question;
+
+    var choicesBox = document.getElementById("choices");
+    choicesBox.innerHTML = "";
+
+    var answered = state.answers.hasOwnProperty(pos);
+    var selectedIdx = answered ? state.answers[pos] : null;
+
+    q.choices.forEach(function (choiceText, idx) {
+      var btn = document.createElement("button");
+      btn.className = "choice";
+      btn.disabled = answered && state.mode === "immediate";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + idx);
+      btn.appendChild(letter);
+      btn.appendChild(document.createTextNode(choiceText));
+
+      if (answered) {
+        if (idx === selectedIdx) btn.classList.add("selected");
+        if (state.mode === "immediate") {
+          if (idx === q.correct_answer_index) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (state.mode === "immediate" && state.answers.hasOwnProperty(pos)) return;
+        state.answers[pos] = idx;
+        renderQuiz();
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    var explBox = document.getElementById("explanation-box");
+    if (answered && state.mode === "immediate") {
+      explBox.classList.remove("hidden");
+      var verdictEl = document.getElementById("verdict-text");
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      verdictEl.textContent = isCorrect ? "○ 正解" : "✕ 不正解（正解: " + q.correct_answer + "）";
+      verdictEl.className = "verdict " + (isCorrect ? "correct-text" : "wrong-text");
+      document.getElementById("explanation-text").textContent = q.explanation || "";
+    } else {
+      explBox.classList.add("hidden");
+    }
+
+    flagBtn.classList.toggle("flagged", !!state.flagged[pos]);
+    prevBtn.disabled = pos === 0;
+    nextBtn.textContent = (pos === state.order.length - 1) ? "終了 →" : "次へ →";
+
+    renderProgress();
+    renderQGrid();
+  }
+
+  startBtn.addEventListener("click", function () {
+    buildQuestionSet();
+    screenSetup.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    screenResult.classList.add("hidden");
+    renderQuiz();
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuiz();
+    }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (state.current < state.order.length - 1) {
+      state.current++;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    } else {
+      showResult();
+    }
+  });
+
+  flagBtn.addEventListener("click", function () {
+    var pos = state.current;
+    state.flagged[pos] = !state.flagged[pos];
+    renderQuiz();
+  });
+
+  finishBtn.addEventListener("click", function () {
+    var answeredCount = Object.keys(state.answers).length;
+    var total = state.order.length;
+    var msg = "採点して終了します。";
+    if (answeredCount < total) {
+      msg += "\n未回答の問題が " + (total - answeredCount) + " 問あります（不正解として扱われます）。";
+    }
+    msg += "\nよろしいですか？";
+    if (window.confirm(msg)) {
+      showResult();
+    }
+  });
+
+  exitBtn.addEventListener("click", function () {
+    if (window.confirm("採点せずに終了します。ここまでの解答結果は破棄され、設定画面に戻ります。よろしいですか？")) {
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+  });
+
+  retryBtn.addEventListener("click", function () {
+    screenResult.classList.add("hidden");
+    screenSetup.classList.remove("hidden");
+  });
+
+  function showResult() {
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+
+    var total = state.order.length;
+    var correct = 0;
+    state.order.forEach(function (qIdx, pos) {
+      if (state.answers[pos] === ALL_QUESTIONS[qIdx].correct_answer_index) correct++;
+    });
+    var pct = Math.round(correct / total * 1000) / 10;
+
+    document.getElementById("result-score").textContent = correct + " / " + total + "（" + pct + "%）";
+    var unanswered = total - Object.keys(state.answers).length;
+    document.getElementById("result-sub").textContent =
+      unanswered > 0 ? ("未回答: " + unanswered + "問") : "全問回答済み";
+
+    renderReview("all");
+  }
+
+  function renderReview(filter) {
+    var list = document.getElementById("review-list");
+    list.innerHTML = "";
+    state.order.forEach(function (qIdx, pos) {
+      var q = ALL_QUESTIONS[qIdx];
+      var selectedIdx = state.answers.hasOwnProperty(pos) ? state.answers[pos] : null;
+      var isCorrect = selectedIdx === q.correct_answer_index;
+      if (filter === "wrong" && isCorrect) return;
+
+      var item = document.createElement("div");
+      item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+
+      var catLine = document.createElement("div");
+      catLine.style.marginBottom = "6px";
+      catLine.innerHTML = categoryTagHtml(q);
+      item.appendChild(catLine);
+
+      var title = document.createElement("div");
+      title.style.fontWeight = "bold";
+      title.style.marginBottom = "6px";
+      title.textContent = (pos + 1) + ". " + q.question;
+      item.appendChild(title);
+
+      q.choices.forEach(function (choiceText, idx) {
+        var line = document.createElement("div");
+        line.style.fontSize = "0.9rem";
+        line.style.padding = "4px 0";
+        var prefix = String.fromCharCode(65 + idx) + ". " + choiceText;
+        if (idx === q.correct_answer_index) {
+          line.style.color = "var(--correct)";
+          line.style.fontWeight = "bold";
+          prefix += "  ← 正解";
+        }
+        if (idx === selectedIdx && selectedIdx !== q.correct_answer_index) {
+          line.style.color = "var(--wrong)";
+          prefix += "  ← あなたの解答";
+        }
+        line.textContent = prefix;
+        item.appendChild(line);
+      });
+
+      if (selectedIdx === null) {
+        var na = document.createElement("div");
+        na.style.color = "var(--unanswered)";
+        na.style.fontSize = "0.85rem";
+        na.textContent = "（未回答）";
+        item.appendChild(na);
+      }
+
+      var expl = document.createElement("div");
+      expl.className = "explanation";
+      expl.style.marginTop = "10px";
+      expl.textContent = q.explanation || "";
+      item.appendChild(expl);
+
+      list.appendChild(item);
+    });
+
+    if (list.children.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>該当する問題はありません。</p>";
+    }
+  }
+
+  reviewWrongBtn.addEventListener("click", function () { renderReview("wrong"); });
+  reviewAllBtn.addEventListener("click", function () { renderReview("all"); });
+
+})();
+</script>
+
+<script>
+(function () {
+  var qrModal = document.getElementById('qrCodeModal');
+  var qrButton = document.getElementById('qrCodeButton');
+  var qrModalClose = document.getElementById('qrCodeModalClose');
+
+  qrButton.addEventListener('click', function () { qrModal.classList.add('show'); });
+  qrModalClose.addEventListener('click', function () { qrModal.classList.remove('show'); });
+  qrModal.addEventListener('click', function (event) {
+    if (event.target === qrModal) qrModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrModal.classList.contains('show')) {
+      qrModal.classList.remove('show');
+    }
+  });
+
+  var scrollTopBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+    else scrollTopBtn.classList.remove('visible');
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
