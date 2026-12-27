@@ -88,7 +88,7 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
 - **GuardDuty**：CloudTrail 管理イベント、VPC フローログ、DNS ログなどを基盤データソースとして分析し、脅威を検出する。S3 保護、EKS 保護、ランタイムモニタリング、マルウェア保護、RDS 保護などの保護プランを追加できる。
   - Organizations と統合し、**委任管理者アカウント**から全メンバーを管理。新規アカウントの**自動有効化**を設定できる。
   - リージョン単位のサービスなので、使用するリージョンごとに有効化が必要。
-- **Security Hub**：各サービスの結果を ASFF 形式で集約し、セキュリティ標準（AWS Foundational Security Best Practices、CIS など）に対するチェックを行う。
+- **Security Hub CSPM（旧 AWS Security Hub）**：各サービスの結果を ASFF 形式で集約し、セキュリティ標準（AWS Foundational Security Best Practices、CIS など）に対するチェックを行う。2025 年 12 月に GA した新しい AWS Security Hub は別製品。
   - **クロスリージョン集約**で集約リージョンに結果をまとめられる。
   - 自動化ルールで結果の重要度変更や抑制を自動化できる。
 - **EventBridge**：GuardDuty、Security Hub、CloudTrail 経由の API イベントなどを受けて、SNS・Lambda・Systems Manager Automation などに連携する。リアルタイム通知・自動対応の中心。
@@ -114,7 +114,7 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
   - **組織の証跡**を管理アカウント（または委任管理者）で作成すると全メンバーアカウントのログを集約できる。ログはログアーカイブ用アカウントの S3 に置くのが定石。
   - **ログファイルの整合性検証**：ダイジェストファイルにより、配信後の変更・削除を検証できる。
   - **CloudTrail Insights**：API の呼び出し量やエラー率の異常を検知する（ファイル改ざん検知ではない）。
-  - **CloudTrail Lake**：イベントを保管し SQL でクエリできるマネージドなデータストア。
+  - **CloudTrail Lake**：イベントを保管し SQL でクエリできるマネージドなデータストア（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可）。
 - **VPC フローログ**：ENI 単位の IP トラフィックのメタデータ（送信元・宛先・ポート・ACCEPT/REJECT）。パケットの中身は記録しない。中身が必要なら **Traffic Mirroring**。
 - **Route 53 Resolver クエリログ**：VPC 内からの DNS クエリを記録。
 - **Amazon Security Lake**：AWS のログとセキュリティ結果を **OCSF** 形式に正規化し、自社アカウントの S3 に集約。Athena などで横断分析。
@@ -135,7 +135,7 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
 | CloudTrail が CloudWatch Logs に配信しない | 証跡に設定した IAM ロールの権限（こちらは IAM ロールを使う） |
 | EventBridge から暗号化 SNS へ届かない | KMS キーポリシーで `events.amazonaws.com` に `kms:GenerateDataKey`／`kms:Decrypt` を許可しているか（AWS 管理キーは不可） |
 | GuardDuty の結果が一部のアカウント・リージョンで出ない | リージョンごとの有効化、メンバーの関連付け、自動有効化設定 |
-| Security Hub のコントロールが「データなし」 | AWS Config の記録が有効か（多くのコントロールは Config に依存） |
+| Security Hub CSPM のコントロールが「データなし」 | AWS Config の記録が有効か（多くのコントロールは Config に依存） |
 | CloudWatch アラームが鳴らない | メトリクスフィルターのパターン、ロググループ、アラームのしきい値と欠落データの扱い |
 
 ---
@@ -170,7 +170,7 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
 **調査のツール**
 
 - **Amazon Detective**：CloudTrail、VPC フローログ、GuardDuty の結果などから行動グラフを作り、エンティティの関係と挙動を時系列で可視化する。
-- **CloudTrail Lake／Athena**：API 操作の詳細調査。
+- **CloudTrail Lake／Athena**：API 操作の詳細調査（CloudTrail Lake は 2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可）。
 - **EBS スナップショットの共有**：AWS 管理キー（aws/ebs）で暗号化されたスナップショットは共有できない。カスタマー管理キーで再暗号化したコピーを作り、キーの使用も許可して共有する。
 
 **ひっかけ**
@@ -378,14 +378,14 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
 | サービス | 何をするか |
 |---|---|
 | AWS Config | リソース設定の記録と、ルールによる準拠評価。適合パックでルールと修復をまとめて展開 |
-| Security Hub | セキュリティ標準に対するチェックと結果の集約 |
-| Audit Manager | フレームワークに沿って**自社リソースの監査証拠**を自動収集し、レポート化 |
+| Security Hub CSPM（旧 AWS Security Hub） | セキュリティ標準に対するチェックと結果の集約 |
+| Audit Manager | フレームワークに沿って**自社リソースの監査証拠**を自動収集し、レポート化（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
 | Artifact | **AWS 自身**の第三者監査レポート（SOC、ISO など）や契約の入手 |
 | Trusted Advisor | コスト・セキュリティ・耐障害性などのベストプラクティスチェック |
 
 **ひっかけ**
 
-- 「AWS の SOC レポートが欲しい」→ Artifact。「自社環境の監査証拠を集めたい」→ Audit Manager。
+- 「AWS の SOC レポートが欲しい」→ Artifact。「自社環境の監査証拠を集めたい」→ Audit Manager（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可）。
 - Config ルールは**検出**。作成そのものを防ぐなら SCP やデプロイ前の検証。
 
 ---
@@ -398,7 +398,7 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
 | ソフトウェアの脆弱性（CVE）を検出 | Amazon Inspector |
 | S3 内の機密データを検出 | Amazon Macie |
 | インシデントの根本原因を調査 | Amazon Detective |
-| 結果の集約とセキュリティ標準のチェック | AWS Security Hub |
+| 結果の集約とセキュリティ標準のチェック | AWS Security Hub CSPM |
 | リソース設定の記録と準拠評価 | AWS Config |
 | 外部公開されたリソース・未使用権限の発見 | IAM Access Analyzer |
 | ログの正規化と長期集約（OCSF） | Amazon Security Lake |
@@ -408,7 +408,7 @@ title: AWS Certified Security - Specialty (SCS-C03) 学習ガイド
 | ファイアウォール系ポリシーの組織一元管理 | AWS Firewall Manager |
 | シークレットの保存とローテーション | AWS Secrets Manager |
 | 専有 HSM | AWS CloudHSM |
-| 自社環境の監査証拠の収集 | AWS Audit Manager |
+| 自社環境の監査証拠の収集 | AWS Audit Manager（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
 | AWS 自身の監査レポート入手 | AWS Artifact |
 
 ---

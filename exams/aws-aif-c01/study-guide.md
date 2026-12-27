@@ -56,7 +56,9 @@ title: AWS Certified AI Practitioner (AIF-C01) 学習ガイド
 | 第 4 分野 | 責任ある AI のガイドライン | 14% | 4.1 責任ある AI システムの開発／4.2 透明で説明可能なモデルの重要性 |
 | 第 5 分野 | AI ソリューションのセキュリティ、コンプライアンス、ガバナンス | 14% | 5.1 AI システムを保護する方法／5.2 AI システムのガバナンスとコンプライアンス |
 
-生成 AI 関連（第 2 分野＋第 3 分野）で **52%** を占めます。Amazon Bedrock の機能（ナレッジベース、エージェント、ガードレール、モデル評価、カスタマイズ）と、RAG・ファインチューニング・プロンプトエンジニアリングの使い分けが最重要です。
+> **対象サービスの改訂（試験ガイド v1.2、2026-10-29）**：AWS がメンテナンス状態（新規顧客は利用開始不可）とした SageMaker AI の Clarify・Model Monitor・Ground Truth・Augmented AI（A2I）、Amazon Q Business、Amazon Kendra、Amazon Bedrock Agents（Agents Classic に改称）、AWS Audit Manager などは対象外となり、代わりに **Amazon Quick、Amazon Bedrock AgentCore、Kiro、Strands Agents** が対象サービスに加わりました。本ガイドでは対象外となったサービスに注記を付けています。
+
+生成 AI 関連（第 2 分野＋第 3 分野）で **52%** を占めます。Amazon Bedrock の機能（ナレッジベース、ガードレール、モデル評価、カスタマイズ）、Amazon Bedrock AgentCore によるエージェントと、RAG・ファインチューニング・プロンプトエンジニアリングの使い分けが最重要です。
 
 本サイトの想定問題 60 問は、配点に比例して次のように配分しています。
 
@@ -78,7 +80,7 @@ title: AWS Certified AI Practitioner (AIF-C01) 学習ガイド
 4. **カスタマイズは軽い順に検討**：プロンプトエンジニアリング → RAG → ファインチューニング → 継続的事前学習 → ゼロから学習。コストと手間はこの順に大きくなります。
 5. **「最新情報」「社内文書」「頻繁に更新」は RAG**：モデルの重みを変えずに知識を補えます。
 6. **「口調・形式・特定タスクの振る舞い」はファインチューニング**：ラベル付きの入出力ペアで学習します。ラベルなしの大量領域データなら継続的事前学習。
-7. **安全性の制御はガードレール、バイアスと説明可能性は Clarify、人のレビューは A2I**。
+7. **安全性の制御はガードレール**。なお、バイアス検出・説明可能性の SageMaker Clarify と人のレビューの A2I は 2026-06-30 にメンテナンス状態（新規利用不可）が発表され、試験ガイド v1.2 では対象外です。
 8. **セキュリティは通常の AWS の原則がそのまま当てはまる**：IAM の最小権限、KMS による暗号化、PrivateLink、CloudTrail による監査、責任共有モデル。
 
 ---
@@ -131,7 +133,7 @@ AI、ML、深層学習、ニューラルネットワーク、自然言語処理�
 | Amazon Rekognition | 画像・動画の物体、顔、テキスト、不適切コンテンツの分析 |
 | Amazon Lex | 音声・テキストの対話インターフェイス（チャットボット） |
 | Amazon Personalize | パーソナライズされたレコメンデーション |
-| Amazon Kendra | 機械学習を使った社内文書の検索 |
+| Amazon Kendra | 機械学習を使った社内文書の検索（2026-06-30 にメンテナンス状態が発表され新規利用不可。試験ガイド v1.2 では対象外） |
 
 > 判断ポイント：問題文の「入力」と「出力」を見ます。音声→テキストは Transcribe、テキスト→音声は Polly。画像の中の文字を「帳票として構造化」したいなら Textract、物体や顔なら Rekognition。
 
@@ -146,13 +148,13 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 | ビジネス目標の定義 | 解く課題と成功指標を決める | — |
 | データ収集 | データの取得と保存 | Amazon S3、AWS Glue |
 | データの前処理・探索（EDA） | クレンジング、可視化、分析 | SageMaker Data Wrangler |
-| ラベル付け | 学習用の正解ラベルを付与 | SageMaker Ground Truth |
+| ラベル付け | 学習用の正解ラベルを付与 | SageMaker Ground Truth（2026-06-30 にメンテナンス状態が発表され新規利用不可。試験ガイド v1.2 では対象外） |
 | 特徴量エンジニアリング | 欠損補完、エンコード、正規化 | Data Wrangler、SageMaker Feature Store |
 | 学習 | モデルの学習 | SageMaker AI の学習ジョブ |
 | ハイパーパラメータ調整 | 学習率などの最適化 | 自動モデルチューニング |
 | 評価 | テストデータで性能を確認 | — |
 | デプロイ | 推論環境へ配置 | SageMaker AI のエンドポイント |
-| モニタリング | ドリフトや品質低下を検出 | SageMaker Model Monitor |
+| モニタリング | ドリフトや品質低下を検出 | SageMaker Model Monitor（2026-06-30 にメンテナンス状態が発表され新規利用不可。試験ガイド v1.2 では対象外） |
 
 - **MLOps**：実験の追跡、再現性、自動化されたパイプライン（SageMaker Pipelines）、モデルレジストリによるバージョン管理、本番監視と再学習のサイクル。
 - **モデルの入手方法**：既製の AI サービス、事前学習済みモデル（JumpStart など）を使う、独自に学習する。
@@ -222,8 +224,9 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 | Amazon Bedrock | 複数の提供元の基盤モデルを単一 API で使えるフルマネージドサービス |
 | PartyRock（Amazon Bedrock Playground） | Bedrock を使った生成 AI アプリをノーコードで試せる体験の場 |
 | Amazon SageMaker JumpStart | 事前学習済みモデルを選んで自アカウントにデプロイ・ファインチューニングできるハブ |
-| Amazon Q Business | 社内データソースに接続する業務向けの生成 AI アシスタント |
+| Amazon Quick | 業務向けの生成 AI アシスタント（試験ガイド v1.2 で対象。Amazon Q Business は 2026-06-30 にメンテナンス状態が発表され対象外） |
 | Amazon Q Developer | IDE などで使う開発者向けの生成 AI アシスタント |
+| Kiro | AI エージェントと連携して開発を進める AI 開発環境（IDE） |
 
 - **AWS の生成 AI サービスを使う利点**：利用しやすさ、市場投入までの時間短縮、コスト効率、セキュリティとコンプライアンス、責任ある AI の機能、AWS のインフラ。
 - **コストのトレードオフ**：応答性、可用性、冗長性、パフォーマンス、リージョンの対応状況、トークン課金、プロビジョンドスループット、カスタムモデル。
@@ -249,7 +252,7 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 - **RAG（検索拡張生成）**：質問に関連する文書を検索してプロンプトに加え、回答の根拠にする。モデルの再学習が不要で、最新・社内固有の情報を反映しやすい。
 - **Amazon Bedrock ナレッジベース**：データソース（S3 など）から取り込み、チャンク分割、埋め込み、ベクトルストアへの保存、検索までをマネージドに行う RAG の仕組み。
 - **ベクトルストアの選択肢**：Amazon OpenSearch Service（Serverless を含む）、Amazon Aurora PostgreSQL（pgvector）、Amazon RDS for PostgreSQL、Amazon Neptune、Amazon DocumentDB など。
-- **Amazon Bedrock エージェント**：基盤モデルがタスクを分解し、API や Lambda 関数を呼び出して複数ステップの処理を実行する仕組み。
+- **AI エージェント**：基盤モデルがタスクを分解し、API やツールを呼び出して複数ステップの処理を実行する仕組み。本番運用の基盤は **Amazon Bedrock AgentCore**、エージェントを構築するオープンソースの SDK に **Strands Agents** があります（従来の Amazon Bedrock Agents は Agents Classic に改称され、2026-06-30 にメンテナンス状態が発表されて試験ガイド v1.2 では対象外）。
 - **カスタマイズ手法のコスト比較**：事前学習（ゼロから） ＞ 継続的事前学習 ＞ ファインチューニング ＞ RAG ＞ プロンプトエンジニアリング（コンテキスト内学習）。
 
 ### 3.2 効果的なプロンプトエンジニアリング手法
@@ -324,6 +327,8 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 | Amazon SageMaker Model Monitor | 本番でのデータ品質・モデル品質・バイアスのドリフト監視 |
 | Amazon Augmented AI（A2I） | 予測に人間のレビューを組み込む |
 
+> 注：SageMaker Clarify・Model Monitor・A2I は 2026-06-30 にメンテナンス状態（新規顧客は利用開始不可）が発表され、試験ガイド v1.2 では対象外です。
+
 - **環境への配慮**：必要以上に大きなモデルや学習を避けることも持続可能性の観点です。
 
 ### 4.2 透明で説明可能なモデルの重要性
@@ -335,7 +340,7 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 - **ツール**
   - SageMaker Model Cards：モデルの用途、リスク評価、学習・評価の詳細を文書化。
   - AWS AI サービス カード：AWS 自身の AI サービスの想定用途、制限、設計上の選択を公開する資料。
-  - SageMaker Clarify：SHAP 値に基づく特徴量の寄与度（説明可能性）。
+  - SageMaker Clarify：SHAP 値に基づく特徴量の寄与度（説明可能性）。2026-06-30 にメンテナンス状態が発表され新規利用不可、試験ガイド v1.2 では対象外。
 - **人間中心の設計**：利用者が AI の出力であることを理解でき、必要なときに人が判断に介入できる設計。
 
 ---
@@ -370,7 +375,7 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 |---|---|
 | AWS のコンプライアンスレポートの入手 | AWS Artifact |
 | リソース設定の記録と準拠の評価 | AWS Config |
-| 監査証跡の収集の自動化 | AWS Audit Manager |
+| 監査証跡の収集の自動化 | AWS Audit Manager（2026-03-31 にメンテナンス状態が発表され新規利用不可。試験ガイド v1.2 では対象外） |
 | ベストプラクティスに沿った推奨事項 | AWS Trusted Advisor |
 | API 操作の監査 | AWS CloudTrail |
 | 脆弱性管理 | Amazon Inspector |
@@ -389,18 +394,16 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 | 複数の基盤モデルをサーバー管理なしで使いたい | Amazon Bedrock |
 | 公開モデルを選んで自アカウントにデプロイ・学習したい | SageMaker JumpStart |
 | 社内文書で RAG をマネージドに作りたい | Bedrock ナレッジベース |
-| API を呼んで複数ステップのタスクを実行させたい | Bedrock エージェント |
+| API を呼んで複数ステップのタスクを実行させたい | Amazon Bedrock AgentCore（構築には Strands Agents など） |
 | 有害な出力・特定トピック・PII を制御したい | Bedrock ガードレール |
 | 基盤モデルを比較評価したい | Bedrock のモデル評価 |
-| バイアス検出・説明可能性 | SageMaker Clarify |
-| 本番モデルのドリフト監視 | SageMaker Model Monitor |
-| データのラベル付け | SageMaker Ground Truth |
 | モデルの文書化 | SageMaker Model Cards |
-| 人間によるレビューの組み込み | Amazon A2I |
-| 社内向け生成 AI アシスタント | Amazon Q Business |
-| 開発者向け生成 AI アシスタント | Amazon Q Developer |
+| 社内向け生成 AI アシスタント | Amazon Quick |
+| 開発者向け生成 AI アシスタント | Amazon Q Developer、Kiro |
 | S3 内の機密データの検出 | Amazon Macie |
 | AWS のコンプライアンスレポート | AWS Artifact |
+
+> SageMaker Clarify・Model Monitor・Ground Truth・A2I、Amazon Q Business、Amazon Kendra、Amazon Bedrock Agents（Agents Classic）はメンテナンス状態（新規利用不可）となり、試験ガイド v1.2 では対象外のため、この表から外しています。
 
 ---
 
@@ -408,20 +411,22 @@ ML パイプラインの主な工程と、対応する SageMaker AI の機能で
 
 - **Transcribe と Polly の向き**：音声→テキストが Transcribe、テキスト→音声が Polly。
 - **Textract と Rekognition**：帳票の文字・表の構造化は Textract。Rekognition も画像内の文字を検出できますが、フォームや表の抽出は Textract の役割です。
-- **Comprehend と Kendra**：テキストの分析は Comprehend、文書の検索は Kendra。
+- **Comprehend と Kendra**：テキストの分析は Comprehend、文書の検索は Kendra（Kendra は 2026-06-30 にメンテナンス状態が発表され、試験ガイド v1.2 では対象外）。
 - **温度の向き**：安定させたいなら下げる。ハルシネーション対策で「温度を上げる」は誤り。
 - **RAG とファインチューニング**：知識の追加・鮮度は RAG、振る舞い・形式の習得はファインチューニング。
 - **ファインチューニングと継続的事前学習**：ラベル付きなら前者、ラベルなしの大量データなら後者。
 - **正解率の罠**：不均衡データでは正解率だけで判断しない。
 - **CloudTrail と Config**：「誰が何をしたか（API）」は CloudTrail、「リソースの設定がどう変わったか・準拠しているか」は Config。
-- **Artifact と Audit Manager**：AWS 自身のレポートを入手するのが Artifact、自社の監査証跡を集めるのが Audit Manager。
-- **Model Monitor と Clarify**：本番監視が主目的なら Model Monitor、バイアス・説明可能性の分析なら Clarify（Model Monitor は Clarify と連携してバイアスドリフトも監視できます）。
+- **Artifact と Audit Manager**：AWS 自身のレポートを入手するのが Artifact、自社の監査証跡を集めるのが Audit Manager（Audit Manager は 2026-03-31 にメンテナンス状態が発表され、試験ガイド v1.2 では対象外）。
+- **Model Monitor と Clarify**：本番監視が主目的なら Model Monitor、バイアス・説明可能性の分析なら Clarify（Model Monitor は Clarify と連携してバイアスドリフトも監視できます）。ただし両サービスとも 2026-06-30 にメンテナンス状態が発表され、試験ガイド v1.2 では対象外です。
 
 ---
 
 ## 参考資料
 
 - [AWS Certified AI Practitioner (AIF-C01) 試験ガイド](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html)
+- [出題範囲の AWS サービス（In-Scope AWS Services）](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html)
+- [メンテナンス状態の AWS サービス](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html)
 - [第 1 分野：Fundamentals of AI and ML](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
 - [第 3 分野：Applications of Foundation Models](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html)
 - [第 5 分野：Security, Compliance, and Governance for AI Solutions](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html)

@@ -79,7 +79,7 @@ title: AWS Certified Cloud Practitioner (CLF-C02) 学習ガイド
 2. **責任の分担はサービスの種類で変わる**：EC2（IaaS）ではゲスト OS は利用者、RDS や Lambda では基盤 OS は AWS。物理設備は常に AWS、データと権限は常に利用者。
 3. **「監査・記録」は CloudTrail、「設定の準拠」は Config、「監視」は CloudWatch**。
 4. **脅威検出 = GuardDuty、脆弱性 = Inspector、機密データ = Macie、Web 攻撃 = WAF、DDoS = Shield**。
-5. **AWS 自身のコンプライアンスレポートは Artifact**。利用者自身の監査証拠の収集は Audit Manager。
+5. **AWS 自身のコンプライアンスレポートは Artifact**。利用者自身の監査証拠の収集は Audit Manager（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可）。
 6. **料金は「利用前の見積もり = Pricing Calculator」「実績分析 = Cost Explorer」「しきい値の通知 = Budgets」**。
 7. **長期・一定の負荷は Savings Plans／リザーブド、中断可能なら Spot、短期・予測不能ならオンデマンド**。
 8. **高可用性は「複数 AZ」、データの所在地は「リージョンの選択」、配信の高速化は「エッジロケーション」**。
@@ -181,7 +181,7 @@ AWS クラウド導入フレームワーク（AWS CAF）、移行戦略（7R）�
 
 - **AWS Application Migration Service**：サーバーのリホストを自動化。
 - **AWS Database Migration Service（DMS）**：ソース DB を稼働させたまま移行。異種エンジン間は AWS SCT などでスキーマ変換。
-- **AWS Snowball Edge**：回線が細い・大容量のデータを物理デバイスで輸送。
+- **AWS Snowball Edge**：回線が細い・大容量のデータを物理デバイスで輸送（新規顧客への提供は終了。代替のオフライン転送として AWS Data Transfer Terminal がある）。
 - **AWS DataSync**：オンプレミスと AWS のストレージ間でネットワーク経由のデータ転送を自動化。
 
 ### 1.4 クラウドエコノミクスの概念
@@ -243,7 +243,7 @@ AWS Artifact、AWS Audit Manager、AWS Config、AWS CloudTrail、Amazon CloudWat
 | 目的 | サービス |
 |---|---|
 | AWS 自身の認証・レポート（SOC、ISO など）の入手 | **AWS Artifact** |
-| 利用者自身の監査証拠の継続的な収集 | **AWS Audit Manager** |
+| 利用者自身の監査証拠の継続的な収集 | **AWS Audit Manager**（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
 | API 操作の記録（誰が・いつ・何を） | **AWS CloudTrail** |
 | リソース設定の記録と準拠状況の評価 | **AWS Config** |
 | メトリクス、ログ、アラームによる監視 | **Amazon CloudWatch** |
@@ -319,7 +319,7 @@ AWS Artifact、AWS Audit Manager、AWS Config、AWS CloudTrail、Amazon CloudWat
 | AWS Shield Advanced | 高度な DDoS 対策と専門チームによる支援（有料） |
 | Amazon GuardDuty | ログを分析した脅威の継続的な検出 |
 | Amazon Inspector | EC2、コンテナイメージ、Lambda の脆弱性スキャン |
-| AWS Security Hub | 検出結果の集約とベストプラクティスのチェック |
+| AWS Security Hub CSPM（旧 AWS Security Hub） | 検出結果の集約とベストプラクティスのチェック（2025 年 12 月に GA した新しい AWS Security Hub は別製品） |
 | Amazon Detective | セキュリティ問題の根本原因の調査 |
 | AWS Firewall Manager | 複数アカウントの WAF などのルールの一元管理 |
 
@@ -517,7 +517,7 @@ Amazon SageMaker AI、Amazon Bedrock、Amazon Rekognition、Amazon Comprehend、
 | Amazon Translate | 機械翻訳 |
 | Amazon Lex | チャットボット（会話インターフェイス） |
 | Amazon Textract | 文書からのテキスト・表の抽出 |
-| Amazon Kendra | 機械学習を使ったエンタープライズ検索 |
+| Amazon Kendra | 機械学習を使ったエンタープライズ検索（2026-06-30 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
 
 **分析**
 
@@ -651,8 +651,8 @@ AWS サポートプラン、テクニカルアカウントマネージャー（T
 | CloudTrail と Config | 「操作の記録」は CloudTrail、「設定の状態と準拠」は Config |
 | GuardDuty と Inspector | 「脅威（不審な挙動）」は GuardDuty、「脆弱性（ソフトの穴）」は Inspector |
 | WAF と Shield | 「Web アプリ層の攻撃」は WAF、「DDoS」は Shield |
-| Artifact と Audit Manager | 「AWS のレポート」は Artifact、「自社の監査証拠」は Audit Manager |
-| Security Hub と Detective | 「集約・評価」は Security Hub、「原因調査」は Detective |
+| Artifact と Audit Manager | 「AWS のレポート」は Artifact、「自社の監査証拠」は Audit Manager（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
+| Security Hub と Detective | 「集約・評価」は Security Hub（ベストプラクティスのチェックは Security Hub CSPM）、「原因調査」は Detective |
 | Well-Architected と CAF | 「ワークロード設計」は Well-Architected、「組織の導入計画」は CAF |
 | EBS と EFS | 「1 台に接続」は EBS、「複数台で共有」は EFS |
 | RDS と DynamoDB | 「リレーショナル（SQL）」は RDS、「キーバリュー（NoSQL）」は DynamoDB |

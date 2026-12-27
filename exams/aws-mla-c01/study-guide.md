@@ -11,6 +11,8 @@ title: AWS Certified Machine Learning Engineer - Associate (MLA-C01) 学習ガ�
 
 > 本ドキュメントは、AWS 公式の試験ガイド「AWS Certified Machine Learning Engineer - Associate (MLA-C01)」と認定の公式ページ、Amazon SageMaker AI などの AWS ドキュメントをもとに、日本語で受験する方向けに学習用としてまとめた非公式資料です。記載の誤りが含まれる可能性があるため、最新・正確な情報は必ず公式サイトをご確認ください。
 
+> **注記**：SageMaker AI の Clarify・Model Monitor・Ground Truth・Augmented AI（A2I）は、2026-06-30 にメンテナンス状態（新規顧客は利用開始できず、既存顧客のみ継続利用可）が発表されました。本ガイドは現行の MLA-C01 試験ガイドに沿ってこれらのサービスを扱っています。詳細は [メンテナンス状態の AWS サービス](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html) を参照してください。
+
 ## 目次
 
 - [試験概要](#試験概要)

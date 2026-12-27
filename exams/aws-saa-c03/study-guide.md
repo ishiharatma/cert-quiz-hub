@@ -146,7 +146,7 @@ VPC、パブリック／プライベートサブネット、セキュリティ�
 | Amazon GuardDuty | CloudTrail、VPC フローログ、DNS ログなどから脅威を検出 |
 | Amazon Inspector | EC2、コンテナイメージ、Lambda の脆弱性を継続的にスキャン |
 | Amazon Macie | S3 内の機密データ（PII など）を検出 |
-| AWS Security Hub | 各サービスの検出結果を集約し、セキュリティ標準への準拠を評価 |
+| AWS Security Hub CSPM（旧 AWS Security Hub） | 各サービスの検出結果を集約し、セキュリティ標準への準拠を評価 |
 | AWS Network Firewall | VPC 向けのマネージドなステートフルファイアウォール |
 
 - **認証情報の管理**：DB 認証情報など自動ローテーションが必要なものは Secrets Manager。設定値や単純なパラメータは Systems Manager パラメータストア（SecureString で暗号化可能）
@@ -283,7 +283,7 @@ Amazon SQS（標準／FIFO）、デッドレターキュー、可視性タイム
 
 - **S3 の性能**：プレフィックスを分けると並列性が上がる。大きなファイルはマルチパートアップロード。遠距離からのアップロードは S3 Transfer Acceleration
 - **st1／sc1 はブートボリュームに使えない**
-- **ハイブリッド**：オンプレミスから S3 や FSx をファイル共有として使うなら AWS Storage Gateway。大量データの移行は AWS DataSync（オンライン）や AWS Snowball 系（オフライン）
+- **ハイブリッド**：オンプレミスから S3 や FSx をファイル共有として使うなら AWS Storage Gateway。大量データの移行は AWS DataSync（オンライン）や AWS Snowball 系（オフライン。Snowball Edge は新規顧客への提供を終了しており、代替のオフライン転送として AWS Data Transfer Terminal がある）
 
 ### 3.2 高性能で伸縮性のあるコンピューティングソリューションの設計
 
