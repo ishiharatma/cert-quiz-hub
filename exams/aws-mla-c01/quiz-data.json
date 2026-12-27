@@ -21,11 +21,11 @@
       "行指向でヘッダー付きの CSV 形式のまま非圧縮で保存する",
       "列指向で圧縮効率の高い Apache Parquet 形式で保存する",
       "1 行 1 レコードの JSON Lines 形式で非圧縮のまま保存する",
-      "画像向けの RecordIO 形式に変換して 1 ファイルにまとめる"
+      "組み込みアルゴリズム向けの RecordIO 形式に変換して 1 ファイルにまとめる"
     ],
     "correct_answer": "列指向で圧縮効率の高い Apache Parquet 形式で保存する",
     "correct_answer_index": 1,
-    "explanation": "Apache Parquet は列指向フォーマットであり、必要な列だけを読み出せるため Athena のスキャン量とコストを減らせる。圧縮効率も高く、分析と学習の両用途で広く使われる。CSV や JSON Lines は行指向のため一部の列だけを読む場合でもレコード全体を読む必要があり、スキャン量が増える。RecordIO は主に画像などを高速に読み込む用途の形式で、Athena での集計には適さない。",
+    "explanation": "Apache Parquet は列指向フォーマットであり、必要な列だけを読み出せるため Athena のスキャン量とコストを減らせる。圧縮効率も高く、分析と学習の両用途で広く使われる。CSV や JSON Lines は行指向のため一部の列だけを読む場合でもレコード全体を読む必要があり、スキャン量が増える。RecordIO（RecordIO-protobuf）は SageMaker の組み込みアルゴリズムの学習入力向けの形式で、Athena での列単位の集計には適さない。",
     "major_category": "機械学習（ML）のためのデータ準備",
     "category": "1.1 データの取り込みと保存"
   },
@@ -169,13 +169,13 @@
     "question": "画像分類モデルのために、数万枚の未ラベル画像に人手でラベルを付けたい。ラベル付け作業者の管理を AWS で行い、自動ラベリングでコストも抑えたい。サービスとして、最も適切なものを一つ選べ。",
     "choices": [
       "画像の物体やシーンを検出する事前学習済みの Amazon Rekognition",
-      "画像ファイルのメタデータを抽出して登録する AWS Glue クローラー",
+      "作業者による推論結果のレビューを行う Amazon Augmented AI",
       "画像から文字を抽出してテキスト化する Amazon Textract の分析",
       "作業者とラベリングジョブを管理できる SageMaker Ground Truth"
     ],
     "correct_answer": "作業者とラベリングジョブを管理できる SageMaker Ground Truth",
     "correct_answer_index": 3,
-    "explanation": "SageMaker Ground Truth はデータラベリングのサービスで、プライベートの作業者や外部の作業者を使ったラベリングジョブを管理でき、自動データラベリングによって人手でラベル付けする量を減らせる。Rekognition は事前学習済みの画像分析サービスで、独自ラベルの作業者管理は行わない。Glue クローラーはスキーマ登録用、Textract は文書からの文字抽出用であり、ラベル付け作業の仕組みではない。",
+    "explanation": "SageMaker Ground Truth はデータラベリングのサービスで、プライベートの作業者や外部の作業者を使ったラベリングジョブを管理でき、自動データラベリングによって人手でラベル付けする量を減らせる。Rekognition は事前学習済みの画像分析サービスで、独自ラベルの作業者管理は行わない。Amazon Augmented AI は作業者がモデルの推論結果をレビューするワークフロー用で、学習データの自動ラベリングは行わない。Textract は文書からの文字抽出用である。",
     "major_category": "機械学習（ML）のためのデータ準備",
     "category": "1.2 データの変換と特徴量エンジニアリング"
   },
@@ -229,13 +229,13 @@
     "question": "学習データとして S3 に集めた顧客問い合わせログに、氏名やクレジットカード番号などの個人情報が含まれている可能性がある。学習前に S3 上のどのオブジェクトに機密データが含まれるかを自動で見つけたい。サービスとして、最も適切なものを一つ選べ。",
     "choices": [
       "API 呼び出しを記録して監査する AWS CloudTrail の証跡",
-      "脅威を検出して通知する Amazon GuardDuty の検出結果",
+      "機密データへの不審なアクセスを検出する Amazon GuardDuty の検出結果",
       "設定変更を記録して評価する AWS Config の記録と評価",
       "機密データを自動で検出する Amazon Macie の検出ジョブ"
     ],
     "correct_answer": "機密データを自動で検出する Amazon Macie の検出ジョブ",
     "correct_answer_index": 3,
-    "explanation": "Amazon Macie は機械学習とパターンマッチングを使って S3 内の個人情報などの機密データを検出するサービスで、検出ジョブでどのオブジェクトに機密データが含まれるかを特定できる。CloudTrail は API 操作の記録、GuardDuty は不審なアクティビティなどの脅威検出、AWS Config はリソース設定の記録と評価を行うサービスであり、オブジェクトの中身にある機密データは検出しない。",
+    "explanation": "Amazon Macie は機械学習とパターンマッチングを使って S3 内の個人情報などの機密データを検出するサービスで、検出ジョブでどのオブジェクトに機密データが含まれるかを特定できる。CloudTrail は API 操作の記録、GuardDuty は S3 への不審なアクセスなどの脅威検出、AWS Config はリソース設定の記録と評価を行うサービスであり、オブジェクトの中身にある機密データは検出しない。",
     "major_category": "機械学習（ML）のためのデータ準備",
     "category": "1.3 データの整合性確保とモデリング用の準備"
   },
@@ -319,7 +319,7 @@
     "question": "社内文書の要約機能を短期間で提供したい。基盤モデルを API 経由で利用し、モデルのホスティングやインフラの管理は行いたくない。複数のモデルプロバイダーの中から選んで比較したい。サービスとして、最も適切なものを一つ選べ。",
     "choices": [
       "要約モデルを自前で学習して運用する SageMaker のトレーニングジョブ",
-      "テキストのエンティティを抽出する Amazon Comprehend のカスタム分類",
+      "テキストを独自のカテゴリに分類する Amazon Comprehend のカスタム分類",
       "文書から文字や表を抽出する Amazon Textract の分析ドキュメント API",
       "基盤モデルを API で利用できるフルマネージドの Amazon Bedrock"
     ],
@@ -409,11 +409,11 @@
     "question": "SageMaker の深層学習トレーニングジョブで、勾配消失や損失が下がらないといった問題を学習中に検出し、ルールに該当したら通知や停止をしたい。機能として、最も適切なものを一つ選べ。",
     "choices": [
       "学習前のデータのバイアスを算出して評価する SageMaker Clarify",
-      "組み込みルールで学習中のテンソルを分析する SageMaker Debugger",
+      "勾配や重みのテンソルを収集して分析する SageMaker Debugger",
       "推論データのドリフトを定期的に検出する SageMaker Model Monitor",
       "ラベリングの作業者とジョブを管理する SageMaker Ground Truth"
     ],
-    "correct_answer": "組み込みルールで学習中のテンソルを分析する SageMaker Debugger",
+    "correct_answer": "勾配や重みのテンソルを収集して分析する SageMaker Debugger",
     "correct_answer_index": 1,
     "explanation": "SageMaker Debugger は学習中の勾配や重みなどのテンソルを収集し、勾配消失、損失が下がらない、過学習などを検出する組み込みルールで分析できる。ルールの状態に応じて通知や学習の停止も設定できる。Clarify はバイアスと説明可能性、Model Monitor はデプロイ後の推論の監視、Ground Truth はデータのラベル付けに使う機能であり、学習中のテンソルは分析しない。",
     "major_category": "MLモデルの開発",
@@ -454,13 +454,13 @@
     "question": "チームで多数の学習試行を行っており、どのハイパーパラメータとデータセットでどの評価指標が得られたかを整理して比較したい。試行の記録と比較の方法として、最も適切なものを一つ選べ。",
     "choices": [
       "AWS CloudTrail で学習ジョブの API 呼び出しを記録して比較する",
-      "SageMaker Model Monitor で監視スケジュールを作成して比較する",
-      "SageMaker Experiments で試行のパラメータと指標を記録して比較する",
+      "SageMaker Model Monitor で推論の品質指標を記録して比較する",
+      "SageMaker AI のマネージド MLflow で試行ごとの指標を記録して比較する",
       "AWS Config でトレーニングジョブの設定変更を記録して比較する"
     ],
-    "correct_answer": "SageMaker Experiments で試行のパラメータと指標を記録して比較する",
+    "correct_answer": "SageMaker AI のマネージド MLflow で試行ごとの指標を記録して比較する",
     "correct_answer_index": 2,
-    "explanation": "SageMaker Experiments は ML の試行ごとに入力パラメータ、設定、評価指標などを記録し、実験として整理して比較・可視化できる機能である。CloudTrail は誰がいつ API を呼んだかの監査記録で、評価指標の比較には向かない。Model Monitor はデプロイ後のモデルの監視、AWS Config は AWS リソース設定の記録と評価を行う機能であり、学習試行の比較には使わない。",
+    "explanation": "SageMaker AI のマネージド MLflow は、ML の試行（ラン）ごとにハイパーパラメータ、データセット、評価指標などを記録し、実験として整理して比較・可視化できる。従来の SageMaker Experiments の Python SDK による追跡は Studio Classic でのみ利用でき、新しい Studio では MLflow の利用が推奨されている。CloudTrail は誰がいつ API を呼んだかの監査記録で、評価指標の比較には向かない。Model Monitor はデプロイ後のモデルの監視、AWS Config は AWS リソース設定の記録と評価を行う機能であり、学習試行の比較には使わない。",
     "major_category": "MLモデルの開発",
     "category": "2.3 モデルのパフォーマンス分析"
   },
@@ -561,9 +561,9 @@
       "SageMaker Autopilot で AutoML ジョブを実行して候補を比較する",
       "SageMaker Clarify で説明可能性レポートを作成して候補を比較する",
       "SageMaker Ground Truth でラベリングジョブを実行して比較する",
-      "SageMaker Inference Recommender で負荷テストを実行して比較する"
+      "SageMaker Inference Recommender で推奨ジョブを実行して比較する"
     ],
-    "correct_answer": "SageMaker Inference Recommender で負荷テストを実行して比較する",
+    "correct_answer": "SageMaker Inference Recommender で推奨ジョブを実行して比較する",
     "correct_answer_index": 3,
     "explanation": "SageMaker Inference Recommender は、複数のインスタンスタイプなどの構成でモデルの負荷テストを自動実行し、レイテンシ、スループット、コストを比較してデプロイ構成を推奨する機能である。Autopilot はモデル自体の候補を自動生成する AutoML 機能、Clarify はバイアスと説明可能性の分析、Ground Truth はデータのラベル付けに使う機能であり、推論インスタンスの選定には使わない。",
     "major_category": "MLワークフローのデプロイとオーケストレーション",
@@ -635,10 +635,10 @@
     "choices": [
       "SageMaker Ground Truth でラベリングジョブを連続して実行して管理する",
       "SageMaker Feature Store でオンラインストアを作成して手順を管理する",
-      "SageMaker Pipelines で各ステップと条件ステップを定義して実行する",
+      "SageMaker Pipelines でステップの DAG を定義して実行する",
       "SageMaker Clarify で説明可能性レポートを作成して手順を管理する"
     ],
-    "correct_answer": "SageMaker Pipelines で各ステップと条件ステップを定義して実行する",
+    "correct_answer": "SageMaker Pipelines でステップの DAG を定義して実行する",
     "correct_answer_index": 2,
     "explanation": "SageMaker Pipelines は ML ワークフローを処理、学習、評価、モデル登録などのステップの DAG として定義して実行できる。条件ステップで評価指標に応じて分岐し、しきい値を満たした場合だけモデルを Model Registry に登録できる。Ground Truth はラベル付け、Feature Store は特徴量の管理、Clarify はバイアスと説明可能性の分析を行う機能であり、ワークフローのオーケストレーションは行わない。",
     "major_category": "MLワークフローのデプロイとオーケストレーション",
@@ -726,9 +726,9 @@
       "入力データの統計量だけを監視し、精度の低下とみなして判断する",
       "エンドポイントの CPU 使用率だけを監視し、精度の低下を判断する",
       "推論リクエストの件数だけを監視し、精度の低下とみなして判断する",
-      "実績値をグラウンドトゥルースとして取り込み、モデル品質を監視する"
+      "グラウンドトゥルースのラベルを取り込み、モデル品質を監視する"
     ],
-    "correct_answer": "実績値をグラウンドトゥルースとして取り込み、モデル品質を監視する",
+    "correct_answer": "グラウンドトゥルースのラベルを取り込み、モデル品質を監視する",
     "correct_answer_index": 3,
     "explanation": "SageMaker Model Monitor のモデル品質監視では、キャプチャした予測結果と、後から判明した実績値（グラウンドトゥルースのラベル）を突き合わせて、精度や RMSE などの指標を算出して監視する。入力データの統計量の監視はドリフトの兆候を捉えるが、精度そのものを測るものではない。CPU 使用率やリクエスト件数はインフラや負荷の指標であり、予測精度は判断できない。",
     "major_category": "MLソリューションのモニタリング、保守、セキュリティ",
@@ -995,12 +995,12 @@
     "choices": [
       "数値データのクラスタリング用の k-means",
       "時系列データの予測向けの DeepAR",
-      "テキスト分類モードを備えた BlazingText",
+      "教師ありモードを備えた BlazingText",
       "異常検知向けの Random Cut Forest"
     ],
-    "correct_answer": "テキスト分類モードを備えた BlazingText",
+    "correct_answer": "教師ありモードを備えた BlazingText",
     "correct_answer_index": 2,
-    "explanation": "BlazingText は Word2Vec とテキスト分類の 2 つのモードを持つ組み込みアルゴリズムで、教師ありのテキスト分類を大規模データでも高速に学習できる。k-means はラベルを使わないクラスタリング、DeepAR は時系列予測、Random Cut Forest は異常検知のアルゴリズムであり、いずれもラベル付きの文章を複数カテゴリに分類する用途には合わない。",
+    "explanation": "BlazingText は Word2Vec（教師なし）とテキスト分類（教師あり）の 2 つのモードを持つ組み込みアルゴリズムで、教師ありのテキスト分類を大規模データでも高速に学習できる。k-means はラベルを使わないクラスタリング、DeepAR は時系列予測、Random Cut Forest は異常検知のアルゴリズムであり、いずれもラベル付きの文章を複数カテゴリに分類する用途には合わない。",
     "major_category": "MLモデルの開発",
     "category": "2.1 モデリングアプローチの選択"
   },
@@ -1071,9 +1071,9 @@
       "SageMaker Ground Truth でモデルのラベルを付け直す",
       "SageMaker Clarify でモデルの特徴量の寄与度を算出する",
       "SageMaker Data Wrangler で推論用のデータを変換する",
-      "SageMaker Neo で対象デバイス向けにモデルをコンパイルする"
+      "SageMaker Neo でモデルをコンパイルして推論に使う"
     ],
-    "correct_answer": "SageMaker Neo で対象デバイス向けにモデルをコンパイルする",
+    "correct_answer": "SageMaker Neo でモデルをコンパイルして推論に使う",
     "correct_answer_index": 3,
     "explanation": "SageMaker Neo は学習済みモデルを対象のハードウェアやエッジデバイス向けにコンパイルして最適化し、推論の実行効率を高める機能である。Ground Truth はデータのラベリング、Clarify はバイアス検出や説明可能性の分析、Data Wrangler はデータの準備と変換のためのサービスであり、いずれもモデルを特定のハードウェア向けに最適化する機能ではない。",
     "major_category": "MLワークフローのデプロイとオーケストレーション",
@@ -1114,13 +1114,13 @@
     "question": "ML モデルの構築からデプロイまでの CI/CD 環境を、AWS が用意したテンプレートからすばやく標準化して立ち上げたい。方法として、最も適切なものを一つ選べ。",
     "choices": [
       "SageMaker Studio のノートブックで手動でデプロイする",
-      "AWS CLI のコマンドを毎回手作業で順に実行していく",
+      "自作の CloudFormation テンプレートを一から作成して実行する",
       "MLOps テンプレートから SageMaker Projects を作成する",
       "Amazon S3 にモデルを置いて担当者がメールで通知する"
     ],
     "correct_answer": "MLOps テンプレートから SageMaker Projects を作成する",
     "correct_answer_index": 2,
-    "explanation": "SageMaker Projects は、AWS が提供する MLOps テンプレートを使って、ソース管理、ビルド、SageMaker Pipelines、モデルの登録とデプロイまでを含む CI/CD 環境を作成できる機能である。ノートブックや CLI による手作業のデプロイは再現性と標準化に欠ける。S3 に置いてメールで通知する運用は自動化されておらず、CI/CD の要件を満たさない。",
+    "explanation": "SageMaker Projects は、AWS が提供する MLOps テンプレートを使って、ソース管理、ビルド、SageMaker Pipelines、モデルの登録とデプロイまでを含む CI/CD 環境を作成できる機能である。ノートブックからの手動デプロイは再現性と標準化に欠ける。CloudFormation テンプレートを一から自作する方法は実現できるが、AWS が用意したテンプレートからすばやく立ち上げるという要件に合わない。S3 に置いてメールで通知する運用は自動化されておらず、CI/CD の要件を満たさない。",
     "major_category": "MLワークフローのデプロイとオーケストレーション",
     "category": "3.3 自動オーケストレーションツールによるCI/CDパイプラインの構築"
   },
@@ -1336,16 +1336,16 @@
   },
   {
     "question_number": 90,
-    "question": "オンプレミスのデータベースにある学習用の大量の表データを、継続的な変更も含めて AWS へ移行したい。データベースの移行に特化したサービスとして、最も適切なものを一つ選べ。",
+    "question": "オンプレミスのリレーショナルデータベースにある学習用の大量の表データを AWS へ移行したい。移行期間中も元のデータベースで発生する変更を AWS 側に反映し続けたい。サービスとして、最も適切なものを一つ選べ。",
     "choices": [
-      "Amazon CloudFront のディストリビューションによる配信",
-      "AWS Database Migration Service のレプリケーションタスク",
-      "AWS Certificate Manager で発行した証明書による転送",
-      "Amazon Route 53 のホストゾーンに設定したレコード"
+      "AWS DataSync のタスクでデータベースのファイルを定期転送する",
+      "AWS Database Migration Service で全件ロードと CDC を行う",
+      "Amazon Data Firehose の配信ストリームでテーブルを送信する",
+      "AWS Glue のクローラーでテーブルを定期的にカタログ化する"
     ],
-    "correct_answer": "AWS Database Migration Service のレプリケーションタスク",
+    "correct_answer": "AWS Database Migration Service で全件ロードと CDC を行う",
     "correct_answer_index": 1,
-    "explanation": "AWS Database Migration Service（AWS DMS）はデータベースの移行サービスで、全件ロードに加えて変更データキャプチャによる継続的なレプリケーションも行えるため、移行期間中の変更も反映できる。CloudFront はコンテンツ配信、Certificate Manager は証明書の管理、Route 53 は DNS のサービスであり、データベースのデータを移行する機能は持たない。",
+    "explanation": "AWS Database Migration Service（AWS DMS）はデータベースの移行サービスで、全件ロードに加えて変更データキャプチャ（CDC）による継続的なレプリケーションを行えるため、移行期間中の変更も反映できる。DataSync はファイルやオブジェクトのストレージ間転送用で、稼働中のデータベースの変更を取り込む仕組みではない。Firehose はストリーミングレコードの配信用で、データベースから変更を取り出す機能を持たない。Glue クローラーはスキーマをデータカタログに登録するだけで、データは移行しない。",
     "major_category": "機械学習（ML）のためのデータ準備",
     "category": "1.1 データの取り込みと保存"
   },
@@ -1398,14 +1398,14 @@
     "question_number": 94,
     "question": "Git リポジトリへの推論コードの変更をきっかけに、コンテナイメージのビルドとテスト、デプロイまでを自動で実行したい。AWS のサービスの組み合わせとして、最も適切なものを一つ選べ。",
     "choices": [
-      "Amazon Athena と AWS Glue でパイプラインを構成する",
+      "AWS CodeArtifact と Amazon ECR でパイプラインを構成する",
       "AWS CodePipeline と AWS CodeBuild でパイプラインを構成する",
-      "Amazon Macie と AWS Config でパイプラインを構成する",
-      "Amazon QuickSight と AWS Budgets でパイプラインを構成する"
+      "Amazon EventBridge と AWS Lambda でパイプラインを構成する",
+      "AWS Config と AWS Systems Manager でパイプラインを構成する"
     ],
     "correct_answer": "AWS CodePipeline と AWS CodeBuild でパイプラインを構成する",
     "correct_answer_index": 1,
-    "explanation": "AWS CodePipeline はソースの変更を検知してビルド、テスト、デプロイの各ステージを自動で実行するサービスで、AWS CodeBuild と組み合わせるとコンテナイメージのビルドとテストを実行できる。Athena と Glue はデータの分析と ETL、Macie と Config は機密データ検出と設定管理、QuickSight と Budgets は可視化とコスト管理のサービスで、CI/CD には使わない。",
+    "explanation": "AWS CodePipeline はソースの変更を検知してビルド、テスト、デプロイの各ステージを自動で実行するサービスで、AWS CodeBuild と組み合わせるとコンテナイメージのビルドとテストを実行できる。CodeArtifact と ECR はパッケージやイメージの保管先で、パイプラインの実行機能は持たない。EventBridge と Lambda では変更の検知はできても、イメージのビルドやステージ管理を自前で作り込む必要がある。Config と Systems Manager は設定の評価と運用管理のサービスで、CI/CD には使わない。",
     "major_category": "MLワークフローのデプロイとオーケストレーション",
     "category": "3.3 自動オーケストレーションツールによるCI/CDパイプラインの構築"
   },
@@ -1413,14 +1413,14 @@
     "question_number": 95,
     "question": "商品レビューの文章を、従来の機械学習モデルで扱える数値の特徴量に変換したい。方法として、最も適切なものを一つ選べ。",
     "choices": [
-      "文章の文字数だけを数えて唯一の特徴量として使用する",
-      "文章をすべて削除してレビューの件数だけを使用する",
-      "単語の出現頻度に基づく TF-IDF のベクトルに変換する",
-      "文章を画像に変換してからピクセル値として使用する"
+      "文章全体にラベルエンコーディングで整数 ID を振って使用する",
+      "文章の文字数と句読点の数だけを数えて特徴量として使用する",
+      "単語の出現頻度に基づく TF-IDF のベクトルに変換して使用する",
+      "文章の各文字を文字コードの数値に置き換えてそのまま使用する"
     ],
-    "correct_answer": "単語の出現頻度に基づく TF-IDF のベクトルに変換する",
+    "correct_answer": "単語の出現頻度に基づく TF-IDF のベクトルに変換して使用する",
     "correct_answer_index": 2,
-    "explanation": "TF-IDF は文書内での単語の出現頻度と、コーパス全体でのその単語の珍しさを組み合わせて重みを付ける手法で、文章を数値ベクトルに変換して従来の機械学習モデルの入力にできる。文字数やレビュー件数だけでは内容の情報がほとんど失われる。文章を画像に変換する方法は不必要に複雑で、テキストの意味を適切に表現できない。",
+    "explanation": "TF-IDF は文書内での単語の出現頻度と、コーパス全体でのその単語の珍しさを組み合わせて重みを付ける手法で、文章を数値ベクトルに変換して従来の機械学習モデルの入力にできる。文章全体に整数 ID を振ると、ほぼすべてのレビューが別々の値になり、内容の類似性を表せない。文字数や句読点の数だけでは内容の情報がほとんど失われる。文字コードの並びは長さが不揃いで、単語の意味も表現できない。",
     "major_category": "機械学習（ML）のためのデータ準備",
     "category": "1.2 データの変換と特徴量エンジニアリング"
   },

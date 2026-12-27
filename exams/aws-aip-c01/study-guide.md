@@ -104,9 +104,9 @@ AWS Certified Generative AI Developer - Professional（AIP-C01）は、**AWS 上
 | 社内文書を根拠に回答、参照元を示す、文書が頻繁に更新される | **RAG**（Bedrock ナレッジベース） |
 | 特定の文体・出力形式・タスクに特化させたい（ラベル付きデータあり） | **ファインチューニング** |
 | ドメイン知識を広く取り込みたい（ラベルなしの大量テキスト） | **継続的事前学習** |
-| 外部システムの操作（予約、更新、問い合わせ）まで行う | **エージェント**（Bedrock エージェント／AgentCore） |
+| 外部システムの操作（予約、更新、問い合わせ）まで行う | **エージェント**（AgentCore／Bedrock エージェント。後者は Agents Classic に改称され、2026-06-30 にメンテナンス状態が発表されて新規利用不可） |
 | 数ステップの決まった処理を順番に実行 | **ワークフロー**（Bedrock Flows／Step Functions） |
-| 社内の複数 SaaS を横断する社内アシスタントを最小開発で | **Amazon Q Business** |
+| 社内の複数 SaaS を横断する社内アシスタントを最小開発で | **Amazon Q Business**（2026-06-30 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
 
 **判断ポイント**
 
@@ -248,6 +248,8 @@ AWS Certified Generative AI Developer - Professional（AIP-C01）は、**AWS 上
 
 **Amazon Bedrock エージェントの主な構成要素**
 
+> 注：Amazon Bedrock Agents は Agents Classic に改称され、2026-06-30 にメンテナンス状態（新規顧客は利用開始不可、既存顧客のみ継続）が発表されました。新規のエージェント構築では下記の AgentCore が中心になります。
+
 | 要素 | 内容 |
 |---|---|
 | 指示（インストラクション） | エージェントの役割・振る舞い |
@@ -303,7 +305,7 @@ OSS モデルの導入には **SageMaker JumpStart** が使えます。
 - **プライベート接続**：Bedrock は **インターフェイス VPC エンドポイント（AWS PrivateLink）** に対応。オンプレミスからは Direct Connect／VPN で VPC に接続して利用する。S3 のゲートウェイエンドポイントは S3 と DynamoDB 用であり Bedrock には使えない。
 - **ワークフロー**：**AWS Step Functions** は Bedrock の InvokeModel などとのサービス統合を持ち、再試行・エラー処理・状態の可視化ができる。
 - **イベント駆動**：S3 イベント通知、Amazon EventBridge、Amazon SQS／SNS で疎結合にする。
-- **社内アシスタント**：**Amazon Q Business** はデータソースコネクタとアクセス制御情報の取り込みにより、利用者が閲覧できる内容に基づいて回答する。
+- **社内アシスタント**：**Amazon Q Business** はデータソースコネクタとアクセス制御情報の取り込みにより、利用者が閲覧できる内容に基づいて回答する（2026-06-30 にメンテナンス状態が発表され、新規顧客は利用開始不可）。
 
 ### 2.4 基盤モデルAPI統合の実装
 
@@ -380,7 +382,7 @@ OSS モデルの導入には **SageMaker JumpStart** が使えます。
 
 AWS の責任ある AI の観点：公平性、説明可能性、プライバシーとセキュリティ、安全性、制御可能性、正確性と堅牢性、ガバナンス、透明性。
 
-- **公平性**：多様な属性を含む評価データで出力の偏りを体系的に評価（Bedrock のモデル評価、SageMaker Clarify）。
+- **公平性**：多様な属性を含む評価データで出力の偏りを体系的に評価（Bedrock のモデル評価、SageMaker Clarify。Clarify は 2026-06-30 にメンテナンス状態が発表され新規利用不可）。
 - **透明性**：AI 生成コンテンツであることを開示。Amazon Titan Image Generator や Amazon Nova Canvas は生成画像に**不可視の透かし**を付与する。
 - **安全性**：影響の大きい領域では根拠と限界を示し、必要に応じて専門家への相談を促す。
 - **人間の監督**：高リスクの判断に Human-in-the-loop を組み込む。
@@ -466,15 +468,15 @@ AWS の責任ある AI の観点：公平性、説明可能性、プライバシ
 |---|---|
 | Amazon Bedrock | 複数プロバイダの基盤モデルをサーバーレスに利用 |
 | Bedrock ナレッジベース | マネージド RAG（取り込み・チャンク化・埋め込み・検索・引用） |
-| Bedrock エージェント | アクショングループ・ナレッジベースでタスクを実行 |
+| Bedrock エージェント | アクショングループ・ナレッジベースでタスクを実行（Agents Classic に改称、2026-06-30 からメンテナンス状態で新規利用不可） |
 | Bedrock AgentCore | エージェントの本番運用基盤（Runtime／Gateway／Memory／Identity／Observability など） |
 | Bedrock Guardrails | 入出力の安全制御（ApplyGuardrail で単独利用も可） |
 | Bedrock Flows | ノードをつないだ生成 AI ワークフロー |
 | Bedrock Prompt Management | プロンプトのテンプレートとバージョン管理 |
 | Bedrock Data Automation | マルチモーダルコンテンツからの構造化抽出 |
 | Bedrock のモデル評価 | 自動・人・LLM-as-a-judge・RAG 評価 |
-| Amazon SageMaker AI | モデルの学習・ホスティング（JumpStart、推論コンポーネント、Model Cards、Clarify） |
-| Amazon Q Business | 社内データに基づくマネージドの生成 AI アシスタント |
+| Amazon SageMaker AI | モデルの学習・ホスティング（JumpStart、推論コンポーネント、Model Cards、Clarify。Clarify は 2026-06-30 からメンテナンス状態で新規利用不可） |
+| Amazon Q Business | 社内データに基づくマネージドの生成 AI アシスタント（2026-06-30 からメンテナンス状態で新規利用不可） |
 | Amazon OpenSearch Serverless | ベクトル検索コレクション、ハイブリッド検索 |
 | Aurora PostgreSQL（pgvector） | SQL と組み合わせたベクトル検索 |
 | AWS Step Functions | Bedrock 呼び出しを含むワークフローのオーケストレーション |

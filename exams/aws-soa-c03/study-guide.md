@@ -169,7 +169,7 @@ AWS Certified CloudOps Engineer - Associate（SOA-C03）は、AWS 上のワー�
 
 - **RDS Proxy**：接続プーリングで接続数の枯渇を防ぐ（Lambda からの大量接続に有効）。フェイルオーバー時間の短縮にも寄与。
 - **リードレプリカ**：読み取りの負荷分散（非同期レプリケーション）。書き込みは分散できない。
-- **Performance Insights**：DB 負荷を SQL、待機イベント、ホスト、ユーザーの観点で分析。
+- **CloudWatch Database Insights**：DB 負荷を SQL、待機イベント、ホスト、ユーザーの観点で分析。従来の RDS Performance Insights は 2026-07-31 に提供終了し、Database Insights に移行した。
 - **拡張モニタリング**：OS レベルのメトリクス（プロセス、メモリなど）を細かい粒度で取得。
 - **ElastiCache**：読み取りの多いデータをキャッシュし、DB 負荷とレイテンシーを下げる。
 
@@ -177,7 +177,7 @@ AWS Certified CloudOps Engineer - Associate（SOA-C03）は、AWS 上のワー�
 
 - 「gp2 の IOPS を上げたいが容量は足りている」→ **gp3 へ変更**が最もコスト効率が良い。
 - 「接続数エラー」→ リードレプリカではなく **RDS Proxy**。
-- 「遅い SQL を特定」→ 拡張モニタリングではなく **Performance Insights**。
+- 「遅い SQL を特定」→ 拡張モニタリングではなく **CloudWatch Database Insights**（旧 Performance Insights）。
 
 ---
 
@@ -352,7 +352,7 @@ AWS Certified CloudOps Engineer - Associate（SOA-C03）は、AWS 上のワー�
 | AWS CloudTrail | API 呼び出しの記録。**組織の証跡**、**ログファイルの整合性の検証**（ダイジェストファイル）、データイベント、Insights イベント |
 | AWS Config | リソース設定の履歴とルールによる準拠評価。**アグリゲーター**で複数アカウント・リージョンを集約、適合パックでルールを一括展開 |
 | IAM Access Analyzer | 外部アクセス（組織外・パブリック）を許可しているリソースの検出、未使用アクセスの検出、ポリシーの検証 |
-| AWS Security Hub | 検出結果の集約とセキュリティ標準（CIS など）による自動チェック |
+| AWS Security Hub CSPM（旧 AWS Security Hub） | 検出結果の集約とセキュリティ標準（CIS など）による自動チェック |
 | Amazon GuardDuty | ログを分析して脅威を検出（悪意のある IP との通信、異常な API 呼び出しなど） |
 | Amazon Inspector | EC2、ECR のコンテナイメージ、Lambda の脆弱性スキャン |
 | Amazon Macie | S3 内の機密データ（個人情報など）の検出 |

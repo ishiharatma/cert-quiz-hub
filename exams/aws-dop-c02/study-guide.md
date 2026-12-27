@@ -302,7 +302,7 @@ title: AWS Certified DevOps Engineer - Professional (DOP-C02) 学習ガイド
 | Contributor Insights | 上位の寄与者（IP、ユーザーなど）を可視化 |
 | AWS X-Ray | 分散トレース、トレースマップでサービス間の遅延を可視化 |
 | Amazon Athena | S3 上のログ（CloudTrail、ALB、VPC フローログ）を SQL で分析 |
-| CloudTrail Lake | CloudTrail イベントを SQL で長期分析 |
+| CloudTrail Lake | CloudTrail イベントを SQL で長期分析（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可） |
 
 ### 4.3 複雑な環境のモニタリングとイベント管理の自動化
 
@@ -390,10 +390,10 @@ title: AWS Certified DevOps Engineer - Professional (DOP-C02) 学習ガイド
 | AWS CloudTrail | API 操作の記録 | 組織の証跡、ログファイルの整合性の検証（ダイジェストファイル） |
 | AWS Config | リソース設定の記録と評価 | 組織のアグリゲーター、適合パック |
 | Amazon GuardDuty | 脅威の検出 | 委任管理者、メンバーの自動有効化 |
-| AWS Security Hub | セキュリティの検出結果の集約とベストプラクティスのチェック | 委任管理者、リージョン間の集約 |
+| AWS Security Hub CSPM（旧 AWS Security Hub） | セキュリティの検出結果の集約とベストプラクティスのチェック | 委任管理者、リージョン間の集約 |
 | Amazon Inspector | 脆弱性の継続的なスキャン（EC2、ECR、Lambda） | 委任管理者 |
 | Amazon Detective | 検出結果の調査・関連分析 | 委任管理者 |
-| AWS Audit Manager | 監査証跡の自動収集 | フレームワークに沿った評価 |
+| AWS Audit Manager | 監査証跡の自動収集（2026-03-31 にメンテナンス状態が発表され、新規顧客は利用開始不可） | フレームワークに沿った評価 |
 
 **判断ポイント**：組織全体に展開する問題では「委任管理者」「自動有効化」「集約」のキーワードを持つ選択肢が正解になりやすい。
 
